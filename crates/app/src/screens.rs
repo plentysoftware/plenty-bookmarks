@@ -2362,7 +2362,7 @@ pub fn public_menu(win: &BookmarksWindow, st: &mut Ui, phone: &dyn AppPhone) {
     );
 }
 
-fn public_action(win: &BookmarksWindow, st: &mut Ui, phone: &dyn AppPhone, a: &str) {
+fn public_action(_win: &BookmarksWindow, st: &mut Ui, phone: &dyn AppPhone, a: &str) {
     let Some(Place::Folder(id)) = st.places.last().cloned() else {
         return;
     };
