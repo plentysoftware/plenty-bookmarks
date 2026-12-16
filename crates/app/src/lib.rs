@@ -274,8 +274,6 @@ pub struct Ui {
     share_folder: String,
     /// The reader's last kept progress (ms).
     read_kept: i64,
-    /// The last folder the + adds to.
-    last_save: Option<String>,
 }
 
 impl Ui {
@@ -696,7 +694,6 @@ pub fn run(win: &BookmarksWindow, phone: Rc<dyn AppPhone>) {
         share: None,
         share_folder: String::new(),
         read_kept: 0,
-        last_save: None,
     }));
     screens::words(win);
     win.set_tabs(tabs());
