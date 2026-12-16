@@ -208,7 +208,7 @@ pub fn words(win: &BookmarksWindow) {
     ]));
     win.set_nudge_keep(w("bm_keep_them").into());
     win.set_nudge_review(w("bm_review").into());
-    win.set_bin_explain(w("plenty_bin_explain").into());
+    win.set_bin_explain(plenty_ui::bin::words().explain.into());
     win.set_bin_nothing(w("plenty_bin_nothing").into());
     win.set_bin_empty_label(w("plenty_bin_empty").into());
     win.set_bin_restore(w("plenty_bin_restore").into());
@@ -479,7 +479,7 @@ pub fn show_link(win: &BookmarksWindow, st: &mut Ui, phone: &dyn AppPhone, id: &
     win.set_ln_favourite(m.favourite);
     let has_copy = l.copy.as_ref().is_some_and(|c| st.k.has_file(&c.hash));
     win.set_ln_has_copy(has_copy);
-    let rows: Vec<TagRow> = plenty_ui::tags::pack(&l.tags, 340.0, 15.0, 54.0)
+    let rows: Vec<TagRow> = plenty_ui::tags::pack(&l.tags, 372.0, 12.5, 54.0)
         .into_iter()
         .map(|(tags, first)| TagRow {
             tags: strings(tags),
@@ -764,7 +764,15 @@ fn apply_reader_look(win: &BookmarksWindow, st: &Ui, phone: &dyn AppPhone) {
     win.set_rd_theme(match theme {
         plenty_ui::reader::ReadTheme::Light => 0,
         plenty_ui::reader::ReadTheme::Dark => 1,
-        _ => 2,
+        plenty_ui::reader::ReadTheme::Black => 2,
+        // as the app: the chip says what the page actually looks like
+        plenty_ui::reader::ReadTheme::App => {
+            if app_light {
+                0
+            } else {
+                1
+            }
+        }
     });
     win.set_rd_font(if look.serif { 1 } else { 0 });
 }
@@ -1054,7 +1062,7 @@ pub fn show_tag_picker(win: &BookmarksWindow, st: &mut Ui) {
     let counts = bookmarks::tags::counts(&all.links, true);
     let typed = win.get_tp_text().to_string();
     let s = plenty_ui::tags::suggest(&counts, &typed, &st.tags, 12);
-    let rows: Vec<TagRow> = plenty_ui::tags::pack(&st.tags, 340.0, 15.0, 70.0)
+    let rows: Vec<TagRow> = plenty_ui::tags::pack(&st.tags, 372.0, 12.5, 70.0)
         .into_iter()
         .map(|(tags, first)| TagRow {
             tags: strings(tags),
