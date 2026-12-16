@@ -104,16 +104,18 @@ pub fn write(book: &Book, password: Option<&str>, rounds: u32) -> Result<Vec<u8>
     }
 }
 
-/// Whether a name is a SHA-256 in hex.
+/// Whether a name is a kept file's hash: a SHA-256 in base64url without padding, as Plenty Core's store names them.
 pub fn is_hash(s: &str) -> bool {
-    s.len() == 64 && s.bytes().all(|b| b.is_ascii_hexdigit())
+    s.len() == 43
+        && s.bytes()
+            .all(|b| b.is_ascii_alphanumeric() || b == b'_' || b == b'-')
 }
 
-/// The SHA-256 of some bytes, in hex.
+/// The SHA-256 of some bytes, as Plenty Core's store names kept files.
 pub fn hash_of(bytes: &[u8]) -> String {
+    use base64::Engine;
     use sha2::Digest;
-    let d = sha2::Sha256::digest(bytes);
-    d.iter().map(|b| format!("{b:02x}")).collect()
+    base64::engine::general_purpose::URL_SAFE_NO_PAD.encode(sha2::Sha256::digest(bytes))
 }
 
 /// Whether bytes are a locked file (ask for the password).
@@ -192,8 +194,8 @@ pub fn read(bytes: &[u8], password: Option<&str>) -> Result<Book, Problem> {
                 book.settings = m;
             }
         } else if let Some(hash) = name.strip_prefix(FILES) {
-            if is_hash(hash) && hash_of(&body) == hash.to_ascii_lowercase() {
-                book.files.push((hash.to_ascii_lowercase(), body));
+            if is_hash(hash) && hash_of(&body) == hash {
+                book.files.push((hash.to_string(), body));
             }
         }
     }
@@ -351,7 +353,7 @@ mod tests {
     #[test]
     fn a_file_whose_hash_is_wrong_is_left_out() {
         let mut b = book();
-        b.files[0].0 = "b".repeat(64);
+        b.files[0].0 = "b".repeat(43);
         let back = read(&write(&b, None, 10_000).unwrap(), None).unwrap();
         assert!(back.files.is_empty());
     }

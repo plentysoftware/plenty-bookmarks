@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
+    <!-- the websites you save (titles, pictures, page copies, link checks), and your own Plenty Connect server -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Sync with another device on the same Wi-Fi -->
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <!-- reading reminders and broken links -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- locked folders: the fingerprint, face or PIN -->
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+    <!-- only for Plenty Core's QR code join and pairing (asked for when first used) -->
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" tools:node="remove" />
+    <application android:label="@string/app_name" android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher"
+        android:allowBackup="false" android:extractNativeLibs="false" android:supportsRtl="true"
+        android:appCategory="productivity">
+        <!-- the Rust library plenty-shell loads when the app isn't open (sync, link checks, widgets, reminders) -->
+        <meta-data android:name="org.plentysoftware.rust_lib" android:value="plenty_bookmarks" />
+        <activity android:name="org.plentysoftware.shell.PlentyActivity" android:exported="true" android:label="@string/app_home_name"
+            android:launchMode="singleTask" android:windowSoftInputMode="adjustResize"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|keyboard|density|fontScale|uiMode">
+            <meta-data android:name="android.app.lib_name" android:value="plenty_bookmarks" />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!-- the share sheet's "Bookmarks": saves to the last folder used -->
+            <intent-filter android:label="@string/bm_share_save">
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity>
+        <!-- the share sheet's "Add to reading list" (widget::opened_component tells the two apart) -->
+        <activity-alias android:name="org.plentysoftware.bookmarks.AddToReadingList" android:exported="true"
+            android:targetActivity="org.plentysoftware.shell.PlentyActivity" android:label="@string/bm_share_reading">
+            <intent-filter android:label="@string/bm_share_reading">
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity-alias>
+        <!-- reading reminders and Remind me to read this: plenty-shell's PlentyReminder, set again after a restart -->
+        <receiver android:name="org.plentysoftware.shell.PlentyReminder" android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED" />
+            </intent-filter>
+        </receiver>
+        <!-- the folder widget (favourites) and the reading list widget: plenty-shell's PlentyWidget with list rows -->
+        <receiver android:name="org.plentysoftware.bookmarks.FolderWidget" android:exported="true" android:label="@string/bm_widget_folder">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/bm_widget_folder_info" />
+        </receiver>
+        <receiver android:name="org.plentysoftware.bookmarks.ReadingWidget" android:exported="true" android:label="@string/bm_widget_reading">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/bm_widget_reading_info" />
+        </receiver>
+        <service android:name="org.plentysoftware.shell.PlentyWidgetRows" android:exported="false"
+            android:permission="android.permission.BIND_REMOTEVIEWS" />
+        <activity android:name="org.plentysoftware.shell.PlentyWidgetTap" android:exported="false"
+            android:excludeFromRecents="true" android:noHistory="true" android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+        <!-- the Quick Settings tile "Save copied link": plenty-shell's PlentyTile, opening the app at its place -->
+        <service android:name="org.plentysoftware.bookmarks.SaveTile" android:exported="true" android:label="@string/bm_tile"
+            android:icon="@drawable/plenty_notification" android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter><action android:name="android.service.quicksettings.action.QS_TILE" /></intent-filter>
+            <meta-data android:name="org.plentysoftware.tile_open" android:value="tile:save-copied" />
+        </service>
+    </application>
+</manifest>

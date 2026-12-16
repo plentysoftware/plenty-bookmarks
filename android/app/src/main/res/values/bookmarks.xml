@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Plenty Bookmarks</string>
+    <string name="app_home_name">Bookmarks</string>
+    <string name="bm_share_save">Bookmarks</string>
+    <string name="bm_share_reading">Add to reading list</string>
+    <string name="bm_widget_folder_description">Your favourite links</string>
+    <string name="bm_widget_reading_description">Your reading list, with how far you\'ve read</string>
+    <string name="bm_widget_folder">Bookmarks favourites</string>
+    <string name="bm_widget_reading">Reading list</string>
+    <string name="bm_tile">Save copied link</string>
+</resources>

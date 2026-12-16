@@ -1,0 +1,25 @@
+[package]
+name = "bookmarks-logic"
+description = "Plenty Bookmarks' app logic without screens: what's kept in Plenty Core's store, the changes people make (with Undo and the bin), saving from the share sheet, fetching details and page copies, link checks, locked folders sealed end to end, Plenty Connect's round and public folder links, other-device sync, Your data and Backups, the Settings pages, the widgets, all testable on a computer through the Phone and Net traits"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+bookmarks = { path = "../bookmarks" }
+jiff = { version = "0.2", default-features = false, features = ["std", "tzdb-bundle-always"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+plenty-store = { path = "../../plenty-core/crates/plenty-store" }
+plenty-model = { path = "../../plenty-core/crates/plenty-model" }
+plenty-ui = { path = "../../plenty-core/crates/plenty-ui" }
+plenty-sync = { path = "../../plenty-core/crates/plenty-sync", default-features = false }
+plenty-backup = { path = "../../plenty-core/crates/plenty-backup" }
+plenty-crypto = { path = "../../plenty-core/crates/plenty-crypto" }
+plenty-links = { path = "../../plenty-core/crates/plenty-links" }
+plenty-web = { path = "../../plenty-core/crates/plenty-web" }
+
+[dev-dependencies]
+tempfile = "3"
+
+[lints]
+workspace = true

@@ -1,0 +1,1231 @@
+// Plenty Bookmarks (design handover 1.0.0): Links, Folders and Reading list, a link, Add a link, a folder, the reader
+// view, search, Clean up, first open, Settings and the bin. Made of plenty-ui pieces only; the app's own layouts are
+// its link rows and folder cards.
+import { PlentyTheme, PlentyWindow, SettingsRowData, SettingsSectionData, SettingsPage, SettingsList, FirstOpen, RecycleBin, BinItem, Dialog, Choice, Message, BottomBar, Tab, Button, IconButton, Chip, TopBar, Card, MainAction, TextBox, PasswordFields, Row, SwitchRow, SectionTitle, ShareSheet, SharePlace, SharePerson, ColourPicker, LockScreen, QrCode, PlentyMenu, MenuItem, SelectBar, BarAction, TagChips, TagRow, TagPicker, ProgressRow, ReaderView, ReaderPanel, MdBlock, SwatchPicker, TimePicker } from "@plenty/plenty.slint";
+import { ScrollView } from "std-widgets.slint";
+export { PlentyTheme, SettingsSectionData, SettingsRowData, BinItem, Tab, SharePlace, SharePerson, MenuItem, TagRow, MdBlock }
+
+export struct LinkRow { id: string, title: string, line: string, letter: string, colour: color, icon: image, has-icon: bool, shared: bool, reading: bool, broken: bool, downloaded: bool, waiting: string, progress: int, selected: bool }
+export struct LinkGroup { title: string, rows: [LinkRow] }
+export struct FolderCard { id: string, name: string, line: string, count: string, icon: image, colour: color, has-colour: bool, kind: int }
+export struct CardGroup { title: string, cards: [FolderCard] }
+export struct PageItem { kind: int, id: string, title: string, line: string, value: string, button: string }
+export struct FormField { kind: int, key: string, label: string, value: string, hint: string, options: [string], chosen: int, hour: string, minute: string, pm: bool, words: string }
+export struct Pinned { id: string, title: string }
+
+// One link's row: the site's icon (or its first letter in a circle in a colour from the site), the title, "site ·
+// folder · tags", a people icon when its folder is shared, a book when it's on your reading list; held to select.
+component LinkRowView inherits Rectangle {
+    in property <LinkRow> row;
+    in property <bool> selecting;
+    in property <string> reading-word: "On the reading list";
+    in property <string> shared-word: "Shared";
+    in property <string> downloaded-word: "Downloaded for offline";
+    in property <string> selected-word: "Selected";
+    in property <bool> show-progress;
+    callback tapped(string);
+    callback held(string);
+    property <bool> was-held;
+    min-height: max(72px, PlentyTheme.touch);
+    background: ta.pressed ? #80808020 : root.row.selected ? PlentyTheme.accent.with-alpha(0.18) : transparent;
+    accessible-role: button;
+    accessible-label: root.row.title + ", " + root.row.line + (root.row.shared ? ", " + root.shared-word : "") + (root.row.reading ? ", " + root.reading-word : "") + (root.row.downloaded ? ", " + root.downloaded-word : "") + (root.row.selected ? ", " + root.selected-word : "");
+    accessible-action-default => { root.tapped(root.row.id); }
+    accessible-action-expand => { root.held(root.row.id); }
+    VerticalLayout {
+        HorizontalLayout {
+            padding-left: 16px;
+            padding-right: 16px;
+            padding-top: 10px;
+            padding-bottom: 10px;
+            spacing: 14px;
+            Rectangle {
+                width: 44px;
+                height: 44px;
+                y: (parent.height - self.height) / 2;
+                border-radius: 22px;
+                background: root.row.has-icon ? #ffffff : root.row.colour;
+                if root.row.has-icon: Image { source: root.row.icon; width: 28px; height: 28px; accessible-role: none; }
+                if !root.row.has-icon: Text { text: root.row.letter; color: #ffffff; font-size: 1.214rem; font-weight: 700; accessible-role: none; }
+                if root.row.selected: Rectangle {
+                    border-radius: 22px;
+                    background: PlentyTheme.accent;
+                    Image { source: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/check.svg"); colorize: PlentyTheme.on-accent; width: 24px; height: 24px; accessible-role: none; }
+                }
+            }
+            VerticalLayout {
+                alignment: center;
+                horizontal-stretch: 1;
+                Text { text: root.row.title; color: PlentyTheme.text; font-size: 1.143rem; wrap: word-wrap; max-height: 3.4rem; overflow: elide; accessible-role: none; }
+                HorizontalLayout {
+                    spacing: 4px;
+                    Text { text: root.row.line; color: root.row.broken ? PlentyTheme.danger : PlentyTheme.quiet; font-size: 0.929rem; overflow: elide; horizontal-stretch: 1; accessible-role: none; }
+                    if root.row.shared: Image { source: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/people.svg"); colorize: PlentyTheme.quiet; width: 16px; height: 16px; accessible-role: none; }
+                }
+            }
+            if root.row.reading && !root.row.downloaded && root.row.waiting == "": Image { source: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/book.svg"); colorize: PlentyTheme.text-accent; width: 24px; height: 24px; y: (parent.height - self.height) / 2; accessible-role: none; }
+            if root.row.downloaded: Image { source: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/check-circle.svg"); colorize: PlentyTheme.money-in; width: 24px; height: 24px; y: (parent.height - self.height) / 2; accessible-role: none; }
+            if root.row.waiting != "": Text { text: root.row.waiting; color: PlentyTheme.quiet; font-size: 0.857rem; vertical-alignment: center; accessible-role: none; }
+        }
+        if root.show-progress && root.row.progress >= 1: HorizontalLayout {
+            padding-left: 74px;
+            padding-right: 16px;
+            padding-bottom: 8px;
+            Rectangle {
+                height: 4px;
+                border-radius: 2px;
+                background: PlentyTheme.quiet.with-alpha(0.25);
+                accessible-role: AccessibleRole.progress-indicator;
+                accessible-value: root.row.progress + "%";
+                Rectangle { x: 0; width: parent.width * min(100, root.row.progress) / 100; height: parent.height; border-radius: 2px; background: PlentyTheme.accent; }
+            }
+        }
+    }
+    ta := TouchArea {
+        clicked => {
+            if (!root.was-held) { root.tapped(root.row.id); }
+            root.was-held = false;
+        }
+    }
+    Timer {
+        interval: 550ms;
+        running: ta.pressed && !root.was-held;
+        triggered => { root.was-held = true; root.held(root.row.id); }
+    }
+}
+
+// A folder's card on the Folders tab: its icon in its own colour, its name, its line, the count and ›.
+component FolderCardView inherits Rectangle {
+    in property <FolderCard> card;
+    callback tapped(string, int);
+    callback held(string, int);
+    property <bool> was-held;
+    min-height: max(64px, PlentyTheme.touch);
+    background: ta.pressed ? #80808020 : transparent;
+    accessible-role: button;
+    accessible-label: root.card.name + (root.card.line == "" ? "" : ", " + root.card.line) + ", " + root.card.count;
+    accessible-action-default => { root.tapped(root.card.id, root.card.kind); }
+    accessible-action-expand => { root.held(root.card.id, root.card.kind); }
+    HorizontalLayout {
+        padding-left: 16px;
+        padding-right: 12px;
+        padding-top: 8px;
+        padding-bottom: 8px;
+        spacing: 14px;
+        Image { source: root.card.icon; colorize: root.card.has-colour ? root.card.colour : PlentyTheme.text-accent; width: 26px; height: 26px; y: (parent.height - self.height) / 2; accessible-role: none; }
+        VerticalLayout {
+            alignment: center;
+            horizontal-stretch: 1;
+            Text { text: root.card.name; color: PlentyTheme.text; font-size: 1.143rem; wrap: word-wrap; accessible-role: none; }
+            if root.card.line != "": Text { text: root.card.line; color: PlentyTheme.quiet; font-size: 0.929rem; wrap: word-wrap; accessible-role: none; }
+        }
+        Text { text: root.card.count; color: PlentyTheme.quiet; font-size: 1rem; vertical-alignment: center; accessible-role: none; }
+        Image { source: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/chevron.svg"); colorize: PlentyTheme.quiet; width: 20px; height: 20px; y: (parent.height - self.height) / 2; accessible-role: none; }
+    }
+    ta := TouchArea {
+        clicked => {
+            if (!root.was-held) { root.tapped(root.card.id, root.card.kind); }
+            root.was-held = false;
+        }
+    }
+    Timer {
+        interval: 550ms;
+        running: ta.pressed && !root.was-held;
+        triggered => { root.was-held = true; root.held(root.card.id, root.card.kind); }
+    }
+}
+
+export component BookmarksWindow inherits PlentyWindow {
+    title: "Plenty Bookmarks";
+    background: PlentyTheme.page;
+    depth: root.lock-shown ? (root.lock-can-cancel ? 1 : 0) : (root.dialog != 0 ? 1 : 0) + (root.selecting ? 1 : 0) + (root.screen != 0 && root.screen != 2 ? 1 : 0) + (root.screen == 0 && root.tab != 0 ? 1 : 0);
+    go-back => {
+        if (root.lock-shown) { if (root.lock-can-cancel) { root.lock-cancel(); } }
+        else if (root.dialog == 1) { root.dialog = 0; root.chose(-1); }
+        else if (root.dialog != 0) { root.dialog = 0; }
+        else if (root.selecting) { root.select-done(); }
+        else if (root.screen == 1) { root.settings-back(); }
+        else if (root.screen == 6) { root.screen = 1; }
+        else if (root.screen != 0 && root.screen != 2) { root.back(); }
+        else if (root.screen == 0) { root.tab-chosen(0); }
+    }
+
+    // 0 the tabs, 1 Settings, 2 first open, 3 a link, 4 the reader, 5 a folder, 6 the bin, 7 a page, 8 a form,
+    // 9 search, 10 the tag picker
+    in-out property <int> screen: 2;
+    // 0 none, 1 a choice, 2 a menu, 9 a question, 10 the share sheet, 12 a QR code, 13 words to type, 14 Text and
+    // theme, 15 a password, 11 the colour picker
+    in-out property <int> dialog;
+    in-out property <string> message;
+    in property <bool> message-undo;
+    in property <bool> long-messages;
+    in property <string> message-action;
+    callback undo();
+    callback refresh();
+    callback back();
+    in property <string> w-use: "Use";
+    in property <string> w-cancel: "Cancel";
+    in property <string> w-close: "Close";
+    in property <string> w-settings: "Settings";
+    in property <string> w-save: "Save";
+    in property <string> w-add: "Add";
+    in property <string> w-more: "More";
+    in property <string> w-sort: "Sort";
+    in property <string> w-filter: "Filter";
+    in property <string> w-share: "Share";
+    in property <string> w-open-browser: "Open in the browser";
+    in property <string> w-favourite: "Favourite";
+    in property <string> w-search: "Search";
+    in property <string> w-reading-word: "On the reading list";
+    in property <string> w-shared-word: "Shared";
+    in property <string> w-downloaded-word: "Downloaded for offline";
+    in property <string> w-selected-word: "Selected";
+    in property <string> w-text-theme: "Text and theme";
+    in property <string> w-done: "Done";
+
+    // ---------------------------------------------------------------- the tabs
+    in property <[Tab]> tabs;
+    in-out property <int> tab;
+    callback tab-chosen(int);
+    callback settings-opened();
+    callback add-tapped();
+    callback more-tapped();
+    callback sort-tapped();
+    callback search-opened(string);
+    callback row-tapped(string);
+    callback row-held(string);
+    in property <string> empty-line;
+
+    // Links
+    in property <string> links-title;
+    in property <string> links-hint;
+    in property <[string]> links-chips;
+    in-out property <int> links-chip;
+    callback links-chip-chosen(int);
+    in property <[Pinned]> pinned;
+    callback pinned-tapped(string);
+    callback pinned-held(string);
+    in property <[LinkGroup]> groups;
+
+    // Folders
+    in property <string> folders-title;
+    in property <string> folders-hint;
+    in property <[string]> folders-chips;
+    in-out property <int> folders-chip;
+    callback folders-chip-chosen(int);
+    in property <[CardGroup]> card-groups;
+    callback card-tapped(string, int);
+    callback card-held(string, int);
+
+    // Reading list
+    in property <string> reading-title;
+    in property <string> reading-hint;
+    in property <[string]> reading-chips;
+    in-out property <int> reading-chip;
+    callback reading-chip-chosen(int);
+    in property <string> reminder-card;
+    callback reminder-tapped();
+    in property <string> nudge-title;
+    in property <string> nudge-line;
+    in property <string> nudge-keep;
+    in property <string> nudge-review;
+    callback nudge-answered(bool);
+    in property <[LinkRow]> reading-rows;
+
+    // selecting
+    in-out property <bool> selecting;
+    in property <string> select-count;
+    in property <string> w-move: "Move";
+    in property <string> w-tag: "Tag";
+    in property <string> w-to-reading: "Add to reading list";
+    in property <string> w-delete: "Delete";
+    callback select-done();
+    callback select-action(string);
+
+    // ---------------------------------------------------------------- a link
+    in property <string> ln-id;
+    in property <string> ln-letter;
+    in property <color> ln-colour;
+    in property <image> ln-picture;
+    in property <bool> ln-has-picture;
+    in property <string> ln-site;
+    in property <string> ln-title;
+    in property <string> ln-saved;
+    in property <bool> ln-favourite;
+    in property <bool> ln-has-copy;
+    in property <string> ln-open;
+    in property <string> ln-read-copy;
+    in property <string> ln-tags-label;
+    in property <[TagRow]> ln-tags;
+    in property <string> ln-add-tags;
+    in property <string> ln-note-label;
+    in property <string> ln-note;
+    in property <string> ln-reading-label;
+    in-out property <bool> ln-reading;
+    in property <string> ln-folder-label;
+    in property <string> ln-folder;
+    in property <string> ln-copy-label;
+    in property <string> ln-copy;
+    in property <string> ln-check-label;
+    in property <string> ln-check;
+    in property <bool> ln-check-ok;
+    in property <bool> ln-check-bad;
+    in property <[string]> ln-check-buttons;
+    in property <string> ln-address-label;
+    in property <string> ln-address;
+    callback ln-open-tapped();
+    callback ln-copy-tapped();
+    callback ln-star();
+    callback ln-share();
+    callback ln-browser();
+    callback ln-tags-tapped();
+    callback ln-tag-tapped(int);
+    callback ln-reading-toggled(bool);
+    callback ln-folder-tapped();
+    callback ln-copy-row();
+    callback ln-check-button(int);
+    callback ln-address-tapped();
+
+    // ---------------------------------------------------------------- the reader
+    in property <string> rd-meta;
+    in property <string> rd-title;
+    in property <[MdBlock]> rd-blocks;
+    in property <float> rd-scale: 1.1;
+    in property <length> rd-gap: 14px;
+    in property <color> rd-page: #000000;
+    in property <color> rd-words: #D9D9D9;
+    in property <color> rd-quiet: #A8B0BD;
+    in property <bool> rd-serif;
+    in property <int> rd-start;
+    in property <int> rd-go;
+    in-out property <float> rd-size: 3;
+    in-out property <float> rd-spacing: 3;
+    in-out property <int> rd-theme;
+    in-out property <int> rd-font;
+    in property <[string]> rd-themes;
+    in property <[string]> rd-fonts;
+    in property <string> rd-size-label;
+    in property <string> rd-spacing-label;
+    in property <string> rd-theme-label;
+    in property <string> rd-font-label;
+    in property <string> rd-main;
+    callback rd-moved(int);
+    callback rd-link(string);
+    callback rd-look(float, float, int, int);
+    callback rd-main-tapped();
+    callback rd-share();
+    callback rd-browser();
+
+    // ---------------------------------------------------------------- a folder
+    in property <string> fd-title;
+    in property <string> fd-line;
+    in property <bool> fd-shared;
+    in property <string> fd-share-title;
+    in property <string> fd-share-line;
+    in property <string> fd-public-title;
+    in property <string> fd-public-line;
+    in-out property <bool> fd-public;
+    in property <bool> fd-can-share;
+    in property <[string]> fd-tags;
+    in-out property <int> fd-tag: -1;
+    in property <[FolderCard]> fd-inside;
+    in property <[LinkRow]> fd-rows;
+    callback fd-share-tapped();
+    callback fd-public-toggled(bool);
+    callback fd-public-tapped();
+    callback fd-tag-chosen(int);
+    callback fd-search();
+
+    // ---------------------------------------------------------------- a page and a form
+    in property <string> pg-title;
+    in property <string> pg-subtitle;
+    in property <[string]> pg-chips;
+    in-out property <int> pg-chip;
+    in property <[PageItem]> pg-items;
+    in property <string> pg-main;
+    in property <bool> pg-has-more;
+    callback pg-chip-chosen(int);
+    callback pg-tapped(string);
+    callback pg-button(string);
+    callback pg-main-tapped();
+    in property <string> fm-title;
+    in property <string> fm-card;
+    in property <string> fm-card-button;
+    in property <[FormField]> fm-fields;
+    in property <string> fm-problem;
+    callback fm-card-tapped();
+    callback fm-text(int, string);
+    callback fm-chip(int, int);
+    callback fm-switch(int, bool);
+    callback fm-open(int);
+    callback fm-time(int, int, int);
+    callback fm-half(int, bool);
+    callback fm-save();
+    in property <string> w-earlier;
+    in property <string> w-later;
+
+    // ---------------------------------------------------------------- search
+    in-out property <string> sr-text;
+    in property <int> sr-focus;
+    in property <[string]> sr-chips;
+    in-out property <int> sr-chip;
+    in property <[PageItem]> sr-items;
+    callback sr-typed(string);
+    callback sr-chip-chosen(int);
+    callback sr-tapped(string);
+
+    // ---------------------------------------------------------------- the tag picker
+    in property <string> tp-title;
+    in property <[TagRow]> tp-chosen;
+    in property <[string]> tp-suggestions;
+    in property <string> tp-add;
+    in-out property <string> tp-text;
+    in property <string> tp-hint;
+    callback tp-typed(string);
+    callback tp-pick(int);
+    callback tp-add-tapped();
+    callback tp-remove(int);
+    callback tp-done();
+
+    // ---------------------------------------------------------------- first open
+    in property <string> fo-title;
+    in property <string> fo-body;
+    in property <string> fo-main;
+    in property <string> fo-second;
+    in property <string> fo-third;
+    in property <string> fo-link;
+    callback fo-start();
+    callback fo-backup();
+    callback fo-join();
+    callback fo-privacy();
+
+    // ---------------------------------------------------------------- Settings
+    in property <string> settings-title;
+    in property <string> settings-header;
+    in property <string> settings-line;
+    in property <image> settings-header-icon;
+    in property <bool> settings-has-header-icon;
+    in property <bool> settings-header-is-app;
+    in property <[SettingsSectionData]> settings-sections;
+    callback settings-back();
+    callback settings-searched(string);
+    callback settings-tapped(int, int);
+    callback settings-toggled(int, int, bool);
+    in property <string> choice-title;
+    in property <[string]> choice-options;
+    in-out property <int> choice-index;
+    callback chose(int);
+    in property <string> bin-title;
+    in property <string> bin-explain;
+    in property <string> bin-nothing;
+    in property <string> bin-empty-label;
+    in property <string> bin-restore;
+    in property <[BinItem]> bin-items;
+    callback bin-restored(int);
+    callback bin-empty();
+
+    // menus, questions, words to type
+    in property <[MenuItem]> menu-items;
+    in property <bool> menu-at-action;
+    callback menu-picked(int);
+    in property <string> ask-title;
+    in property <string> ask-text;
+    in property <string> ask-yes;
+    in property <string> ask-no;
+    in property <bool> ask-danger;
+    callback asked(bool);
+    in property <string> type-title;
+    in property <string> type-label;
+    in-out property <string> type-text;
+    in property <string> type-problem;
+    callback typed-done(string);
+    in property <string> pw-title;
+    in property <string> pw-line;
+    in-out property <string> pw-first;
+    in-out property <string> pw-second;
+    in property <bool> pw-two;
+    in property <string> pw-problem;
+    callback pw-done(string, string);
+    // the share sheet
+    in property <string> sh-title;
+    in property <[SharePlace]> sh-places;
+    in property <[SharePerson]> sh-people;
+    in property <string> sh-info;
+    in property <string> sh-off;
+    in property <string> sh-view;
+    in property <string> sh-edit;
+    callback sh-right(int, int);
+    callback sh-done();
+    // a QR code
+    in property <string> qr-title;
+    in property <image> qr-code;
+    in property <string> qr-hint;
+    callback qr-closed();
+    // the colour picker (plenty_ui::colour_glue!)
+    in property <string> colour-title;
+    in property <[color]> colour-palette;
+    in property <color> colour-chosen;
+    in property <image> colour-wheel;
+    in-out property <float> colour-brightness: 1.0;
+    in-out property <string> colour-code;
+    in property <string> colour-swatch;
+    in property <string> colour-brightness-label;
+    in property <string> colour-code-label;
+    in property <string> colour-hint;
+    callback colour-swatch-chosen(int);
+    callback colour-picked(length, length, length);
+    callback colour-brightness-moved(float);
+    callback colour-code-typed(string);
+    callback colour-use();
+    // App lock (plenty_ui::lock_glue!)
+    in-out property <bool> lock-shown;
+    in property <string> lock-title;
+    in property <bool> lock-wrong;
+    in property <int> lock-kind: 1;
+    in property <bool> lock-can-switch;
+    in property <bool> lock-can-cancel;
+    in property <string> lock-pin-shown;
+    in property <[bool]> lock-dots;
+    in property <string> lock-path;
+    in property <string> lock-pattern-label;
+    in property <string> lock-pin-label;
+    in property <string> lock-fingerprint-label;
+    in property <string> lock-cancel-label;
+    in property <string> lock-delete-label;
+    in property <string> lock-ok-label;
+    callback lock-key(string);
+    callback lock-switch(int);
+    callback lock-dot-touch(length, length, length, bool);
+    callback lock-fingerprint();
+    callback lock-cancel();
+
+    // ================================================================ the tabs
+    if root.screen == 0: VerticalLayout {
+        if root.selecting: SelectBar {
+            count: root.select-count;
+            close-label: root.w-close;
+            close => { root.select-done(); }
+            BarAction { label: root.w-move; clicked => { root.select-action("move"); } }
+            BarAction { label: root.w-tag; clicked => { root.select-action("tag"); } }
+            BarAction { label: root.w-more; clicked => { root.select-action("more"); } }
+        }
+        if !root.selecting && root.tab == 0: TopBar {
+            title: root.links-title;
+            searchable: true;
+            search-hint: root.links-hint;
+            searched(t) => { root.search-opened(t); }
+            chips: root.links-chips;
+            chip <=> root.links-chip;
+            chip-chosen(i) => { root.links-chip-chosen(i); }
+            IconButton { icon: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/sort.svg"); label: root.w-sort; clicked => { root.sort-tapped(); } }
+            IconButton { icon: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/filter.svg"); label: root.w-filter; clicked => { root.search-opened(""); } }
+            IconButton { icon: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/more.svg"); label: root.w-more; clicked => { root.more-tapped(); } }
+            IconButton { icon: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/gear.svg"); label: root.w-settings; clicked => { root.settings-opened(); } }
+        }
+        if !root.selecting && root.tab == 1: TopBar {
+            title: root.folders-title;
+            searchable: true;
+            search-hint: root.folders-hint;
+            searched(t) => { root.search-opened(t); }
+            chips: root.folders-chips;
+            chip <=> root.folders-chip;
+            chip-chosen(i) => { root.folders-chip-chosen(i); }
+            IconButton { icon: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/sort.svg"); label: root.w-sort; clicked => { root.sort-tapped(); } }
+            IconButton { icon: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/more.svg"); label: root.w-more; clicked => { root.more-tapped(); } }
+            IconButton { icon: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/gear.svg"); label: root.w-settings; clicked => { root.settings-opened(); } }
+        }
+        if !root.selecting && root.tab == 2: TopBar {
+            title: root.reading-title;
+            searchable: true;
+            search-hint: root.reading-hint;
+            searched(t) => { root.search-opened(t); }
+            chips: root.reading-chips;
+            chip <=> root.reading-chip;
+            chip-chosen(i) => { root.reading-chip-chosen(i); }
+            IconButton { icon: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/sort.svg"); label: root.w-sort; clicked => { root.sort-tapped(); } }
+            IconButton { icon: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/more.svg"); label: root.w-more; clicked => { root.more-tapped(); } }
+            IconButton { icon: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/gear.svg"); label: root.w-settings; clicked => { root.settings-opened(); } }
+        }
+
+        Rectangle {
+            vertical-stretch: 1;
+            // Links
+            if root.tab == 0: ScrollView {
+                VerticalLayout {
+                    padding: 16px;
+                    spacing: 8px;
+                    if root.pinned.length > 0: HorizontalLayout {
+                        spacing: 8px;
+                        alignment: start;
+                        for p in root.pinned: Rectangle {
+                            min-height: PlentyTheme.touch;
+                            horizontal-stretch: 0;
+                            border-radius: self.height / 2;
+                            background: PlentyTheme.card;
+                            accessible-role: button;
+                            accessible-label: p.title;
+                            accessible-action-default => { root.pinned-tapped(p.id); }
+                            accessible-action-expand => { root.pinned-held(p.id); }
+                            property <bool> was-held;
+                            HorizontalLayout {
+                                padding-left: 14px;
+                                padding-right: 16px;
+                                spacing: 6px;
+                                Image { source: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/star.svg"); colorize: PlentyTheme.text-accent; width: 18px; height: 18px; y: (parent.height - self.height) / 2; accessible-role: none; }
+                                Text { text: p.title; color: PlentyTheme.text; font-size: 1.071rem; vertical-alignment: center; accessible-role: none; }
+                            }
+                            pta := TouchArea {
+                                clicked => {
+                                    if (!parent.was-held) { root.pinned-tapped(p.id); }
+                                    parent.was-held = false;
+                                }
+                            }
+                            Timer {
+                                interval: 550ms;
+                                running: pta.pressed && !parent.was-held;
+                                triggered => { parent.was-held = true; root.pinned-held(p.id); }
+                            }
+                        }
+                    }
+                    if root.groups.length == 0: Text { text: root.empty-line; color: PlentyTheme.quiet; font-size: 1rem; horizontal-alignment: center; wrap: word-wrap; }
+                    for g in root.groups: VerticalLayout {
+                        spacing: 6px;
+                        if g.title != "": SectionTitle { text: g.title; }
+                        Card {
+                            for r in g.rows: LinkRowView {
+                                row: r;
+                                selecting: root.selecting;
+                                reading-word: root.w-reading-word;
+                                shared-word: root.w-shared-word;
+                                downloaded-word: root.w-downloaded-word;
+                                selected-word: root.w-selected-word;
+                                tapped(id) => { root.row-tapped(id); }
+                                held(id) => { root.row-held(id); }
+                            }
+                        }
+                    }
+                    Rectangle { height: 96px; }
+                }
+            }
+            // Folders
+            if root.tab == 1: ScrollView {
+                VerticalLayout {
+                    padding: 16px;
+                    spacing: 8px;
+                    for g in root.card-groups: VerticalLayout {
+                        spacing: 6px;
+                        if g.title != "": SectionTitle { text: g.title; }
+                        Card {
+                            for c in g.cards: FolderCardView {
+                                card: c;
+                                tapped(id, kind) => { root.card-tapped(id, kind); }
+                                held(id, kind) => { root.card-held(id, kind); }
+                            }
+                        }
+                    }
+                    Rectangle { height: 96px; }
+                }
+            }
+            // Reading list
+            if root.tab == 2: ScrollView {
+                VerticalLayout {
+                    padding: 16px;
+                    spacing: 8px;
+                    if root.reminder-card != "": Card {
+                        Row {
+                            has-icon: true;
+                            icon: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/bell.svg");
+                            label: root.reminder-card;
+                            opens: true;
+                            clicked => { root.reminder-tapped(); }
+                        }
+                    }
+                    if root.nudge-title != "": Card {
+                        VerticalLayout {
+                            padding: 16px;
+                            spacing: 8px;
+                            Text { text: root.nudge-title; color: PlentyTheme.text; font-size: 1.143rem; font-weight: 700; wrap: word-wrap; }
+                            Text { text: root.nudge-line; color: PlentyTheme.quiet; font-size: 1rem; wrap: word-wrap; }
+                            HorizontalLayout {
+                                spacing: 8px;
+                                Button { label: root.nudge-keep; clicked => { root.nudge-answered(true); } }
+                                Button { label: root.nudge-review; main: true; clicked => { root.nudge-answered(false); } }
+                            }
+                        }
+                    }
+                    if root.reading-rows.length == 0: Text { text: root.empty-line; color: PlentyTheme.quiet; font-size: 1rem; horizontal-alignment: center; wrap: word-wrap; }
+                    if root.reading-rows.length > 0: Card {
+                        for r in root.reading-rows: LinkRowView {
+                            row: r;
+                            show-progress: true;
+                            selecting: root.selecting;
+                            reading-word: root.w-reading-word;
+                            shared-word: root.w-shared-word;
+                            downloaded-word: root.w-downloaded-word;
+                            selected-word: root.w-selected-word;
+                            tapped(id) => { root.row-tapped(id); }
+                            held(id) => { root.row-held(id); }
+                        }
+                    }
+                    Rectangle { height: 96px; }
+                }
+            }
+            if !root.selecting: MainAction {
+                x: parent.width - self.width - 16px;
+                y: parent.height - self.height - 16px;
+                label: root.w-add;
+                clicked => { root.add-tapped(); }
+            }
+        }
+        BottomBar {
+            tabs: root.tabs;
+            current <=> root.tab;
+            chosen(i) => { root.tab-chosen(i); }
+        }
+    }
+
+    // ================================================================ a link
+    if root.screen == 3: VerticalLayout {
+        TopBar {
+            title: "";
+            back: true;
+            go-back => { root.back(); }
+            IconButton { icon: root.ln-favourite ? @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/star-filled.svg") : @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/star.svg"); label: root.w-favourite; clicked => { root.ln-star(); } }
+            IconButton { icon: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/share.svg"); label: root.w-share; clicked => { root.ln-share(); } }
+            IconButton { icon: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/open-elsewhere.svg"); label: root.w-open-browser; clicked => { root.ln-browser(); } }
+            IconButton { icon: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/more.svg"); label: root.w-more; clicked => { root.more-tapped(); } }
+        }
+        ScrollView {
+            vertical-stretch: 1;
+            VerticalLayout {
+                padding: 16px;
+                spacing: 12px;
+                Rectangle {
+                    height: 180px;
+                    border-radius: PlentyTheme.card-corner;
+                    background: root.ln-has-picture ? #00000000 : root.ln-colour.darker(0.6);
+                    clip: true;
+                    if root.ln-has-picture: Image { source: root.ln-picture; width: parent.width; height: parent.height; image-fit: cover; accessible-role: none; }
+                    if !root.ln-has-picture: HorizontalLayout {
+                        alignment: center;
+                        spacing: 16px;
+                        Rectangle {
+                            width: 72px;
+                            height: 72px;
+                            y: (parent.height - self.height) / 2;
+                            border-radius: 36px;
+                            background: root.ln-colour;
+                            Text { text: root.ln-letter; color: #ffffff; font-size: 2rem; font-weight: 700; accessible-role: none; }
+                        }
+                        Text { text: root.ln-site; color: #ffffffcc; font-size: 1.143rem; vertical-alignment: center; accessible-role: none; }
+                    }
+                }
+                Text { text: root.ln-title; color: PlentyTheme.text; font-size: 1.714rem; font-weight: 700; wrap: word-wrap; accessible-role: AccessibleRole.text; }
+                Text { text: root.ln-saved; color: PlentyTheme.quiet; font-size: 1rem; wrap: word-wrap; }
+                HorizontalLayout {
+                    spacing: 8px;
+                    Button { label: root.ln-open; main: true; clicked => { root.ln-open-tapped(); } }
+                    if root.ln-has-copy: Button { label: root.ln-read-copy; clicked => { root.ln-copy-tapped(); } }
+                }
+                Card {
+                    VerticalLayout {
+                        padding: 16px;
+                        spacing: 8px;
+                        Text { text: root.ln-tags-label; color: PlentyTheme.quiet; font-size: 0.929rem; }
+                        TagChips { rows: root.ln-tags; tapped(i) => { root.ln-tag-tapped(i); } }
+                        Button { label: root.ln-add-tags; tonal: true; clicked => { root.ln-tags-tapped(); } }
+                        if root.ln-note != "": Text { text: root.ln-note-label; color: PlentyTheme.quiet; font-size: 0.929rem; }
+                        if root.ln-note != "": Text { text: root.ln-note; color: PlentyTheme.text; font-size: 1.071rem; wrap: word-wrap; }
+                    }
+                }
+                Card {
+                    SwitchRow { label: root.ln-reading-label; on <=> root.ln-reading; toggled(on) => { root.ln-reading-toggled(on); } }
+                    Row { label: root.ln-folder-label; value: root.ln-folder; opens: true; clicked => { root.ln-folder-tapped(); } }
+                    Row { label: root.ln-copy-label; line: root.ln-copy; opens: true; clicked => { root.ln-copy-row(); } }
+                    Row { label: root.ln-check-label; line: root.ln-check; line-danger: root.ln-check-bad; clicked => { root.ln-check-button(0); } }
+                    if root.ln-check-buttons.length > 0: HorizontalLayout {
+                        padding-left: 16px;
+                        padding-right: 16px;
+                        padding-bottom: 8px;
+                        spacing: 8px;
+                        for b[i] in root.ln-check-buttons: Button { label: b; tonal: true; clicked => { root.ln-check-button(i + 1); } }
+                    }
+                    Row { label: root.ln-address-label; line: root.ln-address; clicked => { root.ln-address-tapped(); } }
+                }
+                Rectangle { height: 24px; }
+            }
+        }
+        Rectangle { height: PlentyTheme.inset-bottom; }
+    }
+
+    // ================================================================ the reader
+    if root.screen == 4: VerticalLayout {
+        TopBar {
+            title: "";
+            back: true;
+            go-back => { root.back(); }
+            IconButton { icon: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/type.svg"); label: root.w-text-theme; clicked => { root.dialog = 14; } }
+            IconButton { icon: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/share.svg"); label: root.w-share; clicked => { root.rd-share(); } }
+            IconButton { icon: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/open-elsewhere.svg"); label: root.w-open-browser; clicked => { root.rd-browser(); } }
+            IconButton { icon: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/more.svg"); label: root.w-more; clicked => { root.more-tapped(); } }
+        }
+        ReaderView {
+            vertical-stretch: 1;
+            meta: root.rd-meta;
+            title: root.rd-title;
+            blocks: root.rd-blocks;
+            scale: root.rd-scale;
+            gap: root.rd-gap;
+            page: root.rd-page;
+            words: root.rd-words;
+            quiet: root.rd-quiet;
+            serif: root.rd-serif;
+            start-at: root.rd-start;
+            go-to: root.rd-go;
+            moved(p) => { root.rd-moved(p); }
+            link(u) => { root.rd-link(u); }
+        }
+        Rectangle { height: PlentyTheme.inset-bottom; background: root.rd-page; }
+    }
+
+    // ================================================================ a folder
+    if root.screen == 5: VerticalLayout {
+        if root.selecting: SelectBar {
+            count: root.select-count;
+            close-label: root.w-close;
+            close => { root.select-done(); }
+            BarAction { label: root.w-move; clicked => { root.select-action("move"); } }
+            BarAction { label: root.w-tag; clicked => { root.select-action("tag"); } }
+            BarAction { label: root.w-more; clicked => { root.select-action("more"); } }
+        }
+        if !root.selecting: TopBar {
+            title: root.fd-title;
+            subtitle: root.fd-line;
+            back: true;
+            go-back => { root.back(); }
+            IconButton { icon: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/search.svg"); label: root.w-search; clicked => { root.fd-search(); } }
+            if root.fd-can-share: IconButton { icon: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/share.svg"); label: root.w-share; clicked => { root.fd-share-tapped(); } }
+            IconButton { icon: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/more.svg"); label: root.w-more; clicked => { root.more-tapped(); } }
+        }
+        Rectangle {
+            vertical-stretch: 1;
+            ScrollView {
+                VerticalLayout {
+                    padding: 16px;
+                    spacing: 10px;
+                    if root.fd-shared: Card {
+                        Row { has-icon: true; icon: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/people.svg"); label: root.fd-share-title; line: root.fd-share-line; opens: true; clicked => { root.fd-share-tapped(); } }
+                        SwitchRow { label: root.fd-public-title; line: root.fd-public-line; on <=> root.fd-public; toggled(on) => { root.fd-public-toggled(on); } }
+                        if root.fd-public: Row { label: root.fd-public-title; line: root.fd-public-line; opens: true; clicked => { root.fd-public-tapped(); } }
+                    }
+                    if root.fd-tags.length > 0: HorizontalLayout {
+                        spacing: 8px;
+                        alignment: start;
+                        for t[i] in root.fd-tags: Chip { label: t; chosen: root.fd-tag == i; clicked => { root.fd-tag-chosen(i); } }
+                    }
+                    if root.fd-inside.length > 0: Card {
+                        for c in root.fd-inside: FolderCardView {
+                            card: c;
+                            tapped(id, kind) => { root.card-tapped(id, kind); }
+                            held(id, kind) => { root.card-held(id, kind); }
+                        }
+                    }
+                    if root.fd-rows.length == 0 && root.fd-inside.length == 0: Text { text: root.empty-line; color: PlentyTheme.quiet; font-size: 1rem; horizontal-alignment: center; wrap: word-wrap; }
+                    if root.fd-rows.length > 0: Card {
+                        for r in root.fd-rows: LinkRowView {
+                            row: r;
+                            selecting: root.selecting;
+                            reading-word: root.w-reading-word;
+                            shared-word: root.w-shared-word;
+                            downloaded-word: root.w-downloaded-word;
+                            selected-word: root.w-selected-word;
+                            tapped(id) => { root.row-tapped(id); }
+                            held(id) => { root.row-held(id); }
+                        }
+                    }
+                    Rectangle { height: 96px; }
+                }
+            }
+            if !root.selecting: MainAction {
+                x: parent.width - self.width - 16px;
+                y: parent.height - self.height - 16px;
+                label: root.w-add;
+                clicked => { root.add-tapped(); }
+            }
+        }
+        Rectangle { height: PlentyTheme.inset-bottom; }
+    }
+
+    // ================================================================ a page and a form
+    if root.screen == 7: VerticalLayout {
+        if root.selecting: SelectBar {
+            count: root.select-count;
+            close-label: root.w-close;
+            close => { root.select-done(); }
+            BarAction { label: root.w-move; clicked => { root.select-action("move"); } }
+            BarAction { label: root.w-delete; clicked => { root.select-action("delete"); } }
+        }
+        if !root.selecting: TopBar {
+            title: root.pg-title;
+            subtitle: root.pg-subtitle;
+            back: true;
+            chips: root.pg-chips;
+            chip <=> root.pg-chip;
+            chip-chosen(i) => { root.pg-chip-chosen(i); }
+            go-back => { root.back(); }
+            if root.pg-has-more: IconButton { icon: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/more.svg"); label: root.w-more; clicked => { root.more-tapped(); } }
+        }
+        ScrollView {
+            vertical-stretch: 1;
+            VerticalLayout {
+                padding: 16px;
+                spacing: 8px;
+                for it in root.pg-items: VerticalLayout {
+                    if it.kind == 0: SectionTitle { text: it.title; }
+                    if it.kind == 1: Row { label: it.title; line: it.line; value: it.value; opens: it.id != ""; clicked => { root.pg-tapped(it.id); } }
+                    if it.kind == 2: Text { text: it.title; color: PlentyTheme.quiet; font-size: 0.929rem; wrap: word-wrap; }
+                    if it.kind == 3: Card {
+                        VerticalLayout {
+                            padding: 16px;
+                            spacing: 8px;
+                            Text { text: it.title; color: PlentyTheme.text; font-size: 1.143rem; font-weight: 700; wrap: word-wrap; }
+                            if it.line != "": Text { text: it.line; color: PlentyTheme.quiet; font-size: 1rem; wrap: word-wrap; }
+                            if it.button != "": HorizontalLayout {
+                                alignment: start;
+                                Button { label: it.button; tonal: true; clicked => { root.pg-button(it.id); } }
+                            }
+                        }
+                    }
+                    if it.kind == 4: Button { label: it.title; main: true; clicked => { root.pg-tapped(it.id); } }
+                    if it.kind == 5: Button { label: it.title; danger: true; clicked => { root.pg-tapped(it.id); } }
+                    if it.kind == 6: LinkRowView {
+                        row: { id: it.id, title: it.title, line: it.line, letter: it.value, colour: PlentyTheme.accent.darker(0.4), selected: it.button == "selected" };
+                        selecting: root.selecting;
+                        tapped(id) => { root.pg-tapped(id); }
+                        held(id) => { root.row-held(id); }
+                    }
+                    if it.kind == 7: Button { label: it.title; clicked => { root.pg-tapped(it.id); } }
+                }
+            }
+        }
+        if root.pg-main != "": VerticalLayout {
+            padding: 16px;
+            Button { label: root.pg-main; main: true; clicked => { root.pg-main-tapped(); } }
+        }
+        Rectangle { height: PlentyTheme.inset-bottom; }
+    }
+    if root.screen == 8: VerticalLayout {
+        TopBar { title: root.fm-title; back: true; go-back => { root.back(); } }
+        ScrollView {
+            vertical-stretch: 1;
+            VerticalLayout {
+                padding: 16px;
+                spacing: 12px;
+                if root.fm-card != "": Card {
+                    VerticalLayout {
+                        padding: 16px;
+                        spacing: 8px;
+                        Text { text: root.fm-card; color: PlentyTheme.text; font-size: 1.071rem; wrap: word-wrap; }
+                        if root.fm-card-button != "": HorizontalLayout {
+                            alignment: start;
+                            Button { label: root.fm-card-button; tonal: true; clicked => { root.fm-card-tapped(); } }
+                        }
+                    }
+                }
+                for f[i] in root.fm-fields: VerticalLayout {
+                    spacing: 6px;
+                    if f.kind == 0 || f.kind == 1 || f.kind == 8: TextBox {
+                        label: f.label;
+                        hint: f.hint;
+                        text: f.value;
+                        long: f.kind == 8;
+                        input-type: f.kind == 1 ? InputType.password : InputType.text;
+                        edited(t) => { root.fm-text(i, t); }
+                    }
+                    if f.kind == 0 && f.words != "": Text { text: f.words; color: PlentyTheme.text-accent; font-size: 0.929rem; wrap: word-wrap; }
+                    if f.kind == 2: Text { text: f.label; color: PlentyTheme.text; font-size: 1.071rem; font-weight: 600; }
+                    if f.kind == 2: HorizontalLayout {
+                        spacing: 8px;
+                        alignment: start;
+                        for o[j] in f.options: Chip { label: o; chosen: f.chosen == j; clicked => { root.fm-chip(i, j); } }
+                    }
+                    if f.kind == 3: SwitchRow { label: f.label; line: f.hint; on: f.value == "on"; toggled(on) => { root.fm-switch(i, on); } }
+                    if f.kind == 4: Text { text: f.label; color: PlentyTheme.quiet; font-size: 0.929rem; wrap: word-wrap; }
+                    if f.kind == 5: Text { text: f.label; color: PlentyTheme.text; font-size: 1.071rem; font-weight: 600; }
+                    if f.kind == 5: TimePicker {
+                        hour-text: f.hour;
+                        minute-text: f.minute;
+                        h24: false;
+                        pm: f.pm;
+                        words: f.words;
+                        earlier-label: root.w-earlier;
+                        later-label: root.w-later;
+                        stepped(which, by) => { root.fm-time(i, which, by); }
+                        half(pm) => { root.fm-half(i, pm); }
+                    }
+                    if f.kind == 7: Card {
+                        Row { label: f.label; value: f.value; line: f.words; opens: true; clicked => { root.fm-open(i); } }
+                    }
+                }
+                if root.fm-problem != "": Text { text: root.fm-problem; color: PlentyTheme.danger; font-size: 0.929rem; wrap: word-wrap; }
+            }
+        }
+        VerticalLayout {
+            padding: 16px;
+            Button { label: root.w-save; main: true; clicked => { root.fm-save(); } }
+        }
+        Rectangle { height: PlentyTheme.inset-bottom + PlentyTheme.keyboard; }
+    }
+
+    // ================================================================ search
+    if root.screen == 9: VerticalLayout {
+        TopBar {
+            title: "";
+            back: true;
+            searchable: true;
+            search-hint: root.links-hint;
+            search <=> root.sr-text;
+            search-focus: root.sr-focus;
+            searched(t) => { root.sr-typed(t); }
+            chips: root.sr-chips;
+            chip <=> root.sr-chip;
+            chip-chosen(i) => { root.sr-chip-chosen(i); }
+            go-back => { root.back(); }
+        }
+        ScrollView {
+            vertical-stretch: 1;
+            VerticalLayout {
+                padding: 16px;
+                spacing: 6px;
+                for it in root.sr-items: VerticalLayout {
+                    if it.kind == 0: SectionTitle { text: it.title; }
+                    if it.kind == 1: Row { has-icon: true; icon: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/tag.svg"); label: it.title; value: it.value; opens: true; clicked => { root.sr-tapped(it.id); } }
+                    if it.kind == 2: Row { has-icon: true; icon: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/folder.svg"); label: it.title; value: it.value; opens: true; clicked => { root.sr-tapped(it.id); } }
+                    if it.kind == 6: LinkRowView {
+                        row: { id: it.id, title: it.title, line: it.line, letter: it.value, colour: PlentyTheme.accent.darker(0.4) };
+                        tapped(id) => { root.sr-tapped(id); }
+                    }
+                    if it.kind == 8: Text { text: it.line; color: PlentyTheme.quiet; font-size: 0.929rem; wrap: word-wrap; }
+                }
+            }
+        }
+        Rectangle { height: PlentyTheme.inset-bottom + PlentyTheme.keyboard; }
+    }
+
+    // ================================================================ the tag picker
+    if root.screen == 10: VerticalLayout {
+        TopBar { title: root.tp-title; back: true; go-back => { root.tp-done(); } }
+        ScrollView {
+            vertical-stretch: 1;
+            VerticalLayout {
+                padding: 16px;
+                TagPicker {
+                    chosen: root.tp-chosen;
+                    suggestions: root.tp-suggestions;
+                    add-label: root.tp-add;
+                    hint: root.tp-hint;
+                    text <=> root.tp-text;
+                    typed(t) => { root.tp-typed(t); }
+                    pick(i) => { root.tp-pick(i); }
+                    add => { root.tp-add-tapped(); }
+                    remove(i) => { root.tp-remove(i); }
+                }
+            }
+        }
+        VerticalLayout {
+            padding: 16px;
+            Button { label: root.w-done; main: true; clicked => { root.tp-done(); } }
+        }
+        Rectangle { height: PlentyTheme.inset-bottom + PlentyTheme.keyboard; }
+    }
+
+    // ================================================================ first open
+    if root.screen == 2: FirstOpen {
+        icon: @image-url("logo.svg");
+        show-icon: true;
+        whole-icon: true;
+        title: root.fo-title;
+        body: root.fo-body;
+        main: root.fo-main;
+        second: root.fo-second;
+        third: root.fo-third;
+        link: root.fo-link;
+        steps: 1;
+        main-pressed => { root.fo-start(); }
+        second-pressed => { root.fo-backup(); }
+        third-pressed => { root.fo-join(); }
+        link-pressed => { root.fo-privacy(); }
+    }
+
+    // ================================================================ Settings and the bin
+    if root.screen == 1: SettingsPage {
+        title: root.settings-title;
+        header: root.settings-header;
+        header-line: root.settings-line;
+        header-icon: root.settings-header-icon;
+        has-header-icon: root.settings-has-header-icon;
+        header-is-app: root.settings-header-is-app;
+        message <=> root.message;
+        stays: root.long-messages ? 10s : 4s;
+        go-back => { root.settings-back(); }
+        searched(text) => { root.settings-searched(text); }
+        SettingsList {
+            sections: root.settings-sections;
+            tapped(s, r) => { root.settings-tapped(s, r); }
+            toggled(s, r, on) => { root.settings-toggled(s, r, on); }
+        }
+    }
+    if root.screen == 6: RecycleBin {
+        title: root.bin-title;
+        explain: root.bin-explain;
+        nothing: root.bin-nothing;
+        empty-label: root.bin-empty-label;
+        restore-label: root.bin-restore;
+        items: root.bin-items;
+        go-back => { root.screen = 1; }
+        restored(i) => { root.bin-restored(i); }
+        empty => { root.bin-empty(); }
+    }
+
+    // ================================================================ dialogs and the message
+    if root.dialog == 1: Dialog {
+        title: root.choice-title;
+        main-label: root.w-use;
+        cancel-label: root.w-cancel;
+        for name[i] in root.choice-options: Choice { label: name; chosen: root.choice-index == i; clicked => { root.choice-index = i; } }
+        main => { root.dialog = 0; root.chose(root.choice-index); }
+        cancel => { root.dialog = 0; root.chose(-1); }
+    }
+    if root.dialog == 2: PlentyMenu {
+        width: parent.width;
+        height: parent.height;
+        items: root.menu-items;
+        at-action: root.menu-at-action;
+        picked(i) => { root.dialog = 0; root.menu-picked(i); }
+        closed => { root.dialog = 0; }
+    }
+    if root.dialog == 9: Dialog {
+        title: root.ask-title;
+        main-label: root.ask-yes;
+        main-danger: root.ask-danger;
+        cancel-label: root.ask-no;
+        Text { text: root.ask-text; color: PlentyTheme.text; font-size: 1.071rem; wrap: word-wrap; }
+        main => { root.dialog = 0; root.asked(true); }
+        cancel => { root.dialog = 0; root.asked(false); }
+    }
+    if root.dialog == 13: Dialog {
+        title: root.type-title;
+        main-label: root.w-save;
+        cancel-label: root.w-cancel;
+        TextBox { label: root.type-label; text <=> root.type-text; problem: root.type-problem; }
+        main => { root.typed-done(root.type-text); }
+        cancel => { root.dialog = 0; }
+    }
+    if root.dialog == 15: Dialog {
+        title: root.pw-title;
+        main-label: root.w-use;
+        cancel-label: root.w-cancel;
+        Text { text: root.pw-line; color: PlentyTheme.quiet; font-size: 0.929rem; wrap: word-wrap; }
+        TextBox { label: root.pw-title; input-type: InputType.password; text <=> root.pw-first; problem: root.pw-problem; }
+        if root.pw-two: TextBox { input-type: InputType.password; text <=> root.pw-second; }
+        main => { root.pw-done(root.pw-first, root.pw-second); }
+        cancel => { root.dialog = 0; }
+    }
+    if root.dialog == 10: ShareSheet {
+        title: root.sh-title;
+        main-label: root.w-save;
+        cancel-label: root.w-cancel;
+        places: root.sh-places;
+        people: root.sh-people;
+        rights-info: root.sh-info;
+        off-label: root.sh-off;
+        view-label: root.sh-view;
+        edit-label: root.sh-edit;
+        right-picked(i, r) => { root.sh-right(i, r); }
+        main => { root.dialog = 0; root.sh-done(); }
+        cancel => { root.dialog = 0; }
+    }
+    if root.dialog == 12: Dialog {
+        title: root.qr-title;
+        main-label: root.w-close;
+        cancel-label: "";
+        HorizontalLayout { alignment: center; QrCode { code: root.qr-code; label: root.qr-title; } }
+        Text { text: root.qr-hint; color: PlentyTheme.text; font-size: 1rem; wrap: word-wrap; }
+        main => { root.dialog = 0; root.qr-closed(); }
+        cancel => { root.dialog = 0; root.qr-closed(); }
+    }
+    if root.dialog == 14: ReaderPanel {
+        width: parent.width;
+        height: parent.height;
+        title: root.w-text-theme;
+        size-label: root.rd-size-label;
+        spacing-label: root.rd-spacing-label;
+        theme-label: root.rd-theme-label;
+        themes: root.rd-themes;
+        font-label: root.rd-font-label;
+        fonts: root.rd-fonts;
+        main-label: root.rd-main;
+        close-label: root.w-close;
+        size <=> root.rd-size;
+        spacing <=> root.rd-spacing;
+        theme <=> root.rd-theme;
+        font <=> root.rd-font;
+        look-changed(s, l, t, f) => { root.rd-look(s, l, t, f); }
+        main => { root.dialog = 0; root.rd-main-tapped(); }
+        closed => { root.dialog = 0; }
+    }
+    if root.dialog == 11: Dialog {
+        title: root.colour-title;
+        main-label: root.w-use;
+        cancel-label: root.w-cancel;
+        ColourPicker {
+            palette: root.colour-palette;
+            chosen: root.colour-chosen;
+            wheel: root.colour-wheel;
+            brightness <=> root.colour-brightness;
+            code <=> root.colour-code;
+            swatch-label: root.colour-swatch;
+            brightness-label: root.colour-brightness-label;
+            code-label: root.colour-code-label;
+            wheel-hint: root.colour-hint;
+            swatch(i) => { root.colour-swatch-chosen(i); }
+            picked(x, y, s) => { root.colour-picked(x, y, s); }
+            brightness-moved(v) => { root.colour-brightness-moved(v); }
+            code-typed(t) => { root.colour-code-typed(t); }
+        }
+        main => { root.colour-use(); root.dialog = 0; }
+        cancel => { root.dialog = 0; }
+    }
+    if root.message != "" && root.screen != 1: Message {
+        y: parent.height - self.height - 120px;
+        text: root.message;
+        can-undo: root.message-undo;
+        action-label: root.message-action;
+        stays: root.long-messages ? 10s : 8s;
+        undo => { root.undo(); }
+        gone => { root.message = ""; }
+    }
+    if root.lock-shown: LockScreen {
+        width: parent.width;
+        height: parent.height;
+        title: root.lock-title;
+        wrong: root.lock-wrong;
+        kind: root.lock-kind;
+        can-switch: root.lock-can-switch;
+        can-cancel: root.lock-can-cancel;
+        pin-shown: root.lock-pin-shown;
+        dots: root.lock-dots;
+        path: root.lock-path;
+        pattern-label: root.lock-pattern-label;
+        pin-label: root.lock-pin-label;
+        fingerprint-label: root.lock-fingerprint-label;
+        cancel-label: root.lock-cancel-label;
+        delete-label: root.lock-delete-label;
+        ok-label: root.lock-ok-label;
+        key(k) => { root.lock-key(k); }
+        switch(k) => { root.lock-switch(k); }
+        dot-touch(x, y, s, up) => { root.lock-dot-touch(x, y, s, up); }
+        fingerprint => { root.lock-fingerprint(); }
+        cancel => { root.lock-cancel(); }
+    }
+}
