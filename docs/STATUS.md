@@ -2,7 +2,7 @@
 
 ## Version
 
-Not released. Building **0.1.0 (beta)** in Rust on Plenty Core, branch `rust`. App ID `org.plentysoftware.bookmarks`, VERSION_CODE 10 (APKs 101, 102, 103). A new app in the Plenty Apps family (its F-Droid repo: plenty-fdroid).
+**Released: 0.1.0 (beta), 17 December 2026**, built in Rust on Plenty Core 0.29.0. App ID `org.plentysoftware.bookmarks`, VERSION_CODE 10 (APKs 101 armeabi-v7a, 102 x86_64, 103 arm64-v8a). In the Plenty Apps family and its F-Droid repo (plenty-fdroid). Syncs through Plenty Connect 0.33.0 or newer (`bookmarks`, `public-folders`). No older GitHub releases to delete (the first release).
 
 ## Part A (laptop, 16 Dec 2026)
 
@@ -19,8 +19,13 @@ Not released. Building **0.1.0 (beta)** in Rust on Plenty Core, branch `rust`. A
 - **Fixed (two pushes):** reader text squashed against the right edge (Core `ReaderView` needed `content-width`); lists with a section title stretched the title and put the rows at the bottom (Links, Folders and the pages: `alignment: start`); the tag picker's box filled the whole screen before the first tag (Core `TagPicker`); tag chips' packing estimate was too wide (so chips wrapped one per line); Remind me's time picker was drawn inline as a dead dialog (now a Time row that opens the picker); Text and theme showed "True black" when the reader followed the app; Recycle bin showed "%1$d days"; reader showed a Wikipedia note's address as text (brackets in a link address are now encoded in Core's readable copies, with a test, rustfmt too).
 - **Icons:** the adaptive and themed icons from the inbox's Designs (`Plenty Bookmarks foreground.svg`, `one colour.svg`) are in `android/` as vector drawables on the teal background. The themed one draws the ribbons as outlines because Android uses only opacity.
 - **Not checked, and why:** locked folders' opening and locking again after the time (opening needs the device PIN or fingerprint, which must not be entered; the sealing and timing are in the logic tests); imports (HTML, XBEL, Pocket CSV, Plenty Bookmarks file) because they open Android's file picker, which shows Declan's recent file names; the parsers have unit tests in Core's `plenty-links` and the engine; the widgets and tile on a home screen (not added to Declan's); the full-colour icon on the launcher (the home screen is left alone); sharing and public links against a server (building the Rust server locally heats the laptop; PR #7's black-box tests on GitHub cover the public page, RSS and no notes); the debug build's first-open screenshots (the screenshot lock was on, so first open was read as text).
-- **Found, not fixed (for Declan):** a very long single tag (40+ letters) runs past the screen's edge in the tag picker; "Page copy" on a link's screen shows the new copy only after reopening the link; the Region setting gives Sunday as first day of the week for Australia; setting the locked folders password has a second box with no label; the debug build's "Hide from screenshots" switch starts on whatever the kept file says (it comes back on at each first open); a link's tap in the Reading list with no copy opens the phone's browser (Firefox) by design.
+- **Found in part B** (the first four fixed before release, below): a very long single tag (40+ letters) ran past the screen's edge in the tag picker; "Page copy" on a link's screen showed the new copy only after reopening the link; the Region setting gave Sunday as first day of the week for Australia; setting the locked folders password had a second box with no label. Not fixed: the debug build's "Hide from screenshots" switch starts on whatever the kept file says (it comes back on at each first open); a link's tap in the Reading list with no copy opens the phone's browser (Firefox) by design.
 - **Phone slip:** a link row tapped before a copy existed opened Declan's Firefox (public Wikipedia page only), then Back and a force-stop of Firefox followed; Firefox restores its tabs. Nothing else of his was opened. The notification permission was granted to the debug app only (uninstalled since).
+
+## Release (17 Dec 2026)
+
+- **Fixed before release** (found in part B): a very long single tag now ends in "…" on its line (Core `TagChips`); Australia's week starts on Monday in Core's Region, for every app (the table said Sunday; a day chosen in Format or the phone's own still wins); a page copy (or link check, or sync) made by a background job now shows on the open screen straight away (the jobs refresh the screen when they finish); both locked folders password boxes are labelled (Password, The password again).
+- Plenty Core 0.29.0 (Bookmarks' pieces) and Plenty Connect 0.33.0 (`bookmarks`, `public-folders`) released first.
 
 ## Decisions made for Declan
 
