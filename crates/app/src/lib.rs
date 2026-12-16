@@ -272,6 +272,8 @@ pub struct Ui {
     /// The share sheet's places and people.
     share: Option<plenty_ui::share::Sheet>,
     share_folder: String,
+    /// The places over the tabs were opened from Settings: closing the last one goes back there.
+    over_settings: bool,
     /// The reader's last kept progress (ms).
     read_kept: i64,
 }
@@ -507,9 +509,18 @@ pub(crate) fn refresh(win: &BookmarksWindow, st: &mut Ui, phone: &dyn AppPhone) 
 /// Opens a place over the tabs.
 pub(crate) fn open(win: &BookmarksWindow, st: &mut Ui, phone: &dyn AppPhone, place: Place) {
     if st.places.last() != Some(&place) {
-        st.places.push(place.clone());
+        push_place(win, st, place);
     }
     show_place(win, st, phone);
+}
+
+/// Puts a place on top. The first one opened over Settings brings Settings back when it closes (the page it was
+/// opened from, not the tabs).
+pub(crate) fn push_place(win: &BookmarksWindow, st: &mut Ui, place: Place) {
+    if st.places.is_empty() {
+        st.over_settings = win.get_screen() == 1;
+    }
+    st.places.push(place);
 }
 
 /// Shows the newest place (or the tabs).
@@ -517,6 +528,11 @@ pub(crate) fn show_place(win: &BookmarksWindow, st: &mut Ui, phone: &dyn AppPhon
     win.set_selecting(false);
     st.selected.clear();
     match st.places.last().cloned() {
+        None if st.over_settings => {
+            st.over_settings = false;
+            win.set_screen(1);
+            settings::show_settings(win, st, phone);
+        }
         None => {
             win.set_screen(0);
             refresh(win, st, phone);
@@ -693,6 +709,7 @@ pub fn run(win: &BookmarksWindow, phone: Rc<dyn AppPhone>) {
         opened: plenty_ui::locked::Opened::default(),
         share: None,
         share_folder: String::new(),
+        over_settings: false,
         read_kept: 0,
     }));
     screens::words(win);
@@ -804,6 +821,7 @@ fn wire(win: &BookmarksWindow, st: &St, phone: &Rc<dyn AppPhone>) {
     on!(on_tab_chosen, |win, st, phone, i: i32| {
         win.set_tab(i);
         st.places.clear();
+        st.over_settings = false;
         win.set_screen(0);
         refresh(&win, st, phone);
     });

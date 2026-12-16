@@ -260,7 +260,7 @@ pub fn open_add(
     rows_for(st, &mut f);
     st.form = Some(f);
     check_address(st);
-    st.places.push(Place::Form(Kind::Add { reading }));
+    crate::push_place(win, st, Place::Form(Kind::Add { reading }));
     crate::show_place(win, st, phone);
 }
 
@@ -296,7 +296,7 @@ pub fn open_change(win: &BookmarksWindow, st: &mut Ui, phone: &dyn AppPhone, id:
     rows_for(st, &mut f);
     f.start = f.fields.clone();
     st.form = Some(f);
-    st.places.push(Place::Form(Kind::Change(id.into())));
+    crate::push_place(win, st, Place::Form(Kind::Change(id.into())));
     crate::show_place(win, st, phone);
 }
 
@@ -425,7 +425,7 @@ pub fn open_server(win: &BookmarksWindow, st: &mut Ui, phone: &dyn AppPhone, kar
         Vec::new(),
     );
     st.form = Some(f);
-    st.places.push(Place::Form(Kind::Server(karakeep)));
+    crate::push_place(win, st, Place::Form(Kind::Server(karakeep)));
     crate::show_place(win, st, phone);
 }
 
@@ -450,7 +450,7 @@ pub fn open_remind(win: &BookmarksWindow, st: &mut Ui, phone: &dyn AppPhone, id:
         Vec::new(),
     );
     st.form = Some(f);
-    st.places.push(Place::Form(Kind::Remind(id.into())));
+    crate::push_place(win, st, Place::Form(Kind::Remind(id.into())));
     crate::show_place(win, st, phone);
 }
 
@@ -630,7 +630,7 @@ pub fn open_tags(
     st.tags = tags;
     st.tags_for = what.to_string();
     win.set_tp_text(SharedString::new());
-    st.places.push(Place::Tags);
+    crate::push_place(win, st, Place::Tags);
     crate::show_place(win, st, phone);
 }
 
