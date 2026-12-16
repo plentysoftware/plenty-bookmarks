@@ -103,7 +103,11 @@ fn link_from(v: &Value) -> Option<PublicLink> {
     let l = v.get("link")?;
     Some(PublicLink {
         url: l.get("url")?.as_str()?.to_string(),
-        rss: l.get("subscribe").and_then(Value::as_str).unwrap_or("").to_string(),
+        rss: l
+            .get("subscribe")
+            .and_then(Value::as_str)
+            .unwrap_or("")
+            .to_string(),
     })
 }
 
@@ -112,7 +116,11 @@ fn link_from(v: &Value) -> Option<PublicLink> {
 pub fn public_link(client: &Client, folder: &str, fresh: bool) -> Result<PublicLink, String> {
     let body = json!({ "on": true, "mode": "read", "renew": fresh });
     let v = client
-        .call("PUT", &format!("/api/v1/public-links/bookmarks/{folder}"), Some(&body))
+        .call(
+            "PUT",
+            &format!("/api/v1/public-links/bookmarks/{folder}"),
+            Some(&body),
+        )
         .map_err(|e| e.message)?;
     link_from(&v).ok_or_else(|| crate::w("bm_public_failed"))
 }
@@ -120,7 +128,11 @@ pub fn public_link(client: &Client, folder: &str, fresh: bool) -> Result<PublicL
 /// Turns a folder's public link off.
 pub fn public_off(client: &Client, folder: &str) -> Result<(), String> {
     client
-        .call("DELETE", &format!("/api/v1/public-links/bookmarks/{folder}"), None)
+        .call(
+            "DELETE",
+            &format!("/api/v1/public-links/bookmarks/{folder}"),
+            None,
+        )
         .map(|_| ())
         .map_err(|e| e.message)
 }
