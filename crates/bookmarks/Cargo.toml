@@ -1,0 +1,22 @@
+[package]
+name = "bookmarks"
+description = "Plenty Bookmarks' engine: links, folders, smart folders, Rules, tags and the reading list in the `bookmarks` collection; saving (cleaning, duplicates, the last folder used, several links from one share); search and its words; the lists each tab shows; link checks; Clean up; every import and export (the Plenty Bookmarks file, browser bookmarks, XBEL, Karakeep, Linkwarden, Pocket, CSV, a folder as a web page); the settings and the words"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+jiff = { version = "0.2", default-features = false, features = ["std", "tzdb-bundle-always"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+csv = "1"
+zip = { version = "9", default-features = false, features = ["deflate-flate2"] }
+flate2 = { version = "1", default-features = false, features = ["rust_backend"] }
+sha2 = "0.10"
+url = "2"
+plenty-crypto = { path = "../../plenty-core/crates/plenty-crypto" }
+plenty-links = { path = "../../plenty-core/crates/plenty-links" }
+plenty-backup = { path = "../../plenty-core/crates/plenty-backup" }
+
+[lints]
+workspace = true
