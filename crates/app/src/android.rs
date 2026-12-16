@@ -600,6 +600,9 @@ fn background_hook(job: &str, p: &ShellPhone) -> bool {
             }
         }
     }
+    // what the job changed (a page copy, a link check, a sync) shows on the open screen straight away; with the app
+    // closed there's no screen and this does nothing
+    crate::later(|win, st, phone| crate::refresh(win, st, phone));
     true
 }
 
