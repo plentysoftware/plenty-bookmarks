@@ -54,7 +54,7 @@ None.
 - `017.png` large-text: Settings › Backups
   - Backups: opened Backups
   - Backup folder, Not chosen: opened another app or Android's own screen
-  - Back up now, 8 minutes ago: opened another app or Android's own screen
+  - Back up now, 7 minutes ago: opened another app or Android's own screen
 - `018.png` large-text: Settings › Recycle bin
   - Recycle bin: opened Recycle bin
 - `019.png` large-text: Settings › Recycle bin › Use the recycle bin (switched)
@@ -83,15 +83,18 @@ None.
   - The address contains: switched on, then back
 - `031.png` large-text: Settings › Rules › New rule › Put it in a folder, None yet (over the page)
   - Put it in a folder, None yet: opened a dialog
-  - Add tags, None yet: did nothing on screen
+- `032.png` large-text: Settings › Rules › New rule › Add tags, None yet
+  - Add tags, None yet: opened Tags
+- `033.png` large-text: Settings › Rules › New rule › Put it in a folder (over the page)
+  - Put it in a folder: opened a dialog
   - Save: did nothing on screen
-- `032.png` large-text: Settings › Rules › New rule › Add to the reading list (switched)
+- `034.png` large-text: Settings › Rules › New rule › Add to the reading list (switched)
   - Add to the reading list: switched on, then back
-- `033.png` large-text: Settings › Rules › New rule › Add to favourites (switched)
+- `035.png` large-text: Settings › Rules › New rule › Add to favourites (switched)
   - Add to favourites: switched on, then back
-- `034.png` large-text: Settings › Rules › New rule › Keep a copy of the page (switched)
+- `036.png` large-text: Settings › Rules › New rule › Keep a copy of the page (switched)
   - Keep a copy of the page: switched (no change shown), then back
-- `035.png` large-text: Settings › Rules › New rule › This rule is on (switched)
+- `037.png` large-text: Settings › Rules › New rule › This rule is on (switched)
   - This rule is on: switched on, then back
   - (came back to New rule, not Rules)
   - (came back to New rule, not Settings)
