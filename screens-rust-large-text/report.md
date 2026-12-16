@@ -35,5 +35,63 @@ None.
 - `011.png` large-text: Settings › Your data › Bring in from Karakeep › Keep the key for next time (switched)
   - Keep the key for next time: switched on, then back
   - Save: did nothing on screen
-  - (came back to Links, not Your data)
-  - (came back to , not Settings)
+- `012.png` large-text: Settings › Your data › Bring in from Linkwarden
+  - Bring in from Linkwarden: opened Bring in from Linkwarden
+- `013.png` large-text: Settings › Your data › Bring in from Linkwarden › Keep the key for next time. Kept on this phone only, locked by its Keystore (switched)
+  - Keep the key for next time. Kept on this phone only, locked by its Keystore: switched on, then back
+- `014.png` large-text: Settings › Your data › Bring in from Linkwarden › Keep the key for next time (switched)
+  - Keep the key for next time: switched on, then back
+  - Save: did nothing on screen
+  - Bring in from Pocket (CSV): opened another app or Android's own screen
+  - Bring in bookmarks from floccus (XBEL): opened another app or Android's own screen
+  - Export as browser bookmarks (HTML): opened another app or Android's own screen
+  - Export as XBEL: opened another app or Android's own screen
+  - Export as CSV: opened another app or Android's own screen
+- `015.png` large-text: Settings › Your data › Export a folder as a web page (over the page)
+  - Export a folder as a web page: opened a dialog
+- `016.png` large-text: Settings › Your data › What's stored (over the page)
+  - What's stored: changed the page
+- `017.png` large-text: Settings › Backups
+  - Backups: opened Backups
+  - Backup folder, Not chosen: opened another app or Android's own screen
+  - Back up now, 8 minutes ago: opened another app or Android's own screen
+- `018.png` large-text: Settings › Recycle bin
+  - Recycle bin: opened Recycle bin
+- `019.png` large-text: Settings › Recycle bin › Use the recycle bin (switched)
+  - Use the recycle bin: switched on, then back
+- `020.png` large-text: Settings › Saving links
+  - Saving links: opened Saving links
+- `021.png` large-text: Settings › Saving links › Save to, Last folder used (over the page)
+  - Save to, Last folder used: opened a dialog
+- `022.png` large-text: Settings › Saving links › Ask before saving. Show the form instead of saving straight away (switched)
+  - Ask before saving. Show the form instead of saving straight away: switched on, then back
+- `023.png` large-text: Settings › Saving links › Ask before saving (switched)
+  - Ask before saving: switched on, then back
+- `024.png` large-text: Settings › Saving links › Get titles, pictures and site icons (switched)
+  - Get titles, pictures and site icons: switched on, then back
+- `025.png` large-text: Settings › Saving links › Add new links to the reading list (switched)
+  - Add new links to the reading list: switched on, then back
+- `026.png` large-text: Settings › Saving links › When a link is already saved, Tell me (over the page)
+  - When a link is already saved, Tell me: opened a dialog
+- `027.png` large-text: Settings › Saving links › Open links in, The phone's browser (over the page)
+  - Open links in, The phone's browser: opened a dialog
+- `028.png` large-text: Settings › Rules
+  - Rules: opened Rules
+- `029.png` large-text: Settings › Rules › New rule
+  - New rule: opened New rule
+- `030.png` large-text: Settings › Rules › New rule › The address contains (switched)
+  - The address contains: switched on, then back
+- `031.png` large-text: Settings › Rules › New rule › Put it in a folder, None yet (over the page)
+  - Put it in a folder, None yet: opened a dialog
+  - Add tags, None yet: did nothing on screen
+  - Save: did nothing on screen
+- `032.png` large-text: Settings › Rules › New rule › Add to the reading list (switched)
+  - Add to the reading list: switched on, then back
+- `033.png` large-text: Settings › Rules › New rule › Add to favourites (switched)
+  - Add to favourites: switched on, then back
+- `034.png` large-text: Settings › Rules › New rule › Keep a copy of the page (switched)
+  - Keep a copy of the page: switched (no change shown), then back
+- `035.png` large-text: Settings › Rules › New rule › This rule is on (switched)
+  - This rule is on: switched on, then back
+  - (came back to New rule, not Rules)
+  - (came back to New rule, not Settings)
