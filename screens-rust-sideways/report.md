@@ -56,7 +56,7 @@ None.
 - `019.png` sideways: Settings › Backups
   - Backups: opened Backups
   - Backup folder, Not chosen: opened another app or Android's own screen
-  - Back up now, 6 minutes ago: opened another app or Android's own screen
+  - Back up now, 7 minutes ago: opened another app or Android's own screen
 - `020.png` sideways: Settings › Recycle bin
   - Recycle bin: opened Recycle bin
 - `021.png` sideways: Settings › Recycle bin › Use the recycle bin (switched)
