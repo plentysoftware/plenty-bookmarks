@@ -64,11 +64,13 @@ impl SyncSource for Source<'_> {
 pub fn round(client: &Client, k: &mut Kept, phone: &dyn Phone) -> Result<(usize, usize), String> {
     let _ = client.hello();
     let dir = k.dir().to_path_buf();
-    if let Some(id) = client.person_id() {
-        if k.state.person != id {
-            k.state.person = id;
-            let _ = k.save();
-        }
+    // the person's own records made before joining (`me….`) become theirs first (`crate::act::me`)
+    if client.person_id().is_some() {
+        crate::act::me(k, phone, client.person_id());
+    }
+    if let Err(e) = ready(client, k) {
+        crate::keep::SyncInfo::change(&dir, |i| i.problem = e.clone());
+        return Err(e);
     }
     let report = match Engine::new(client, &Source::new(k)).sync() {
         Ok(r) => r,
@@ -88,6 +90,38 @@ pub fn round(client: &Client, k: &mut Kept, phone: &dyn Phone) -> Result<(usize,
         report.sent, report.received
     ));
     Ok((report.sent, report.received))
+}
+
+/// A record's id once the phone has joined, for one made before (`crate::rekey`): a link, folder, rule or smart folder
+/// (`bm_…`, `crate::act::next_id` with no prefix) takes the phone's prefix; a person's own record about one
+/// (`<person>.<link id>`) follows its link. Anything else keeps its id (the `unsorted` folder, `<person>.lock`).
+pub fn joined_id(id: &str, moved: &crate::rekey::Moves, prefix: &str) -> Option<String> {
+    if id.starts_with("bm_") && !id.contains('.') {
+        return Some(format!("{prefix}{id}"));
+    }
+    let (who, rest) = id.split_once('.')?;
+    moved.get(rest).map(|to| format!("{who}.{to}"))
+}
+
+/// Records made before joining take this phone's ids (`crate::rekey`).
+pub fn own_ids(k: &Kept, prefix: &str) -> Result<crate::rekey::Moves, String> {
+    crate::rekey::on_join(&k.store, bookmarks::COLLECTION, prefix, |id, moved| {
+        joined_id(id, moved, prefix)
+    })
+}
+
+/// Before the first push to a server: what's there comes down first (a paired phone's records, already sent under
+/// its prefix), then the records made before joining take this phone's ids. Nothing is sent until that's done.
+fn ready(client: &Client, k: &Kept) -> Result<(), String> {
+    let prefix = client.prefix().unwrap_or_default();
+    if !crate::rekey::due(&k.store, bookmarks::COLLECTION, &prefix) {
+        return Ok(());
+    }
+    let mut report = plenty_sync::Report::default();
+    Engine::new(client, &Source::new(k))
+        .pull(&mut report)
+        .map_err(|e| e.message)?;
+    own_ids(k, &prefix).map(|_| ())
 }
 
 /// A folder's public link, as the server gives it.
@@ -145,4 +179,61 @@ pub fn has_public(client: &Client) -> bool {
         .and_then(|h| h.get("features").cloned())
         .and_then(|f| f.as_array().cloned())
         .is_some_and(|f| f.iter().any(|x| x.as_str() == Some("public-folders")))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use bookmarks::model::{Folder, Link, Mine, Record};
+
+    #[test]
+    fn records_made_before_joining_sync_under_the_phones_prefix() {
+        let dir = tempfile::tempdir().unwrap();
+        let k = Kept::open(dir.path()).unwrap();
+        let me = "per_aaaaaaaa";
+        let folder = Folder {
+            id: "bm_folder2345678".into(),
+            name: "Recipes".into(),
+            ..Folder::default()
+        };
+        k.put(&Record::Folder(folder), 1).unwrap();
+        let link = Link {
+            id: "bm_link23456789".into(),
+            url: "https://example.org/".into(),
+            folder: "bm_folder2345678".into(),
+            ..Link::default()
+        };
+        k.put(&Record::Link(link), 1).unwrap();
+        let mine = Mine {
+            id: Mine::id_for(me, "bm_link23456789"),
+            favourite: true,
+            ..Mine::default()
+        };
+        k.put(&Record::Mine(mine), 1).unwrap();
+        let p = "dev_abcdefgh.";
+        own_ids(&k, p).unwrap();
+        let mut sent: Vec<String> = k
+            .store
+            .pending(bookmarks::COLLECTION)
+            .unwrap()
+            .into_iter()
+            .map(|x| x.change.id)
+            .collect();
+        sent.sort();
+        assert_eq!(
+            sent,
+            vec![
+                format!("{p}bm_folder2345678"),
+                format!("{p}bm_link23456789"),
+                format!("{me}.{p}bm_link23456789"),
+            ]
+        );
+        // the link is still in its folder, still a favourite
+        let all = bookmarks::model::All::from_records(k.records(), me);
+        let recipes = all.folders.iter().find(|f| f.name == "Recipes").unwrap();
+        assert_eq!(all.links[0].folder, recipes.id);
+        assert_eq!(all.mine[0].id, Mine::id_for(me, &all.links[0].id));
+        assert!(all.mine[0].favourite);
+        assert_eq!(joined_id("unsorted", &crate::rekey::Moves::new(), p), None);
+    }
 }
