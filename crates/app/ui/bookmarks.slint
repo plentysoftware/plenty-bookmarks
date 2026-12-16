@@ -16,7 +16,7 @@ export struct Pinned { id: string, title: string }
 // One link's row: the site's icon (or its first letter in a circle in a colour from the site), the title, "site ·
 // folder · tags", a people icon when its folder is shared, a book when it's on your reading list; held to select.
 component LinkRowView inherits Rectangle {
-    in property <LinkRow> row;
+    in property <LinkRow> item;
     in property <bool> selecting;
     in property <string> reading-word: "On the reading list";
     in property <string> shared-word: "Shared";
@@ -27,11 +27,11 @@ component LinkRowView inherits Rectangle {
     callback held(string);
     property <bool> was-held;
     min-height: max(72px, PlentyTheme.touch);
-    background: ta.pressed ? #80808020 : root.row.selected ? PlentyTheme.accent.with-alpha(0.18) : transparent;
+    background: ta.pressed ? #80808020 : root.item.selected ? PlentyTheme.accent.with-alpha(0.18) : transparent;
     accessible-role: button;
-    accessible-label: root.row.title + ", " + root.row.line + (root.row.shared ? ", " + root.shared-word : "") + (root.row.reading ? ", " + root.reading-word : "") + (root.row.downloaded ? ", " + root.downloaded-word : "") + (root.row.selected ? ", " + root.selected-word : "");
-    accessible-action-default => { root.tapped(root.row.id); }
-    accessible-action-expand => { root.held(root.row.id); }
+    accessible-label: root.item.title + ", " + root.item.line + (root.item.shared ? ", " + root.shared-word : "") + (root.item.reading ? ", " + root.reading-word : "") + (root.item.downloaded ? ", " + root.downloaded-word : "") + (root.item.selected ? ", " + root.selected-word : "");
+    accessible-action-default => { root.tapped(root.item.id); }
+    accessible-action-expand => { root.held(root.item.id); }
     VerticalLayout {
         HorizontalLayout {
             padding-left: 16px;
@@ -44,10 +44,10 @@ component LinkRowView inherits Rectangle {
                 height: 44px;
                 y: (parent.height - self.height) / 2;
                 border-radius: 22px;
-                background: root.row.has-icon ? #ffffff : root.row.colour;
-                if root.row.has-icon: Image { source: root.row.icon; width: 28px; height: 28px; accessible-role: none; }
-                if !root.row.has-icon: Text { text: root.row.letter; color: #ffffff; font-size: 1.214rem; font-weight: 700; accessible-role: none; }
-                if root.row.selected: Rectangle {
+                background: root.item.has-icon ? #ffffff : root.item.colour;
+                if root.item.has-icon: Image { source: root.item.icon; width: 28px; height: 28px; accessible-role: none; }
+                if !root.item.has-icon: Text { text: root.item.letter; color: #ffffff; font-size: 1.214rem; font-weight: 700; accessible-role: none; }
+                if root.item.selected: Rectangle {
                     border-radius: 22px;
                     background: PlentyTheme.accent;
                     Image { source: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/check.svg"); colorize: PlentyTheme.on-accent; width: 24px; height: 24px; accessible-role: none; }
@@ -56,18 +56,18 @@ component LinkRowView inherits Rectangle {
             VerticalLayout {
                 alignment: center;
                 horizontal-stretch: 1;
-                Text { text: root.row.title; color: PlentyTheme.text; font-size: 1.143rem; wrap: word-wrap; max-height: 3.4rem; overflow: elide; accessible-role: none; }
+                Text { text: root.item.title; color: PlentyTheme.text; font-size: 1.143rem; wrap: word-wrap; max-height: 3.4rem; overflow: elide; accessible-role: none; }
                 HorizontalLayout {
                     spacing: 4px;
-                    Text { text: root.row.line; color: root.row.broken ? PlentyTheme.danger : PlentyTheme.quiet; font-size: 0.929rem; overflow: elide; horizontal-stretch: 1; accessible-role: none; }
-                    if root.row.shared: Image { source: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/people.svg"); colorize: PlentyTheme.quiet; width: 16px; height: 16px; accessible-role: none; }
+                    Text { text: root.item.line; color: root.item.broken ? PlentyTheme.danger : PlentyTheme.quiet; font-size: 0.929rem; overflow: elide; horizontal-stretch: 1; accessible-role: none; }
+                    if root.item.shared: Image { source: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/people.svg"); colorize: PlentyTheme.quiet; width: 16px; height: 16px; accessible-role: none; }
                 }
             }
-            if root.row.reading && !root.row.downloaded && root.row.waiting == "": Image { source: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/book.svg"); colorize: PlentyTheme.text-accent; width: 24px; height: 24px; y: (parent.height - self.height) / 2; accessible-role: none; }
-            if root.row.downloaded: Image { source: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/check-circle.svg"); colorize: PlentyTheme.money-in; width: 24px; height: 24px; y: (parent.height - self.height) / 2; accessible-role: none; }
-            if root.row.waiting != "": Text { text: root.row.waiting; color: PlentyTheme.quiet; font-size: 0.857rem; vertical-alignment: center; accessible-role: none; }
+            if root.item.reading && !root.item.downloaded && root.item.waiting == "": Image { source: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/book.svg"); colorize: PlentyTheme.text-accent; width: 24px; height: 24px; y: (parent.height - self.height) / 2; accessible-role: none; }
+            if root.item.downloaded: Image { source: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/check-circle.svg"); colorize: PlentyTheme.money-in; width: 24px; height: 24px; y: (parent.height - self.height) / 2; accessible-role: none; }
+            if root.item.waiting != "": Text { text: root.item.waiting; color: PlentyTheme.quiet; font-size: 0.857rem; vertical-alignment: center; accessible-role: none; }
         }
-        if root.show-progress && root.row.progress >= 1: HorizontalLayout {
+        if root.show-progress && root.item.progress >= 1: HorizontalLayout {
             padding-left: 74px;
             padding-right: 16px;
             padding-bottom: 8px;
@@ -76,21 +76,21 @@ component LinkRowView inherits Rectangle {
                 border-radius: 2px;
                 background: PlentyTheme.quiet.with-alpha(0.25);
                 accessible-role: AccessibleRole.progress-indicator;
-                accessible-value: root.row.progress + "%";
-                Rectangle { x: 0; width: parent.width * min(100, root.row.progress) / 100; height: parent.height; border-radius: 2px; background: PlentyTheme.accent; }
+                accessible-value: root.item.progress + "%";
+                Rectangle { x: 0; width: parent.width * min(100, root.item.progress) / 100; height: parent.height; border-radius: 2px; background: PlentyTheme.accent; }
             }
         }
     }
     ta := TouchArea {
         clicked => {
-            if (!root.was-held) { root.tapped(root.row.id); }
+            if (!root.was-held) { root.tapped(root.item.id); }
             root.was-held = false;
         }
     }
     Timer {
         interval: 550ms;
         running: ta.pressed && !root.was-held;
-        triggered => { root.was-held = true; root.held(root.row.id); }
+        triggered => { root.was-held = true; root.held(root.item.id); }
     }
 }
 
@@ -593,7 +593,7 @@ export component BookmarksWindow inherits PlentyWindow {
                         if g.title != "": SectionTitle { text: g.title; }
                         Card {
                             for r in g.rows: LinkRowView {
-                                row: r;
+                                item: r;
                                 selecting: root.selecting;
                                 reading-word: root.w-reading-word;
                                 shared-word: root.w-shared-word;
@@ -656,7 +656,7 @@ export component BookmarksWindow inherits PlentyWindow {
                     if root.reading-rows.length == 0: Text { text: root.empty-line; color: PlentyTheme.quiet; font-size: 1rem; horizontal-alignment: center; wrap: word-wrap; }
                     if root.reading-rows.length > 0: Card {
                         for r in root.reading-rows: LinkRowView {
-                            row: r;
+                            item: r;
                             show-progress: true;
                             selecting: root.selecting;
                             reading-word: root.w-reading-word;
@@ -833,7 +833,7 @@ export component BookmarksWindow inherits PlentyWindow {
                     if root.fd-rows.length == 0 && root.fd-inside.length == 0: Text { text: root.empty-line; color: PlentyTheme.quiet; font-size: 1rem; horizontal-alignment: center; wrap: word-wrap; }
                     if root.fd-rows.length > 0: Card {
                         for r in root.fd-rows: LinkRowView {
-                            row: r;
+                            item: r;
                             selecting: root.selecting;
                             reading-word: root.w-reading-word;
                             shared-word: root.w-shared-word;
@@ -899,7 +899,7 @@ export component BookmarksWindow inherits PlentyWindow {
                     if it.kind == 4: Button { label: it.title; main: true; clicked => { root.pg-tapped(it.id); } }
                     if it.kind == 5: Button { label: it.title; danger: true; clicked => { root.pg-tapped(it.id); } }
                     if it.kind == 6: LinkRowView {
-                        row: { id: it.id, title: it.title, line: it.line, letter: it.value, colour: PlentyTheme.accent.darker(0.4), selected: it.button == "selected" };
+                        item: { id: it.id, title: it.title, line: it.line, letter: it.value, colour: #0F766E, selected: it.button == "selected" };
                         selecting: root.selecting;
                         tapped(id) => { root.pg-tapped(id); }
                         held(id) => { root.row-held(id); }
@@ -1002,7 +1002,7 @@ export component BookmarksWindow inherits PlentyWindow {
                     if it.kind == 1: Row { has-icon: true; icon: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/tag.svg"); label: it.title; value: it.value; opens: true; clicked => { root.sr-tapped(it.id); } }
                     if it.kind == 2: Row { has-icon: true; icon: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/folder.svg"); label: it.title; value: it.value; opens: true; clicked => { root.sr-tapped(it.id); } }
                     if it.kind == 6: LinkRowView {
-                        row: { id: it.id, title: it.title, line: it.line, letter: it.value, colour: PlentyTheme.accent.darker(0.4) };
+                        item: { id: it.id, title: it.title, line: it.line, letter: it.value, colour: #0F766E };
                         tapped(id) => { root.sr-tapped(id); }
                     }
                     if it.kind == 8: Text { text: it.line; color: PlentyTheme.quiet; font-size: 0.929rem; wrap: word-wrap; }

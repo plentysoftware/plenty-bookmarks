@@ -1369,13 +1369,18 @@ pub fn more_tapped(win: &BookmarksWindow, st: &mut Ui, phone: &dyn AppPhone) {
             false,
         ),
         (5, Some(Place::Folder(id))) => {
-            let mut rows = vec![
-                ("fd_rename", w("bm_rename"), false, false),
-                ("fd_icon", w("bm_icon_colour"), false, false),
-                ("fd_copies", w("bm_copies_for_folder"), false, false),
-                ("fd_open_all", w("bm_open_all"), false, false),
-                ("fd_page", w("bm_export_page"), false, false),
-            ];
+            // Unsorted is every person's own and never a record on the server: it can't be renamed or changed
+            let mut rows = if id == UNSORTED {
+                Vec::new()
+            } else {
+                vec![
+                    ("fd_rename", w("bm_rename"), false, false),
+                    ("fd_icon", w("bm_icon_colour"), false, false),
+                    ("fd_copies", w("bm_copies_for_folder"), false, false),
+                ]
+            };
+            rows.push(("fd_open_all", w("bm_open_all"), false, false));
+            rows.push(("fd_page", w("bm_export_page"), false, false));
             let all = st.k.all();
             if id != UNSORTED {
                 let locked = all.folder(&id).is_some_and(|f| f.locked);

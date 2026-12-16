@@ -100,30 +100,27 @@ pub struct PublicLink {
 }
 
 fn link_from(v: &Value) -> Option<PublicLink> {
+    let l = v.get("link")?;
     Some(PublicLink {
-        url: v.get("url")?.as_str()?.to_string(),
-        rss: v
-            .get("rss")
-            .and_then(Value::as_str)
-            .unwrap_or("")
-            .to_string(),
+        url: l.get("url")?.as_str()?.to_string(),
+        rss: l.get("subscribe").and_then(Value::as_str).unwrap_or("").to_string(),
     })
 }
 
-/// Turns a folder's public link on (a new one if `fresh`: the old one stops working) or reads the one there is.
+/// Turns a folder's public link on, read only (a new one if `fresh`: the old one stops working), or reads the one
+/// there is (Plenty Connect's public links, `public-folders`).
 pub fn public_link(client: &Client, folder: &str, fresh: bool) -> Result<PublicLink, String> {
-    let body = json!({ "folder": folder, "new": fresh });
+    let body = json!({ "on": true, "mode": "read", "renew": fresh });
     let v = client
-        .call("POST", "/api/v1/bookmarks/public", Some(&body))
+        .call("PUT", &format!("/api/v1/public-links/bookmarks/{folder}"), Some(&body))
         .map_err(|e| e.message)?;
     link_from(&v).ok_or_else(|| crate::w("bm_public_failed"))
 }
 
 /// Turns a folder's public link off.
 pub fn public_off(client: &Client, folder: &str) -> Result<(), String> {
-    let body = json!({ "folder": folder });
     client
-        .call("POST", "/api/v1/bookmarks/public/off", Some(&body))
+        .call("DELETE", &format!("/api/v1/public-links/bookmarks/{folder}"), None)
         .map(|_| ())
         .map_err(|e| e.message)
 }
