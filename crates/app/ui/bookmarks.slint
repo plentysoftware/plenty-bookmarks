@@ -956,10 +956,18 @@ export component BookmarksWindow inherits PlentyWindow {
                     }
                     if f.kind == 0 && f.words != "": Text { text: f.words; color: PlentyTheme.text-accent; font-size: 0.929rem; wrap: word-wrap; }
                     if f.kind == 2: Text { text: f.label; color: PlentyTheme.text; font-size: 1.071rem; font-weight: 600; }
-                    if f.kind == 2: HorizontalLayout {
-                        spacing: 8px;
-                        alignment: start;
-                        for o[j] in f.options: Chip { label: o; chosen: f.chosen == j; clicked => { root.fm-chip(i, j); } }
+                    // the chips slide sideways when they're wider than the screen (a rule's "The address contains" on a
+                    // small phone), so the form keeps the screen's width
+                    if f.kind == 2: fm-chips := Flickable {
+                        height: PlentyTheme.touch;
+                        content-height: self.height;
+                        content-width: max(self.width, fm-chip-row.preferred-width);
+                        fm-chip-row := HorizontalLayout {
+                            height: fm-chips.height;
+                            spacing: 8px;
+                            alignment: start;
+                            for o[j] in f.options: Chip { label: o; chosen: f.chosen == j; clicked => { root.fm-chip(i, j); } }
+                        }
                     }
                     if f.kind == 3: SwitchRow { label: f.label; line: f.hint; on: f.value == "on"; toggled(on) => { root.fm-switch(i, on); } }
                     if f.kind == 4: Text { text: f.label; color: PlentyTheme.quiet; font-size: 0.929rem; wrap: word-wrap; }
