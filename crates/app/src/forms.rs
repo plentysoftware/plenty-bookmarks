@@ -5,7 +5,7 @@
 use bookmarks::model::{Then, When, UNSORTED};
 use bookmarks::save::Input;
 use bookmarks_logic::{act, fill, w};
-use slint::SharedString;
+use slint::{Model, SharedString};
 
 use crate::{model, open, say, screens, strings, AppPhone, BookmarksWindow, FormField, Place, Ui};
 

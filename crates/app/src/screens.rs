@@ -10,7 +10,7 @@ use bookmarks::save::{Input, Source};
 use bookmarks_logic::act::{self, Saved};
 use bookmarks_logic::phone::tz;
 use bookmarks_logic::{fill, w};
-use slint::{Color, SharedString};
+use slint::{Color, ComponentHandle, Model, SharedString};
 
 use crate::{
     ask, choose, icon, menu, model, open, prefix, refresh, say, say_with, show_place, strings,
@@ -670,7 +670,7 @@ pub fn show_reader(win: &BookmarksWindow, st: &mut Ui, phone: &dyn AppPhone, id:
 
 fn md_block(st: &Ui, b: &plenty_ui::markdown::Block) -> MdBlock {
     use plenty_ui::markdown::{unmark, Block, Marker};
-    let styled = |s: &str| slint::StyledText::from_markdown(s);
+    let styled = |s: &str| slint::StyledText::from_markdown(s).unwrap_or_default();
     let mut m = MdBlock::default();
     match b {
         Block::Heading { level, inline } => {
@@ -1709,7 +1709,9 @@ pub fn menu_action(win: &BookmarksWindow, st: &mut Ui, phone: &dyn AppPhone, a: 
             win.set_screen(1);
             crate::settings::show_settings(win, st, phone);
         }
-        "export" => crate::settings::data_action(win, st, phone, "bm_out_html"),
+        "export" => {
+            crate::settings::data_action(win, st, phone, "bm_out_html");
+        }
         "new_folder" => type_words(
             win,
             st,
