@@ -36,5 +36,69 @@ None.
   - Keep the key for next time: switched on, then back
 - `012.png` small-phone: Settings › Your data › Bring in from Karakeep › Save (over the page)
   - Save: changed the page
-  - (came back to Links, not Your data)
-  - (came back to , not Settings)
+- `013.png` small-phone: Settings › Your data › Bring in from Linkwarden
+  - Bring in from Linkwarden: opened Bring in from Linkwarden
+- `014.png` small-phone: Settings › Your data › Bring in from Linkwarden › Keep the key for next time. Kept on this phone only, locked by its Keystore (switched)
+  - Keep the key for next time. Kept on this phone only, locked by its Keystore: switched on, then back
+- `015.png` small-phone: Settings › Your data › Bring in from Linkwarden › Keep the key for next time (switched)
+  - Keep the key for next time: switched on, then back
+- `016.png` small-phone: Settings › Your data › Bring in from Linkwarden › Save (over the page)
+  - Save: changed the page
+  - Bring in from Pocket (CSV): opened another app or Android's own screen
+  - Bring in bookmarks from floccus (XBEL): opened another app or Android's own screen
+  - Export as browser bookmarks (HTML): opened another app or Android's own screen
+  - Export as XBEL: opened another app or Android's own screen
+  - Export as CSV: opened another app or Android's own screen
+- `017.png` small-phone: Settings › Your data › Export a folder as a web page (over the page)
+  - Export a folder as a web page: opened a dialog
+- `018.png` small-phone: Settings › Your data › What's stored (over the page)
+  - What's stored: changed the page
+- `019.png` small-phone: Settings › Backups
+  - Backups: opened Backups
+  - Backup folder, Not chosen: opened another app or Android's own screen
+  - Back up now, 7 minutes ago: opened another app or Android's own screen
+- `020.png` small-phone: Settings › Recycle bin
+  - Recycle bin: opened Recycle bin
+- `021.png` small-phone: Settings › Recycle bin › Use the recycle bin (switched)
+  - Use the recycle bin: switched on, then back
+- `022.png` small-phone: Settings › Saving links
+  - Saving links: opened Saving links
+- `023.png` small-phone: Settings › Saving links › Save to, Last folder used (over the page)
+  - Save to, Last folder used: opened a dialog
+- `024.png` small-phone: Settings › Saving links › Ask before saving. Show the form instead of saving straight away (switched)
+  - Ask before saving. Show the form instead of saving straight away: switched on, then back
+- `025.png` small-phone: Settings › Saving links › Ask before saving (switched)
+  - Ask before saving: switched on, then back
+- `026.png` small-phone: Settings › Saving links › Get titles, pictures and site icons (switched)
+  - Get titles, pictures and site icons: switched on, then back
+- `027.png` small-phone: Settings › Saving links › Add new links to the reading list (switched)
+  - Add new links to the reading list: switched on, then back
+- `028.png` small-phone: Settings › Saving links › When a link is already saved, Tell me (over the page)
+  - When a link is already saved, Tell me: opened a dialog
+- `029.png` small-phone: Settings › Saving links › Open links in, The phone's browser (over the page)
+  - Open links in, The phone's browser: opened a dialog
+- `030.png` small-phone: Settings › Rules
+  - Rules: opened Rules
+- `031.png` small-phone: Settings › Rules › New rule
+  - New rule: opened New rule
+- `032.png` small-phone: Settings › Rules › New rule › The address contains (switched)
+  - The address contains: switched on, then back
+- `033.png` small-phone: Settings › Rules › New rule › The title contains (switched)
+  - The title contains: switched (no change shown), then back
+- `034.png` small-phone: Settings › Rules › New rule › Put it in a folder, None yet (over the page)
+  - Put it in a folder, None yet: opened a dialog
+- `035.png` small-phone: Settings › Rules › New rule › Add tags, None yet
+  - Add tags, None yet: opened Tags
+- `036.png` small-phone: Settings › Rules › New rule › Put it in a folder (over the page)
+  - Put it in a folder: opened a dialog
+- `037.png` small-phone: Settings › Rules › New rule › Add to the reading list (switched)
+  - Add to the reading list: switched (no change shown), then back
+  - Save: did nothing on screen
+- `038.png` small-phone: Settings › Rules › New rule › Add to favourites (switched)
+  - Add to favourites: switched on, then back
+- `039.png` small-phone: Settings › Rules › New rule › Keep a copy of the page (switched)
+  - Keep a copy of the page: switched on, then back
+- `040.png` small-phone: Settings › Rules › New rule › This rule is on (switched)
+  - This rule is on: switched on, then back
+  - (came back to New rule, not Rules)
+  - (came back to New rule, not Settings)
