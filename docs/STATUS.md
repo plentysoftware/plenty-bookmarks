@@ -3,6 +3,7 @@
 ## Version
 
 **0.1.0 (beta) is on `main` (72e3221) but not published yet, 17 December 2026: the Release run (49839886516) stopped at "Signing key" because this repo has no signing secrets (`PLENTY_KEYSTORE_B64`, `PLENTY_KEYSTORE_PASSWORD`, `PLENTY_KEY_ALIAS`; Declan sets them, "Declan adds … from exact commands").** Once they're set, re-run the failed job (`gh run rerun 49839886516 -R plentysoftware/plenty-bookmarks --failed`): it publishes `v0.1.0` with three APKs and tells F-Droid and the website. Built in Rust on Plenty Core 0.29.0. App ID `org.plentysoftware.bookmarks`, VERSION_CODE 10 (APKs 101 armeabi-v7a, 102 x86_64, 103 arm64-v8a). In the Plenty Apps family and its F-Droid repo (plenty-fdroid, listing in 83bf1e5). Syncs through Plenty Connect 0.33.0 or newer (`bookmarks`, `public-folders`). No older GitHub releases to delete (the first release).
+- **Plenty Software row (17 Dec):** Settings › Help's Plenty Software row opens plentysoftware.org (it only logged "not here yet"); `rust` f909221, Build 49861758418 green. Core's `housekeeping-core` makes it work without the case (`Tapped::Open`); add `Tapped::Open(url) => phone.open_link(&url)` when this app takes that Core. Reaches `main` at the next update.
 
 ## Part A (laptop, 16 Dec 2026)
 
