@@ -156,6 +156,8 @@ export component BookmarksWindow inherits PlentyWindow {
     // 0 none, 1 a choice, 2 a menu, 9 a question, 10 the share sheet, 12 a QR code, 13 words to type, 14 Text and
     // theme, 15 a password, 11 the colour picker
     in-out property <int> dialog;
+    // the form field the time picker (dialog 30) is changing
+    in-out property <int> time-field;
     in-out property <string> message;
     in property <bool> message-undo;
     in property <bool> long-messages;
@@ -552,6 +554,7 @@ export component BookmarksWindow inherits PlentyWindow {
             // Links
             if root.tab == 0: ScrollView {
                 VerticalLayout {
+                    alignment: start;
                     padding: 16px;
                     spacing: 8px;
                     if root.pinned.length > 0: HorizontalLayout {
@@ -610,6 +613,7 @@ export component BookmarksWindow inherits PlentyWindow {
             // Folders
             if root.tab == 1: ScrollView {
                 VerticalLayout {
+                    alignment: start;
                     padding: 16px;
                     spacing: 8px;
                     for g in root.card-groups: VerticalLayout {
@@ -629,6 +633,7 @@ export component BookmarksWindow inherits PlentyWindow {
             // Reading list
             if root.tab == 2: ScrollView {
                 VerticalLayout {
+                    alignment: start;
                     padding: 16px;
                     spacing: 8px;
                     if root.reminder-card != "": Card {
@@ -698,6 +703,7 @@ export component BookmarksWindow inherits PlentyWindow {
         ScrollView {
             vertical-stretch: 1;
             VerticalLayout {
+                alignment: start;
                 padding: 16px;
                 spacing: 12px;
                 Rectangle {
@@ -811,6 +817,7 @@ export component BookmarksWindow inherits PlentyWindow {
             vertical-stretch: 1;
             ScrollView {
                 VerticalLayout {
+                    alignment: start;
                     padding: 16px;
                     spacing: 10px;
                     if root.fd-shared: Card {
@@ -878,6 +885,7 @@ export component BookmarksWindow inherits PlentyWindow {
         ScrollView {
             vertical-stretch: 1;
             VerticalLayout {
+                alignment: start;
                 padding: 16px;
                 spacing: 8px;
                 for it in root.pg-items: VerticalLayout {
@@ -919,6 +927,7 @@ export component BookmarksWindow inherits PlentyWindow {
         ScrollView {
             vertical-stretch: 1;
             VerticalLayout {
+                alignment: start;
                 padding: 16px;
                 spacing: 12px;
                 if root.fm-card != "": Card {
@@ -952,16 +961,13 @@ export component BookmarksWindow inherits PlentyWindow {
                     if f.kind == 3: SwitchRow { label: f.label; line: f.hint; on: f.value == "on"; toggled(on) => { root.fm-switch(i, on); } }
                     if f.kind == 4: Text { text: f.label; color: PlentyTheme.quiet; font-size: 0.929rem; wrap: word-wrap; }
                     if f.kind == 5: Text { text: f.label; color: PlentyTheme.text; font-size: 1.071rem; font-weight: 600; }
-                    if f.kind == 5: TimePicker {
-                        hour-text: f.hour;
-                        minute-text: f.minute;
-                        h24: false;
-                        pm: f.pm;
-                        words: f.words;
-                        earlier-label: root.w-earlier;
-                        later-label: root.w-later;
-                        stepped(which, by) => { root.fm-time(i, which, by); }
-                        half(pm) => { root.fm-half(i, pm); }
+                    if f.kind == 5: Card {
+                        Row {
+                            label: f.hour + ":" + f.minute + (f.pm ? " pm" : " am");
+                            line: f.words;
+                            opens: true;
+                            clicked => { root.time-field = i; root.dialog = 30; }
+                        }
                     }
                     if f.kind == 7: Card {
                         Row { label: f.label; value: f.value; line: f.words; opens: true; clicked => { root.fm-open(i); } }
@@ -995,6 +1001,7 @@ export component BookmarksWindow inherits PlentyWindow {
         ScrollView {
             vertical-stretch: 1;
             VerticalLayout {
+                alignment: start;
                 padding: 16px;
                 spacing: 6px;
                 for it in root.sr-items: VerticalLayout {
@@ -1018,6 +1025,7 @@ export component BookmarksWindow inherits PlentyWindow {
         ScrollView {
             vertical-stretch: 1;
             VerticalLayout {
+                alignment: start;
                 padding: 16px;
                 TagPicker {
                     chosen: root.tp-chosen;
@@ -1153,6 +1161,20 @@ export component BookmarksWindow inherits PlentyWindow {
         Text { text: root.qr-hint; color: PlentyTheme.text; font-size: 1rem; wrap: word-wrap; }
         main => { root.dialog = 0; root.qr-closed(); }
         cancel => { root.dialog = 0; root.qr-closed(); }
+    }
+    if root.dialog == 30: TimePicker {
+        title: root.fm-fields[root.time-field].label;
+        hour-text: root.fm-fields[root.time-field].hour;
+        minute-text: root.fm-fields[root.time-field].minute;
+        h24: false;
+        pm: root.fm-fields[root.time-field].pm;
+        words: root.fm-fields[root.time-field].words;
+        earlier-label: root.w-earlier;
+        later-label: root.w-later;
+        stepped(which, by) => { root.fm-time(root.time-field, which, by); }
+        half(pm) => { root.fm-half(root.time-field, pm); }
+        main => { root.dialog = 0; }
+        cancel => { root.dialog = 0; }
     }
     if root.dialog == 14: ReaderPanel {
         width: parent.width;

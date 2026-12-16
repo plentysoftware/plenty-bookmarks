@@ -9,4 +9,5 @@
     <string name="bm_widget_folder">Bookmarks favourites</string>
     <string name="bm_widget_reading">Reading list</string>
     <string name="bm_tile">Save copied link</string>
+    <color name="bm_icon_background">#FF0F766E</color>
 </resources>
