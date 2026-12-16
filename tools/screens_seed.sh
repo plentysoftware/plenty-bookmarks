@@ -8,8 +8,8 @@
 #   screens_seed.sh <package> <seed.tar> <the app's state file, e.g. news-app.json>
 set -euo pipefail
 pkg="${1:?the package of the app}"
-tar="${2:?the made-up person's folder, as a tar}"
-state="${3:?the app's state file}"
+tar="${2:?the made-up person folder, as a tar}"
+state="${3:?the state file of the app}"
 dir=files/rust
 here="$(mktemp -d)"
 tar -xf "$tar" -C "$here"
@@ -23,7 +23,7 @@ adb shell "run-as $pkg sh -c 'base64 -d files/seed.b64 > files/seed.tar && tar -
 bad=0
 while IFS= read -r f; do
   want="$(sha256sum "$here/$f" | cut -d' ' -f1)"
-  got="$(adb exec-out run-as "$pkg" sha256sum "$dir/$f" | cut -d' ' -f1)"
+  got="$(adb exec-out run-as "$pkg" sha256sum "$dir/$f" < /dev/null | cut -d" " -f1)"
   if [ "$want" != "$got" ]; then
     echo "not seeded: $dir/$f reads $got, not $want"
     bad=1
