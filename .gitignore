@@ -1,0 +1,10 @@
+/target
+/crates/app/target
+/tools/readability-trial/target
+/android/.gradle
+/android/build
+/android/app/build
+/android/local.properties
+/android/app/src/main/jniLibs
+/jniLibs
+*.apk
