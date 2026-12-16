@@ -447,6 +447,9 @@ export component BookmarksWindow inherits PlentyWindow {
     in-out property <string> pw-second;
     in property <bool> pw-two;
     in property <string> pw-problem;
+    // the two boxes' labels while setting a password (Password, The password again)
+    in property <string> w-password: "Password";
+    in property <string> w-password-again: "The password again";
     callback pw-done(string, string);
     // the share sheet
     in property <string> sh-title;
@@ -1134,8 +1137,8 @@ export component BookmarksWindow inherits PlentyWindow {
         main-label: root.w-use;
         cancel-label: root.w-cancel;
         Text { text: root.pw-line; color: PlentyTheme.quiet; font-size: 0.929rem; wrap: word-wrap; }
-        TextBox { label: root.pw-title; input-type: InputType.password; text <=> root.pw-first; problem: root.pw-problem; }
-        if root.pw-two: TextBox { input-type: InputType.password; text <=> root.pw-second; }
+        TextBox { label: root.pw-two ? root.w-password : root.pw-title; input-type: InputType.password; text <=> root.pw-first; problem: root.pw-problem; }
+        if root.pw-two: TextBox { label: root.w-password-again; input-type: InputType.password; text <=> root.pw-second; }
         main => { root.pw-done(root.pw-first, root.pw-second); }
         cancel => { root.dialog = 0; }
     }

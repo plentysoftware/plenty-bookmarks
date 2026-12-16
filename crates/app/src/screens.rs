@@ -175,6 +175,8 @@ pub fn words(win: &BookmarksWindow) {
     win.set_w_close(w("bm_close").into());
     win.set_w_cancel(w("bm_cancel").into());
     win.set_w_use(w("bm_use").into());
+    win.set_w_password(w("plenty_protect_password").into());
+    win.set_w_password_again(w("plenty_protect_again").into());
     win.set_w_settings(w("bm_settings").into());
     win.set_ln_open(w("bm_open").into());
     win.set_ln_read_copy(w("bm_read_copy").into());
