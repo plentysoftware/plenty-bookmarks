@@ -8,6 +8,7 @@
 //! - [`jobs`]: the background work: details, downloads, link checks, reminders.
 //! - [`lock`]: locked folders, sealed end to end.
 //! - [`sync`]: Plenty Connect's round and public folder links.
+//! - [`rekey`]: records made before joining Plenty Connect take this phone's ids when it joins.
 //! - [`devices`]: Sync with another device.
 //! - [`data`]: Your data, Backups and every import and export.
 //! - [`pages`]: Bookmarks' own Settings pages.
@@ -34,6 +35,7 @@ pub mod net;
 pub mod notes;
 pub mod pages;
 pub mod phone;
+pub mod rekey;
 pub mod sync;
 
 /// The app colour (handover §3): teal.
