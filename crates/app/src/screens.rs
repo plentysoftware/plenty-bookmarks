@@ -1181,14 +1181,20 @@ fn delete_selected(win: &BookmarksWindow, st: &mut Ui, phone: &dyn AppPhone) {
     refresh(win, st, phone);
 }
 
-/// Chooses a folder (Move): the answer comes to [`chose_own`].
+/// Chooses a folder (Move, or which folder to export as a web page): the answer comes to [`chose_own`].
 pub fn choose_folder(win: &BookmarksWindow, st: &mut Ui, about: &str) {
     let all = st.k.all();
     let mut options = vec![all.folder_name(UNSORTED)];
     let mut ids = vec![UNSORTED.to_string()];
     add_tree(&all, None, 0, &mut options, &mut ids);
     st.typing = ids.join("\u{1f}");
-    choose(win, st, about, &w("bm_move_to"), options, 0);
+    // the export's own words over its list; "Move to" only where something moves
+    let title = if about == "page_folder" {
+        w("bm_out_folder_page")
+    } else {
+        w("bm_move_to")
+    };
+    choose(win, st, about, &title, options, 0);
 }
 
 fn add_tree(
