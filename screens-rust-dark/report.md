@@ -25,7 +25,7 @@ None.
   - Save to a folder: did nothing on screen
   - Share: opened another app or Android's own screen
   - Send to a device nearby: did nothing on screen
-  - From a file: opened another app or Android's own screen
+  - From a file: did nothing on screen
   - Scan another device's code: did nothing on screen
   - Bring in browser bookmarks (HTML): opened another app or Android's own screen
 - `009.png` dark: Settings › Your data › Bring in from Karakeep
@@ -108,47 +108,44 @@ None.
   - When a link has moved, Ask me: opened a dialog
 - `044.png` dark: Settings › Link checks › Look for a Wayback copy of broken links (switched)
   - Look for a Wayback copy of broken links: switched on, then back
-- `045.png` dark: Settings › Link checks › Check now (over the page)
-  - Check now: changed the page
-- `046.png` dark: Settings › Locked folders
+  - Check now: did nothing on screen
+- `045.png` dark: Settings › Locked folders
   - Locked folders: opened Locked folders
-- `047.png` dark: Settings › Locked folders › Lock again after, 1 minute (over the page)
+- `046.png` dark: Settings › Locked folders › Lock again after, 1 minute (over the page)
   - Lock again after, 1 minute: opened a dialog
-- `048.png` dark: Settings › Locked folders › Hide locked folders from search (switched)
+- `047.png` dark: Settings › Locked folders › Hide locked folders from search (switched)
   - Hide locked folders from search: switched on, then back
-- `049.png` dark: Settings › Locked folders › Hide locked folders until unlocked (switched)
+- `048.png` dark: Settings › Locked folders › Hide locked folders until unlocked (switched)
   - Hide locked folders until unlocked: switched on, then back
-- `050.png` dark: Settings › Locked folders › Set the locked folders password (over the page)
+- `049.png` dark: Settings › Locked folders › Set the locked folders password (over the page)
   - Set the locked folders password: opened a dialog
-- `051.png` dark: Settings › Reading list
+- `050.png` dark: Settings › Reading list
   - Reading list: opened Reading list
-- `052.png` dark: Settings › Reading list › Download for offline, On Wi-Fi (over the page)
+- `051.png` dark: Settings › Reading list › Download for offline, On Wi-Fi (over the page)
   - Download for offline, On Wi-Fi: opened a dialog
-- `053.png` dark: Settings › Reading list › Keep downloads, Until read (over the page)
+- `052.png` dark: Settings › Reading list › Keep downloads, Until read (over the page)
   - Keep downloads, Until read: opened a dialog
-- `054.png` dark: Settings › Reading list › Mark as read at the end (switched)
+- `053.png` dark: Settings › Reading list › Mark as read at the end (switched)
   - Mark as read at the end: switched on, then back
-- `055.png` dark: Settings › Reading list › After reading, Keep under Read (over the page)
+- `054.png` dark: Settings › Reading list › After reading, Keep under Read (over the page)
   - After reading, Keep under Read: opened a dialog
-- `056.png` dark: Settings › Reading list › Text size, Small (over the page)
-  - Text size, Small: opened a dialog
-- `057.png` dark: Settings › Reading list › Line spacing, Small (over the page)
+  - Text size, Small: did nothing on screen
+- `055.png` dark: Settings › Reading list › Line spacing, Small (over the page)
   - Line spacing, Small: opened a dialog
-- `058.png` dark: Settings › Reading list › Theme for reading, Same as the app (over the page)
+- `056.png` dark: Settings › Reading list › Theme for reading, Same as the app (over the page)
   - Theme for reading, Same as the app: opened a dialog
-- `059.png` dark: Settings › Reading list › Font, Sans (over the page)
+- `057.png` dark: Settings › Reading list › Font, Sans (over the page)
   - Font, Sans: opened a dialog
-- `060.png` dark: Settings › Reading list › Reading reminders, Off (over the page)
-  - Reading reminders, Off: opened a dialog
-- `061.png` dark: Settings › Reading list › Ask about unread links after, Off (over the page)
+  - Reading reminders, Off: did nothing on screen
+- `058.png` dark: Settings › Reading list › Ask about unread links after, Off (over the page)
   - Ask about unread links after, Off: opened a dialog
-- `062.png` dark: Settings › Page copies
+- `059.png` dark: Settings › Page copies
   - Page copies: opened Page copies
-- `063.png` dark: Settings › Page copies › Keep page copies, Reading list only (over the page)
+- `060.png` dark: Settings › Page copies › Keep page copies, Reading list only (over the page)
   - Keep page copies, Reading list only: opened a dialog
-- `064.png` dark: Settings › Page copies › Keep PDF links as files (switched)
+- `061.png` dark: Settings › Page copies › Keep PDF links as files (switched)
   - Keep PDF links as files: switched on, then back
-- `065.png` dark: Settings › Page copies › Also send to the Wayback Machine (switched)
+- `062.png` dark: Settings › Page copies › Also send to the Wayback Machine (switched)
   - Also send to the Wayback Machine: switched on, then back
-- `066.png` dark: Settings › Page copies › Space used, Page copies use 0.0 MB (over the page)
+- `063.png` dark: Settings › Page copies › Space used, Page copies use 0.0 MB (over the page)
   - Space used, Page copies use 0.0 MB: changed the page
