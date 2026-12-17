@@ -575,7 +575,7 @@ pub(crate) fn show_place(win: &BookmarksWindow, st: &mut Ui, phone: &dyn AppPhon
 /// Back from the newest place: a form with changes asks first.
 pub(crate) fn back(win: &BookmarksWindow, st: &mut Ui, phone: &dyn AppPhone) {
     if let Some(Place::Form(_)) = st.places.last() {
-        if st.form.as_ref().is_some_and(forms::Form::changed) {
+        if st.form.as_ref().is_some_and(forms::Form::worth_asking) {
             ask(
                 win,
                 st,

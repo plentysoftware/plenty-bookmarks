@@ -52,10 +52,30 @@ pub const TILE_COLOURS: [u32; 8] = [
     0x1E6FD9, 0xC2410C, 0x0F766E, 0x475569, 0x9A3412, 0x6B21A8, 0x15803D, 0xB91C1C,
 ];
 
-/// A site's tile: its first letter and a colour that's always the same for that site.
+/// A host's main name, the part people know the site by: "wikipedia" for en.wikipedia.org, "kidsafe" for
+/// kidsafe.com.au. The ending (.org, .com.au) goes, then anything in front of the name (en., m., www.).
+fn main_name(host: &str) -> &str {
+    let mut parts: Vec<&str> = host.split('.').filter(|p| !p.is_empty()).collect();
+    if parts.len() > 1 {
+        parts.pop();
+    }
+    // a second-level ending, as in .com.au, .co.uk, .gov.au
+    const SECOND: [&str; 10] = ["com", "net", "org", "gov", "edu", "co", "ac", "asn", "id", "or"];
+    if parts.len() > 1 && parts.last().is_some_and(|p| SECOND.contains(p)) {
+        parts.pop();
+    }
+    // an address (192.168.1.2) keeps its first number
+    if host.split('.').all(|p| p.chars().all(|c| c.is_ascii_digit())) {
+        return host;
+    }
+    parts.last().copied().unwrap_or(host)
+}
+
+/// A site's tile: the first letter of its main name (W for en.wikipedia.org) and a colour that's always the same
+/// for that site.
 pub fn tile(url: &str) -> (String, u32) {
     let host = plenty_links::clean::host_of(url);
-    let letter = host
+    let letter = main_name(&host)
         .chars()
         .find(|c| c.is_alphanumeric())
         .map(|c| c.to_uppercase().collect::<String>())
@@ -762,5 +782,11 @@ mod tests {
         );
         assert_eq!(tile("https://kidsafe.com.au").0, "K");
         assert_eq!(tile("nonsense").0, "?");
+        assert_eq!(tile("https://en.wikipedia.org/wiki/Koala").0, "W");
+        assert_eq!(tile("https://m.de.wikipedia.org/").0, "W");
+        assert_eq!(tile("https://www.openstreetmap.org/").0, "O");
+        assert_eq!(tile("https://lwn.net/").0, "L");
+        assert_eq!(tile("https://www.abc.net.au/news").0, "A");
+        assert_eq!(tile("https://bbc.co.uk/").0, "B");
     }
 }

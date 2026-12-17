@@ -130,6 +130,15 @@ impl Form {
         self.fields != self.start
     }
 
+    /// Whether leaving should ask "Save your changes?": something changed that Save could keep. A new rule with
+    /// nothing to match can't be saved, so Back just leaves it (its Save would only say what's missing).
+    pub fn worth_asking(&self) -> bool {
+        match self.kind {
+            Kind::Rule(None) => self.changed() && !self.text("value").is_empty(),
+            _ => self.changed(),
+        }
+    }
+
     fn get(&self, key: &str) -> Option<&Field> {
         self.fields.iter().find(|f| f.key == key)
     }
@@ -198,7 +207,13 @@ pub fn show(win: &BookmarksWindow, st: &Ui) {
 
 fn rows_for(st: &Ui, f: &mut Form) {
     let all = st.k.all();
-    let folder_name = all.folder_name(&f.folder);
+    // a rule with no folder yet says so each time the rows are drawn again (after Add tags it went blank, so the
+    // form looked changed and Back asked "Save your changes?")
+    let folder_name = if matches!(f.kind, Kind::Rule(_)) && f.folder.is_empty() {
+        w("bm_none_yet")
+    } else {
+        all.folder_name(&f.folder)
+    };
     let tags = if f.tags.is_empty() {
         w("bm_none_yet")
     } else {
@@ -393,11 +408,6 @@ pub fn open_rule(win: &BookmarksWindow, st: &mut Ui, phone: &dyn AppPhone, id: O
         f.folder = String::new();
     }
     rows_for(st, &mut f);
-    if r.then.folder.is_none() {
-        if let Some(x) = f.fields.iter_mut().find(|x| x.key == "folder") {
-            x.value = w("bm_none_yet");
-        }
-    }
     f.start = f.fields.clone();
     st.form = Some(f);
     st.places
