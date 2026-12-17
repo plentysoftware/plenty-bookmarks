@@ -339,8 +339,8 @@ pub fn open_smart(win: &BookmarksWindow, st: &mut Ui, phone: &dyn AppPhone, id: 
         Vec::new(),
     );
     st.form = Some(f);
-    st.places
-        .push(Place::Form(Kind::Smart(id.map(str::to_string))));
+    // through push_place, so closing it opened from Settings comes back to Settings (Back went to Links)
+    crate::push_place(win, st, Place::Form(Kind::Smart(id.map(str::to_string))));
     crate::show_place(win, st, phone);
 }
 
@@ -410,8 +410,8 @@ pub fn open_rule(win: &BookmarksWindow, st: &mut Ui, phone: &dyn AppPhone, id: O
     rows_for(st, &mut f);
     f.start = f.fields.clone();
     st.form = Some(f);
-    st.places
-        .push(Place::Form(Kind::Rule(id.map(str::to_string))));
+    // through push_place, so closing it opened from Settings comes back to Settings (Back went to Links)
+    crate::push_place(win, st, Place::Form(Kind::Rule(id.map(str::to_string))));
     crate::show_place(win, st, phone);
 }
 
