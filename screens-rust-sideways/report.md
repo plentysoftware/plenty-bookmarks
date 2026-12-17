@@ -87,16 +87,14 @@ None.
   - Put it in a folder, None yet: opened a dialog
 - `034.png` sideways: Settings › Rules › New rule › Add tags, None yet
   - Add tags, None yet: opened Tags
-- `035.png` sideways: Settings › Rules › New rule › Put it in a folder (over the page)
-  - Put it in a folder: opened a dialog
-- `036.png` sideways: Settings › Rules › New rule › Add to the reading list (switched)
+- `035.png` sideways: Settings › Rules › New rule › Add to the reading list (switched)
   - Add to the reading list: switched (no change shown), then back
   - Save: did nothing on screen
-- `037.png` sideways: Settings › Rules › New rule › Add to favourites (switched)
+- `036.png` sideways: Settings › Rules › New rule › Add to favourites (switched)
   - Add to favourites: switched on, then back
-- `038.png` sideways: Settings › Rules › New rule › Keep a copy of the page (switched)
+- `037.png` sideways: Settings › Rules › New rule › Keep a copy of the page (switched)
   - Keep a copy of the page: switched on, then back
-- `039.png` sideways: Settings › Rules › New rule › This rule is on (switched)
+- `038.png` sideways: Settings › Rules › New rule › This rule is on (switched)
   - This rule is on: switched on, then back
-  - (came back to New rule, not Rules)
-  - (came back to New rule, not Settings)
+  - (came back to Links, not Rules)
+  - (came back to , not Settings)
