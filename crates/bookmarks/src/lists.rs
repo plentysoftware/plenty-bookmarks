@@ -60,12 +60,17 @@ fn main_name(host: &str) -> &str {
         parts.pop();
     }
     // a second-level ending, as in .com.au, .co.uk, .gov.au
-    const SECOND: [&str; 10] = ["com", "net", "org", "gov", "edu", "co", "ac", "asn", "id", "or"];
+    const SECOND: [&str; 10] = [
+        "com", "net", "org", "gov", "edu", "co", "ac", "asn", "id", "or",
+    ];
     if parts.len() > 1 && parts.last().is_some_and(|p| SECOND.contains(p)) {
         parts.pop();
     }
     // an address (192.168.1.2) keeps its first number
-    if host.split('.').all(|p| p.chars().all(|c| c.is_ascii_digit())) {
+    if host
+        .split('.')
+        .all(|p| p.chars().all(|c| c.is_ascii_digit()))
+    {
         return host;
     }
     parts.last().copied().unwrap_or(host)
