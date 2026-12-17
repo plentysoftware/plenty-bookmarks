@@ -113,10 +113,22 @@ pub fn book_bytes(k: &Kept, parts: Parts, password: Option<&str>) -> Result<Vec<
     } else {
         Default::default()
     };
+    // the bin goes too, with when each was deleted (Declan, 17 December 2026: every app's backup carries the bin)
+    let bin = k
+        .bin()
+        .into_iter()
+        .filter_map(|(id, r, at)| {
+            bookfile::pick(std::slice::from_ref(&r), parts, &me)
+                .into_iter()
+                .next()
+                .map(|(_, v)| (id, v, at))
+        })
+        .collect();
     let book = Book {
         records: picked,
         settings,
         files,
+        bin,
     };
     bookfile::write(&book, password, plenty_crypto::locked::ROUNDS)
 }
@@ -210,7 +222,8 @@ pub fn bring_in(
 }
 
 /// Brings a Plenty Bookmarks file (or a backup) back: records not here are added; links already here keep theirs
-/// with the file's tags and notes merged in; settings are taken in when chosen. How many records came in.
+/// with the file's tags and notes merged in; the file's bin goes back to the bin; settings are taken in when chosen.
+/// How many records came in.
 pub fn bring_back(k: &mut Kept, phone: &dyn Phone, book: &Book, settings: bool) -> usize {
     let mut n = 0;
     let all = k.all();
@@ -233,6 +246,23 @@ pub fn bring_back(k: &mut Kept, phone: &dyn Phone, book: &Book, settings: bool) 
             }
         }
         if k.put(&r, phone.now()).is_ok() {
+            n += 1;
+        }
+    }
+    // the bin's go back to the bin with the day they were deleted; what has waited 30 days stays out
+    for (id, data, at) in &book.bin {
+        let here = k
+            .store
+            .get(bookmarks::COLLECTION, id)
+            .ok()
+            .flatten()
+            .is_some();
+        if here || phone.now() - at >= 30 * 86_400_000 {
+            continue;
+        }
+        let r = Record::read_or_keep(id, data.clone());
+        if k.put(&r, phone.now()).is_ok() && k.store.delete(bookmarks::COLLECTION, id, *at).is_ok()
+        {
             n += 1;
         }
     }
@@ -332,6 +362,45 @@ mod tests {
         assert_eq!(k2.all().links[0].tags, vec!["x"]);
         assert_eq!(bring_back(&mut k2, &p2, &b, true), 0, "never twice");
         assert!(open_file(&bytes, None).is_err());
+    }
+
+    #[test]
+    fn the_bin_goes_in_the_backup_and_comes_back_to_the_bin() {
+        let (_d, mut k, p) = Fake::kept();
+        for url in ["https://kept.example/", "https://gone.example/"] {
+            crate::act::save(
+                &mut k,
+                &p,
+                "",
+                &Input {
+                    url: url.into(),
+                    ..Default::default()
+                },
+                Source::Form,
+                false,
+            )
+            .unwrap();
+        }
+        let gone: Vec<String> = k
+            .all()
+            .links
+            .iter()
+            .filter(|l| l.url.contains("gone"))
+            .map(|l| l.id.clone())
+            .collect();
+        assert_eq!(crate::act::delete(&k, &p, &gone).len(), 1);
+        let (_, _, bytes) = export(&k, &p, Kind::Plenty, Parts::default(), None).unwrap();
+        let (_d2, mut k2, p2) = Fake::kept();
+        let Opened::Book(b) = open_file(&bytes, None).unwrap() else {
+            panic!()
+        };
+        assert_eq!(bring_back(&mut k2, &p2, &b, true), 2, "the bin's too");
+        assert_eq!(k2.all().links.len(), 1, "not back in the list");
+        let bin = k2.bin();
+        assert_eq!(bin.len(), 1, "back in the bin");
+        assert_eq!(bin[0].0, gone[0]);
+        assert_eq!(bin[0].2, p.now.get());
+        assert_eq!(bring_back(&mut k2, &p2, &b, true), 0, "never twice");
     }
 
     #[test]

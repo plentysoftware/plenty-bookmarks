@@ -1,4 +1,5 @@
-//! The Plenty Bookmarks file (design handover §9.4): a zip with `bookmarks.json` (the records), `settings.json`, and
+//! The Plenty Bookmarks file (design handover §9.4): a zip with `bookmarks.json` (the records, and the bin's in their
+//! own list with when each was deleted, so an older app reading it leaves them out), `settings.json`, and
 //! `files/<hash>` for page copies, pictures and icons; locked with a password when one is given (Plenty Core's
 //! locked files). Old files open in new apps and new in old: unknown fields and kinds are kept.
 //!
@@ -39,6 +40,8 @@ pub struct Book {
     pub settings: Map<String, Value>,
     /// Kept files: (hash, bytes).
     pub files: Vec<(String, Vec<u8>)>,
+    /// What was in the bin: (id, data, when it was deleted).
+    pub bin: Vec<(String, Value, i64)>,
 }
 
 /// Why a file couldn't be read.
@@ -78,7 +81,13 @@ pub fn write(book: &Book, password: Option<&str>, rounds: u32) -> Result<Vec<u8>
             .iter()
             .map(|(id, data)| json!({ "id": id, "data": data }))
             .collect();
-        let body = json!({ "app": crate::APP_KEY, "version": VERSION, "records": records });
+        let bin: Vec<Value> = book
+            .bin
+            .iter()
+            .map(|(id, data, at)| json!({ "id": id, "data": data, "deletedAt": at }))
+            .collect();
+        let body =
+            json!({ "app": crate::APP_KEY, "version": VERSION, "records": records, "bin": bin });
         z.start_file(RECORDS, opts).map_err(|e| e.to_string())?;
         z.write_all(body.to_string().as_bytes())
             .map_err(|e| e.to_string())?;
@@ -189,6 +198,18 @@ pub fn read(bytes: &[u8], password: Option<&str>) -> Result<Book, Problem> {
                     book.records.push((id.to_string(), data.clone()));
                 }
             }
+            for r in v.get("bin").and_then(Value::as_array).into_iter().flatten() {
+                let (Some(id), Some(data), Some(at)) = (
+                    r.get("id").and_then(Value::as_str),
+                    r.get("data"),
+                    r.get("deletedAt").and_then(Value::as_i64),
+                ) else {
+                    continue;
+                };
+                if (1..=128).contains(&id.len()) && data.is_object() {
+                    book.bin.push((id.to_string(), data.clone(), at));
+                }
+            }
         } else if name == SETTINGS {
             if let Ok(Value::Object(m)) = serde_json::from_slice::<Value>(&body) {
                 book.settings = m;
@@ -282,6 +303,11 @@ mod tests {
                 .into_iter()
                 .collect(),
             files: vec![(hash_of(&copy), copy)],
+            bin: vec![(
+                "l2".into(),
+                json!({"kind":"link","url":"https://gone.example/","title":"Gone","folder":"unsorted"}),
+                5,
+            )],
         }
     }
 
@@ -293,6 +319,7 @@ mod tests {
         assert_eq!(back.records, b.records);
         assert_eq!(back.settings, b.settings);
         assert_eq!(back.files, b.files);
+        assert_eq!(back.bin, b.bin);
     }
 
     #[test]
