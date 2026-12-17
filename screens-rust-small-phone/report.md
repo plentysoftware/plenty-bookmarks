@@ -49,108 +49,106 @@ None.
   - Export as browser bookmarks (HTML): opened another app or Android's own screen
   - Export as XBEL: opened another app or Android's own screen
   - Export as CSV: opened another app or Android's own screen
-- `017.png` small-phone: Settings › Your data › Export a folder as a web page (over the page)
-  - Export a folder as a web page: opened a dialog
-- `018.png` small-phone: Settings › Your data › What's stored (over the page)
+  - Export a folder as a web page: did nothing on screen
+- `017.png` small-phone: Settings › Your data › What's stored (over the page)
   - What's stored: changed the page
-- `019.png` small-phone: Settings › Backups
+- `018.png` small-phone: Settings › Backups
   - Backups: opened Backups
   - Backup folder, Not chosen: opened another app or Android's own screen
   - Back up now, 7 minutes ago: opened another app or Android's own screen
-- `020.png` small-phone: Settings › Recycle bin
+- `019.png` small-phone: Settings › Recycle bin
   - Recycle bin: opened Recycle bin
-- `021.png` small-phone: Settings › Recycle bin › Use the recycle bin (switched)
+- `020.png` small-phone: Settings › Recycle bin › Use the recycle bin (switched)
   - Use the recycle bin: switched on, then back
-- `022.png` small-phone: Settings › Saving links
+- `021.png` small-phone: Settings › Saving links
   - Saving links: opened Saving links
-- `023.png` small-phone: Settings › Saving links › Save to, Last folder used (over the page)
+- `022.png` small-phone: Settings › Saving links › Save to, Last folder used (over the page)
   - Save to, Last folder used: opened a dialog
-- `024.png` small-phone: Settings › Saving links › Ask before saving. Show the form instead of saving straight away (switched)
+- `023.png` small-phone: Settings › Saving links › Ask before saving. Show the form instead of saving straight away (switched)
   - Ask before saving. Show the form instead of saving straight away: switched on, then back
-- `025.png` small-phone: Settings › Saving links › Ask before saving (switched)
+- `024.png` small-phone: Settings › Saving links › Ask before saving (switched)
   - Ask before saving: switched on, then back
-- `026.png` small-phone: Settings › Saving links › Get titles, pictures and site icons (switched)
+- `025.png` small-phone: Settings › Saving links › Get titles, pictures and site icons (switched)
   - Get titles, pictures and site icons: switched on, then back
-- `027.png` small-phone: Settings › Saving links › Add new links to the reading list (switched)
-  - Add new links to the reading list: switched on, then back
-- `028.png` small-phone: Settings › Saving links › When a link is already saved, Tell me (over the page)
+- `026.png` small-phone: Settings › Saving links › Add new links to the reading list (switched)
+  - Add new links to the reading list: switched (no change shown), then back
+- `027.png` small-phone: Settings › Saving links › When a link is already saved, Tell me (over the page)
   - When a link is already saved, Tell me: opened a dialog
-- `029.png` small-phone: Settings › Saving links › Open links in, The phone's browser (over the page)
+- `028.png` small-phone: Settings › Saving links › Open links in, The phone's browser (over the page)
   - Open links in, The phone's browser: opened a dialog
-- `030.png` small-phone: Settings › Rules
+- `029.png` small-phone: Settings › Rules
   - Rules: opened Rules
-- `031.png` small-phone: Settings › Rules › New rule
+- `030.png` small-phone: Settings › Rules › New rule
   - New rule: opened New rule
-- `032.png` small-phone: Settings › Rules › New rule › The address contains (switched)
+- `031.png` small-phone: Settings › Rules › New rule › The address contains (switched)
   - The address contains: switched on, then back
-- `033.png` small-phone: Settings › Rules › New rule › The title contains (switched)
+- `032.png` small-phone: Settings › Rules › New rule › The title contains (switched)
   - The title contains: switched (no change shown), then back
-- `034.png` small-phone: Settings › Rules › New rule › Put it in a folder, None yet (over the page)
+- `033.png` small-phone: Settings › Rules › New rule › Put it in a folder, None yet (over the page)
   - Put it in a folder, None yet: opened a dialog
-- `035.png` small-phone: Settings › Rules › New rule › Add tags, None yet
+- `034.png` small-phone: Settings › Rules › New rule › Add tags, None yet
   - Add tags, None yet: opened Tags
-- `036.png` small-phone: Settings › Rules › New rule › Add to the reading list (switched)
+- `035.png` small-phone: Settings › Rules › New rule › Add to the reading list (switched)
   - Add to the reading list: switched (no change shown), then back
   - Save: did nothing on screen
-- `037.png` small-phone: Settings › Rules › New rule › Add to favourites (switched)
+- `036.png` small-phone: Settings › Rules › New rule › Add to favourites (switched)
   - Add to favourites: switched on, then back
-- `038.png` small-phone: Settings › Rules › New rule › Keep a copy of the page (switched)
+- `037.png` small-phone: Settings › Rules › New rule › Keep a copy of the page (switched)
   - Keep a copy of the page: switched on, then back
-- `039.png` small-phone: Settings › Rules › New rule › This rule is on (switched)
+- `038.png` small-phone: Settings › Rules › New rule › This rule is on (switched)
   - This rule is on: switched on, then back
-- `040.png` small-phone: Settings › Link checks
+- `039.png` small-phone: Settings › Link checks
   - Link checks: opened Link checks
-- `041.png` small-phone: Settings › Link checks › Check links, Every week (over the page)
+- `040.png` small-phone: Settings › Link checks › Check links, Every week (over the page)
   - Check links, Every week: opened a dialog
-- `042.png` small-phone: Settings › Link checks › Only on Wi-Fi (switched)
+- `041.png` small-phone: Settings › Link checks › Only on Wi-Fi (switched)
   - Only on Wi-Fi: switched on, then back
-- `043.png` small-phone: Settings › Link checks › Only while charging (switched)
+- `042.png` small-phone: Settings › Link checks › Only while charging (switched)
   - Only while charging: switched on, then back
-- `044.png` small-phone: Settings › Link checks › When a link has moved, Ask me (over the page)
+- `043.png` small-phone: Settings › Link checks › When a link has moved, Ask me (over the page)
   - When a link has moved, Ask me: opened a dialog
-- `045.png` small-phone: Settings › Link checks › Look for a Wayback copy of broken links (switched)
+- `044.png` small-phone: Settings › Link checks › Look for a Wayback copy of broken links (switched)
   - Look for a Wayback copy of broken links: switched on, then back
-- `046.png` small-phone: Settings › Link checks › Check now (over the page)
-  - Check now: changed the page
-- `047.png` small-phone: Settings › Locked folders
+  - Check now: did nothing on screen
+- `045.png` small-phone: Settings › Locked folders
   - Locked folders: opened Locked folders
-- `048.png` small-phone: Settings › Locked folders › Lock again after, 1 minute (over the page)
+- `046.png` small-phone: Settings › Locked folders › Lock again after, 1 minute (over the page)
   - Lock again after, 1 minute: opened a dialog
-- `049.png` small-phone: Settings › Locked folders › Hide locked folders from search (switched)
+- `047.png` small-phone: Settings › Locked folders › Hide locked folders from search (switched)
   - Hide locked folders from search: switched on, then back
-- `050.png` small-phone: Settings › Locked folders › Hide locked folders until unlocked (switched)
+- `048.png` small-phone: Settings › Locked folders › Hide locked folders until unlocked (switched)
   - Hide locked folders until unlocked: switched on, then back
-- `051.png` small-phone: Settings › Locked folders › Set the locked folders password (over the page)
+- `049.png` small-phone: Settings › Locked folders › Set the locked folders password (over the page)
   - Set the locked folders password: opened a dialog
-- `052.png` small-phone: Settings › Reading list
+- `050.png` small-phone: Settings › Reading list
   - Reading list: opened Reading list
-- `053.png` small-phone: Settings › Reading list › Download for offline, On Wi-Fi (over the page)
+- `051.png` small-phone: Settings › Reading list › Download for offline, On Wi-Fi (over the page)
   - Download for offline, On Wi-Fi: opened a dialog
-- `054.png` small-phone: Settings › Reading list › Keep downloads, Until read (over the page)
+- `052.png` small-phone: Settings › Reading list › Keep downloads, Until read (over the page)
   - Keep downloads, Until read: opened a dialog
-- `055.png` small-phone: Settings › Reading list › Mark as read at the end (switched)
+- `053.png` small-phone: Settings › Reading list › Mark as read at the end (switched)
   - Mark as read at the end: switched on, then back
-- `056.png` small-phone: Settings › Reading list › After reading, Keep under Read (over the page)
+- `054.png` small-phone: Settings › Reading list › After reading, Keep under Read (over the page)
   - After reading, Keep under Read: opened a dialog
-- `057.png` small-phone: Settings › Reading list › Text size, Small (over the page)
+- `055.png` small-phone: Settings › Reading list › Text size, Small (over the page)
   - Text size, Small: opened a dialog
-- `058.png` small-phone: Settings › Reading list › Line spacing, Small (over the page)
+- `056.png` small-phone: Settings › Reading list › Line spacing, Small (over the page)
   - Line spacing, Small: opened a dialog
-- `059.png` small-phone: Settings › Reading list › Theme for reading, Same as the app (over the page)
+- `057.png` small-phone: Settings › Reading list › Theme for reading, Same as the app (over the page)
   - Theme for reading, Same as the app: opened a dialog
-- `060.png` small-phone: Settings › Reading list › Font, Sans (over the page)
+- `058.png` small-phone: Settings › Reading list › Font, Sans (over the page)
   - Font, Sans: opened a dialog
-- `061.png` small-phone: Settings › Reading list › Reading reminders, Off (over the page)
+- `059.png` small-phone: Settings › Reading list › Reading reminders, Off (over the page)
   - Reading reminders, Off: opened a dialog
-- `062.png` small-phone: Settings › Reading list › Ask about unread links after, Off (over the page)
+- `060.png` small-phone: Settings › Reading list › Ask about unread links after, Off (over the page)
   - Ask about unread links after, Off: opened a dialog
-- `063.png` small-phone: Settings › Page copies
+- `061.png` small-phone: Settings › Page copies
   - Page copies: opened Page copies
-- `064.png` small-phone: Settings › Page copies › Keep page copies, Reading list only (over the page)
+- `062.png` small-phone: Settings › Page copies › Keep page copies, Reading list only (over the page)
   - Keep page copies, Reading list only: opened a dialog
-- `065.png` small-phone: Settings › Page copies › Keep PDF links as files (switched)
+- `063.png` small-phone: Settings › Page copies › Keep PDF links as files (switched)
   - Keep PDF links as files: switched on, then back
-- `066.png` small-phone: Settings › Page copies › Also send to the Wayback Machine (switched)
+- `064.png` small-phone: Settings › Page copies › Also send to the Wayback Machine (switched)
   - Also send to the Wayback Machine: switched on, then back
-- `067.png` small-phone: Settings › Page copies › Space used, Page copies use 0.0 MB (over the page)
+- `065.png` small-phone: Settings › Page copies › Space used, Page copies use 0.0 MB (over the page)
   - Space used, Page copies use 0.0 MB: changed the page
