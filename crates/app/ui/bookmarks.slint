@@ -26,13 +26,14 @@ component LinkRowView inherits Rectangle {
     callback tapped(string);
     callback held(string);
     property <bool> was-held;
-    min-height: max(72px, PlentyTheme.touch);
+    // as tall as its words need (a Rectangle doesn't take its layout's height by itself)
+    min-height: max(72px, PlentyTheme.touch, row-lay.min-height);
     background: ta.pressed ? #80808020 : root.item.selected ? PlentyTheme.accent.with-alpha(0.18) : transparent;
     accessible-role: button;
     accessible-label: root.item.title + ", " + root.item.line + (root.item.shared ? ", " + root.shared-word : "") + (root.item.reading ? ", " + root.reading-word : "") + (root.item.downloaded ? ", " + root.downloaded-word : "") + (root.item.selected ? ", " + root.selected-word : "");
     accessible-action-default => { root.tapped(root.item.id); }
     accessible-action-expand => { root.held(root.item.id); }
-    VerticalLayout {
+    row-lay := VerticalLayout {
         HorizontalLayout {
             padding-left: 16px;
             padding-right: 16px;
