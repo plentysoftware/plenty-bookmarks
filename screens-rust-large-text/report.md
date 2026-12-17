@@ -27,7 +27,7 @@ None.
   - Send to a device nearby: did nothing on screen
   - From a file: opened another app or Android's own screen
   - Scan another device's code: did nothing on screen
-  - Bring in browser bookmarks (HTML): opened another app or Android's own screen
+  - Bring in browser bookmarks (HTML): did nothing on screen
 - `009.png` large-text: Settings › Your data › Bring in from Karakeep
   - Bring in from Karakeep: opened Bring in from Karakeep
 - `010.png` large-text: Settings › Your data › Bring in from Karakeep › Keep the key for next time. Kept on this phone only, locked by its Keystore (switched)
@@ -51,70 +51,71 @@ None.
   - Export a folder as a web page: opened a dialog
 - `016.png` large-text: Settings › Your data › What's stored (over the page)
   - What's stored: changed the page
-- `017.png` large-text: Settings › Backups
-  - Backups: opened Backups
-  - Backup folder, Not chosen: opened another app or Android's own screen
-  - Back up now, 7 minutes ago: opened another app or Android's own screen
-- `018.png` large-text: Settings › Recycle bin
+  - Backups: did nothing on screen
+- `017.png` large-text: Settings › Recycle bin
   - Recycle bin: opened Recycle bin
-- `019.png` large-text: Settings › Recycle bin › Use the recycle bin (switched)
+- `018.png` large-text: Settings › Recycle bin › Use the recycle bin (switched)
   - Use the recycle bin: switched on, then back
-- `020.png` large-text: Settings › Saving links
+- `019.png` large-text: Settings › Saving links
   - Saving links: opened Saving links
-- `021.png` large-text: Settings › Saving links › Save to, Last folder used (over the page)
+- `020.png` large-text: Settings › Saving links › Save to, Last folder used (over the page)
   - Save to, Last folder used: opened a dialog
-- `022.png` large-text: Settings › Saving links › Ask before saving. Show the form instead of saving straight away (switched)
+- `021.png` large-text: Settings › Saving links › Ask before saving. Show the form instead of saving straight away (switched)
   - Ask before saving. Show the form instead of saving straight away: switched on, then back
-- `023.png` large-text: Settings › Saving links › Ask before saving (switched)
+- `022.png` large-text: Settings › Saving links › Ask before saving (switched)
   - Ask before saving: switched on, then back
-- `024.png` large-text: Settings › Saving links › Get titles, pictures and site icons (switched)
+- `023.png` large-text: Settings › Saving links › Get titles, pictures and site icons (switched)
   - Get titles, pictures and site icons: switched on, then back
-- `025.png` large-text: Settings › Saving links › Add new links to the reading list (switched)
-  - Add new links to the reading list: switched on, then back
-- `026.png` large-text: Settings › Saving links › When a link is already saved, Tell me (over the page)
+- `024.png` large-text: Settings › Saving links › Add new links to the reading list (switched)
+  - Add new links to the reading list: switched (no change shown), then back
+- `025.png` large-text: Settings › Saving links › When a link is already saved, Tell me (over the page)
   - When a link is already saved, Tell me: opened a dialog
-- `027.png` large-text: Settings › Saving links › Open links in, The phone's browser (over the page)
+- `026.png` large-text: Settings › Saving links › Open links in, The phone's browser (over the page)
   - Open links in, The phone's browser: opened a dialog
-- `028.png` large-text: Settings › Rules
-  - Rules: opened Rules
-- `029.png` large-text: Settings › Rules › New rule
-  - New rule: opened New rule
-- `030.png` large-text: Settings › Rules › New rule › The address contains (switched)
-  - The address contains: switched on, then back
-- `031.png` large-text: Settings › Rules › New rule › Put it in a folder, None yet (over the page)
-  - Put it in a folder, None yet: opened a dialog
-- `032.png` large-text: Settings › Rules › New rule › Add tags, None yet
-  - Add tags, None yet: opened Tags
-  - Save: did nothing on screen
-- `033.png` large-text: Settings › Rules › New rule › Add to the reading list (switched)
-  - Add to the reading list: switched on, then back
-- `034.png` large-text: Settings › Rules › New rule › Add to favourites (switched)
-  - Add to favourites: switched on, then back
-- `035.png` large-text: Settings › Rules › New rule › Keep a copy of the page (switched)
-  - Keep a copy of the page: switched (no change shown), then back
-- `036.png` large-text: Settings › Rules › New rule › This rule is on (switched)
-  - This rule is on: switched on, then back
-- `037.png` large-text: Settings › Link checks
+  - Rules: did nothing on screen
+- `027.png` large-text: Settings › Link checks
   - Link checks: opened Link checks
-- `038.png` large-text: Settings › Link checks › Check links, Every week (over the page)
+- `028.png` large-text: Settings › Link checks › Check links, Every week (over the page)
   - Check links, Every week: opened a dialog
-- `039.png` large-text: Settings › Link checks › Only on Wi-Fi (switched)
+- `029.png` large-text: Settings › Link checks › Only on Wi-Fi (switched)
   - Only on Wi-Fi: switched on, then back
-- `040.png` large-text: Settings › Link checks › Only while charging (switched)
+- `030.png` large-text: Settings › Link checks › Only while charging (switched)
   - Only while charging: switched on, then back
-- `041.png` large-text: Settings › Link checks › When a link has moved, Ask me (over the page)
+- `031.png` large-text: Settings › Link checks › When a link has moved, Ask me (over the page)
   - When a link has moved, Ask me: opened a dialog
-- `042.png` large-text: Settings › Link checks › Look for a Wayback copy of broken links (switched)
+- `032.png` large-text: Settings › Link checks › Look for a Wayback copy of broken links (switched)
   - Look for a Wayback copy of broken links: switched on, then back
-- `043.png` large-text: Settings › Link checks › Check now (over the page)
+- `033.png` large-text: Settings › Link checks › Check now (over the page)
   - Check now: changed the page
-- `044.png` large-text: Settings › Locked folders
+- `034.png` large-text: Settings › Locked folders
   - Locked folders: opened Locked folders
-- `045.png` large-text: Settings › Locked folders › Lock again after, 1 minute (over the page)
+- `035.png` large-text: Settings › Locked folders › Lock again after, 1 minute (over the page)
   - Lock again after, 1 minute: opened a dialog
-- `046.png` large-text: Settings › Locked folders › Hide locked folders from search (switched)
+- `036.png` large-text: Settings › Locked folders › Hide locked folders from search (switched)
   - Hide locked folders from search: switched on, then back
-- `047.png` large-text: Settings › Locked folders › Hide locked folders until unlocked (switched)
+- `037.png` large-text: Settings › Locked folders › Hide locked folders until unlocked (switched)
   - Hide locked folders until unlocked: switched on, then back
-- `048.png` large-text: Settings › Locked folders › Set the locked folders password (over the page)
+- `038.png` large-text: Settings › Locked folders › Set the locked folders password (over the page)
   - Set the locked folders password: opened a dialog
+- `039.png` large-text: Settings › Reading list
+  - Reading list: opened Reading list
+- `040.png` large-text: Settings › Reading list › Download for offline, On Wi-Fi (over the page)
+  - Download for offline, On Wi-Fi: opened a dialog
+- `041.png` large-text: Settings › Reading list › Keep downloads, Until read (over the page)
+  - Keep downloads, Until read: opened a dialog
+- `042.png` large-text: Settings › Reading list › Mark as read at the end (switched)
+  - Mark as read at the end: switched on, then back
+- `043.png` large-text: Settings › Reading list › After reading, Keep under Read (over the page)
+  - After reading, Keep under Read: opened a dialog
+- `044.png` large-text: Settings › Reading list › Text size, Small (over the page)
+  - Text size, Small: opened a dialog
+- `045.png` large-text: Settings › Reading list › Line spacing, Small (over the page)
+  - Line spacing, Small: opened a dialog
+- `046.png` large-text: Settings › Reading list › Theme for reading, Same as the app (over the page)
+  - Theme for reading, Same as the app: opened a dialog
+- `047.png` large-text: Settings › Reading list › Font, Sans (over the page)
+  - Font, Sans: opened a dialog
+- `048.png` large-text: Settings › Reading list › Reading reminders, Off (over the page)
+  - Reading reminders, Off: opened a dialog
+- `049.png` large-text: Settings › Reading list › Ask about unread links after, Off (over the page)
+  - Ask about unread links after, Off: opened a dialog
