@@ -91,6 +91,165 @@ None.
   - Put it in a folder, None yet: opened a dialog
 - `036.png` tablet: Settings › Rules › New rule › Add tags, None yet
   - Add tags, None yet: opened Tags
-  - Save: did nothing on screen
-  - (came back to New rule, not Rules)
-  - (came back to New rule, not Settings)
+- `037.png` tablet: Settings › Rules › New rule › Add to the reading list (switched)
+  - Add to the reading list: switched on, then back
+- `038.png` tablet: Settings › Rules › New rule › Add to favourites (switched)
+  - Add to favourites: switched on, then back
+- `039.png` tablet: Settings › Rules › New rule › Keep a copy of the page (switched)
+  - Keep a copy of the page: switched on, then back
+- `040.png` tablet: Settings › Rules › New rule › This rule is on (switched)
+  - This rule is on: switched on, then back
+- `041.png` tablet: Settings › Rules › New rule › Save (over the page)
+  - Save: changed the page
+- `042.png` tablet: Settings › Link checks
+  - Link checks: opened Link checks
+- `043.png` tablet: Settings › Link checks › Check links, Every week (over the page)
+  - Check links, Every week: opened a dialog
+- `044.png` tablet: Settings › Link checks › Only on Wi-Fi (switched)
+  - Only on Wi-Fi: switched on, then back
+- `045.png` tablet: Settings › Link checks › Only while charging (switched)
+  - Only while charging: switched on, then back
+- `046.png` tablet: Settings › Link checks › When a link has moved, Ask me (over the page)
+  - When a link has moved, Ask me: opened a dialog
+- `047.png` tablet: Settings › Link checks › Look for a Wayback copy of broken links (switched)
+  - Look for a Wayback copy of broken links: switched on, then back
+- `048.png` tablet: Settings › Link checks › Check now (over the page)
+  - Check now: changed the page
+- `049.png` tablet: Settings › Locked folders
+  - Locked folders: opened Locked folders
+- `050.png` tablet: Settings › Locked folders › Lock again after, 1 minute (over the page)
+  - Lock again after, 1 minute: opened a dialog
+- `051.png` tablet: Settings › Locked folders › Hide locked folders from search (switched)
+  - Hide locked folders from search: switched on, then back
+- `052.png` tablet: Settings › Locked folders › Hide locked folders until unlocked (switched)
+  - Hide locked folders until unlocked: switched on, then back
+- `053.png` tablet: Settings › Locked folders › Set the locked folders password (over the page)
+  - Set the locked folders password: opened a dialog
+- `054.png` tablet: Settings › Reading list
+  - Reading list: opened Reading list
+- `055.png` tablet: Settings › Reading list › Download for offline, On Wi-Fi (over the page)
+  - Download for offline, On Wi-Fi: opened a dialog
+- `056.png` tablet: Settings › Reading list › Keep downloads, Until read (over the page)
+  - Keep downloads, Until read: opened a dialog
+- `057.png` tablet: Settings › Reading list › Mark as read at the end (switched)
+  - Mark as read at the end: switched on, then back
+- `058.png` tablet: Settings › Reading list › After reading, Keep under Read (over the page)
+  - After reading, Keep under Read: opened a dialog
+- `059.png` tablet: Settings › Reading list › Text size, Small (over the page)
+  - Text size, Small: opened a dialog
+- `060.png` tablet: Settings › Reading list › Line spacing, Small (over the page)
+  - Line spacing, Small: opened a dialog
+- `061.png` tablet: Settings › Reading list › Theme for reading, Same as the app (over the page)
+  - Theme for reading, Same as the app: opened a dialog
+- `062.png` tablet: Settings › Reading list › Font, Sans (over the page)
+  - Font, Sans: opened a dialog
+- `063.png` tablet: Settings › Reading list › Reading reminders, Off (over the page)
+  - Reading reminders, Off: opened a dialog
+- `064.png` tablet: Settings › Reading list › Ask about unread links after, Off (over the page)
+  - Ask about unread links after, Off: opened a dialog
+- `065.png` tablet: Settings › Page copies
+  - Page copies: opened Page copies
+- `066.png` tablet: Settings › Page copies › Keep page copies, Reading list only (over the page)
+  - Keep page copies, Reading list only: opened a dialog
+- `067.png` tablet: Settings › Page copies › Keep PDF links as files (switched)
+  - Keep PDF links as files: switched on, then back
+- `068.png` tablet: Settings › Page copies › Also send to the Wayback Machine (switched)
+  - Also send to the Wayback Machine: switched on, then back
+- `069.png` tablet: Settings › Page copies › Space used, Page copies use 0.0 MB (over the page)
+  - Space used, Page copies use 0.0 MB: changed the page
+- `070.png` tablet: Settings › Notifications
+  - Notifications: opened Notifications
+- `071.png` tablet: Settings › Notifications › Reading reminders (switched)
+  - Reading reminders: switched on, then back
+- `072.png` tablet: Settings › Notifications › Broken links. “2 links stopped working” (switched)
+  - Broken links. “2 links stopped working”: switched on, then back
+- `073.png` tablet: Settings › Notifications › Broken links (switched)
+  - Broken links: switched on, then back
+  - Android's notification settings: opened another app or Android's own screen
+- `074.png` tablet: Settings › Permissions
+  - Permissions: opened Permissions
+  - Notifications, Allowed: opened another app or Android's own screen
+  - App permissions: opened another app or Android's own screen
+- `075.png` tablet: Settings › Make it yours
+  - Make it yours: opened Make it yours
+  - Add the favourites widget: opened another app or Android's own screen
+  - Add the reading list widget: opened another app or Android's own screen
+- `076.png` tablet: Settings › Make it yours › Add the Quick Settings tile (over the page)
+  - Add the Quick Settings tile: changed the page
+- `077.png` tablet: Settings › Make it yours › Widget style, Match the app (over the page)
+  - Widget style, Match the app: opened a dialog
+- `078.png` tablet: Settings › Make it yours › Theme, True black (over the page)
+  - Theme, True black: opened a dialog
+- `079.png` tablet: Settings › Make it yours › App colour (a list of 10)
+  - App colour: opened a list of 10 choices
+- `080.png` tablet: Settings › Make it yours › Accent (a list of 10)
+  - Accent: opened a list of 10 choices
+- `081.png` tablet: Settings › Make it yours › Same colours in every Plenty app (switched)
+  - Same colours in every Plenty app: switched on, then back
+- `082.png` tablet: Settings › Make it yours › Style, Plenty (over the page)
+  - Style, Plenty: opened a dialog
+- `083.png` tablet: Settings › Make it yours › Corners, Round (over the page)
+  - Corners, Round: opened a dialog
+  - Spacing, Normal: did nothing on screen
+- `084.png` tablet: Settings › Make it yours › Names under the tabs, Always (over the page)
+  - Names under the tabs, Always: opened a dialog
+- `085.png` tablet: Settings › Accessibility
+  - Accessibility: opened Accessibility
+- `086.png` tablet: Settings › Accessibility › Text size, Normal (over the page)
+  - Text size, Normal: opened a dialog
+- `087.png` tablet: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
+  - Bold text. Heavier letters everywhere, easier to read.: switched on, then back
+- `088.png` tablet: Settings › Accessibility › Bold text (switched)
+  - Bold text: switched on, then back
+- `089.png` tablet: Settings › Accessibility › High contrast (switched)
+  - High contrast: switched on, then back
+- `090.png` tablet: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
+  - Easier reading spacing. More space between letters and lines. Can help with dyslexia.: switched on, then back
+- `091.png` tablet: Settings › Accessibility › Easier reading spacing (switched)
+  - Easier reading spacing: switched on, then back
+- `092.png` tablet: Settings › Accessibility › Show ticks on switches (switched)
+  - Show ticks on switches: switched on, then back
+- `093.png` tablet: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
+  - Bigger buttons. Every button, tab and row at least finger-sized.: switched on, then back
+- `094.png` tablet: Settings › Accessibility › Bigger buttons (switched)
+  - Bigger buttons: switched on, then back
+- `095.png` tablet: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
+  - No swiping. Nothing happens by swiping; use the buttons instead.: switched on, then back
+- `096.png` tablet: Settings › Accessibility › No swiping (switched)
+  - No swiping: switched on, then back
+- `097.png` tablet: Settings › Accessibility › Less motion (switched)
+  - Less motion: switched on, then back
+- `098.png` tablet: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
+  - Messages stay longer. Short messages at the bottom of the screen stay longer.: switched on, then back
+- `099.png` tablet: Settings › Accessibility › Messages stay longer (switched)
+  - Messages stay longer: switched on, then back
+  - Phone's accessibility settings: did nothing on screen
+  - Language and region: did nothing on screen
+- `100.png` tablet: Settings › Format
+  - Format: opened Format
+- `101.png` tablet: Settings › Format › Units, Region default: Imperial (over the page)
+  - Units, Region default: Imperial: opened a dialog
+- `102.png` tablet: Settings › Format › Temperature, Region default: Fahrenheit (°F) (over the page)
+  - Temperature, Region default: Fahrenheit (°F): opened a dialog
+- `103.png` tablet: Settings › Format › Currency, Region default: USD (a list of 14)
+  - Currency, Region default: USD: opened a list of 14 choices
+- `104.png` tablet: Settings › Format › Thousands marks, $1,234.00 (over the page)
+  - Thousands marks, $1,234.00: opened a dialog
+- `105.png` tablet: Settings › Format › Energy, Region default: Calories (Cal) (over the page)
+  - Energy, Region default: Calories (Cal): opened a dialog
+- `106.png` tablet: Settings › Format › Date format, Region default: 12/17/2026 (a list of 10)
+  - Date format, Region default: 12/17/2026: opened a list of 10 choices
+- `107.png` tablet: Settings › Format › Time format, Region default: 12-hour (over the page)
+  - Time format, Region default: 12-hour: opened a dialog
+- `108.png` tablet: Settings › Format › First day of the week, Region default: Sunday (over the page)
+  - First day of the week, Region default: Sunday: opened a dialog
+- `109.png` tablet: Settings › Privacy and security
+  - Privacy and security: opened Privacy and security
+- `110.png` tablet: Settings › Privacy and security › App lock, Off (a list of 16)
+  - App lock, Off: opened a list of 16 choices
+- `111.png` tablet: Settings › Privacy and security › Hide from screenshots (switched)
+  - Hide from screenshots: switched on, then back
+- `112.png` tablet: Settings › Privacy and security › archive.org. For Wayback copies and checks (switched)
+  - archive.org. For Wayback copies and checks: switched on, then back
+- `113.png` tablet: Settings › Privacy and security › archive.org (switched)
+  - archive.org: switched on, then back
