@@ -56,7 +56,8 @@ component LinkRowView inherits Rectangle {
             VerticalLayout {
                 alignment: center;
                 horizontal-stretch: 1;
-                Text { text: root.item.title; color: PlentyTheme.text; font-size: 1.143rem; wrap: word-wrap; max-height: 3.4rem; overflow: elide; accessible-role: none; }
+                // the row grows with its title's words (at large text a capped title ran over the next row)
+                Text { text: root.item.title; color: PlentyTheme.text; font-size: 1.143rem; wrap: word-wrap; accessible-role: none; }
                 HorizontalLayout {
                     spacing: 4px;
                     Text { text: root.item.line; color: root.item.broken ? PlentyTheme.danger : PlentyTheme.quiet; font-size: 0.929rem; overflow: elide; horizontal-stretch: 1; accessible-role: none; }
@@ -522,8 +523,8 @@ export component BookmarksWindow inherits PlentyWindow {
             chips: root.links-chips;
             chip <=> root.links-chip;
             chip-chosen(i) => { root.links-chip-chosen(i); }
-            IconButton { icon: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/sort.svg"); label: root.w-sort; clicked => { root.sort-tapped(); } }
             IconButton { icon: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/filter.svg"); label: root.w-filter; clicked => { root.search-opened(""); } }
+            IconButton { icon: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/sort.svg"); label: root.w-sort; clicked => { root.sort-tapped(); } }
             IconButton { icon: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/more.svg"); label: root.w-more; clicked => { root.more-tapped(); } }
             IconButton { icon: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/gear.svg"); label: root.w-settings; clicked => { root.settings-opened(); } }
         }
