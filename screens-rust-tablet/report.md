@@ -224,32 +224,29 @@ None.
 - `099.png` tablet: Settings › Accessibility › Messages stay longer (switched)
   - Messages stay longer: switched on, then back
   - Phone's accessibility settings: did nothing on screen
-  - Language and region: did nothing on screen
-- `100.png` tablet: Settings › Format
+- `100.png` tablet: Settings › Language and region
+  - Language and region: opened Language and region
+- `101.png` tablet: Settings › Language and region › Language, English (over the page)
+  - Language, English: opened a dialog
+- `102.png` tablet: Settings › Language and region › Region, As the phone: United States (a list of 14)
+  - Region, As the phone: United States: opened a list of 14 choices
+- `103.png` tablet: Settings › Language and region › Format
   - Format: opened Format
-- `101.png` tablet: Settings › Format › Units, Region default: Imperial (over the page)
+- `104.png` tablet: Settings › Language and region › Format › Units, Region default: Imperial (over the page)
   - Units, Region default: Imperial: opened a dialog
-- `102.png` tablet: Settings › Format › Temperature, Region default: Fahrenheit (°F) (over the page)
+- `105.png` tablet: Settings › Language and region › Format › Temperature, Region default: Fahrenheit (°F) (over the page)
   - Temperature, Region default: Fahrenheit (°F): opened a dialog
-- `103.png` tablet: Settings › Format › Currency, Region default: USD (a list of 14)
+- `106.png` tablet: Settings › Language and region › Format › Currency, Region default: USD (a list of 14)
   - Currency, Region default: USD: opened a list of 14 choices
-- `104.png` tablet: Settings › Format › Thousands marks, $1,234.00 (over the page)
+- `107.png` tablet: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
   - Thousands marks, $1,234.00: opened a dialog
-- `105.png` tablet: Settings › Format › Energy, Region default: Calories (Cal) (over the page)
+- `108.png` tablet: Settings › Language and region › Format › Energy, Region default: Calories (Cal) (over the page)
   - Energy, Region default: Calories (Cal): opened a dialog
-- `106.png` tablet: Settings › Format › Date format, Region default: 12/17/2026 (a list of 10)
+- `109.png` tablet: Settings › Language and region › Format › Date format, Region default: 12/17/2026 (a list of 10)
   - Date format, Region default: 12/17/2026: opened a list of 10 choices
-- `107.png` tablet: Settings › Format › Time format, Region default: 12-hour (over the page)
+- `110.png` tablet: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
   - Time format, Region default: 12-hour: opened a dialog
-- `108.png` tablet: Settings › Format › First day of the week, Region default: Sunday (over the page)
+- `111.png` tablet: Settings › Language and region › Format › First day of the week, Region default: Sunday (over the page)
   - First day of the week, Region default: Sunday: opened a dialog
-- `109.png` tablet: Settings › Privacy and security
-  - Privacy and security: opened Privacy and security
-- `110.png` tablet: Settings › Privacy and security › App lock, Off (a list of 16)
-  - App lock, Off: opened a list of 16 choices
-- `111.png` tablet: Settings › Privacy and security › Hide from screenshots (switched)
-  - Hide from screenshots: switched on, then back
-- `112.png` tablet: Settings › Privacy and security › archive.org. For Wayback copies and checks (switched)
-  - archive.org. For Wayback copies and checks: switched on, then back
-- `113.png` tablet: Settings › Privacy and security › archive.org (switched)
-  - archive.org: switched on, then back
+- `112.png` tablet: Settings › Format
+  - Format: opened Format
