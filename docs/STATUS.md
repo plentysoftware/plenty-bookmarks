@@ -45,6 +45,7 @@
 - 16 Dec: backups are the Plenty Bookmarks file (everything, page copies included), one a day, newest 7 (family answer 20).
 - 16 Dec: text size and line spacing in the reader: line spacing is the space between paragraphs (Slint's text has no line height).
 - 16 Dec: before joining, a person's own records use this phone's own id; on joining they move to the Plenty Connect person id.
+- 17 Dec, Declan ("all yes"): **every app's backup carries the bin.** The Plenty Bookmarks file now has the bin's records in their own list (`bin` in `bookmarks.json`, each with when it was deleted, so an older Bookmarks reading the file leaves them out), and bringing it back puts them back in the bin with their days; what has waited 30 days stays out (`data::tests::the_bin_goes_in_the_backup_and_comes_back_to_the_bin`). Locked folders' binned links go only when this phone has the key open, as the rest. Also: Screens pictures keep showing the app already set up for first open; the privacy round's design calls are accepted as in Plenty Core's STATUS.
 
 ## Held (each with the suggestion being built)
 
