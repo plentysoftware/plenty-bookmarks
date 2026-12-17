@@ -1,5 +1,10 @@
 # Plenty Bookmarks: status
 
+## Alignment round (18 Dec, on `rust`, goes out with 0.22.0)
+
+- Links at large text: a link's row grows with its title (a long title ran over the next row); the top bar has filter before sort (Standard §5.1).
+- a16fd43 and 0c58e12: Build 50075136855, Screens 50075136876 green.
+
 ## Version
 - **On Plenty Core 0.31.1 (17 Dec):** the `plenty-core` submodule is at the released `v0.31.1` (488bed2; a text box opens the keyboard only on a tap), not this app's own Core branch; 0.30.0's changes are in (Help's Plenty Software row answered with `Tapped::Open`, privacy and export at their defaults, Slint's private keyboard patch after the download); the Screens check uses the submodule's own `tools/screens.py` (it carries on after a form's Save) instead of the `screens-tool` branch's. Gradle gets 4 GB on GitHub on the command line (with `-p android` it never read the repo's `gradle.properties`, so packaging ran on the 512 MB default and sometimes ran out). (was 0.29.0). The bin stays in the Plenty Bookmarks file (its own format, so `binfile` doesn't fit). `rust` 68487a8: Build 50003476004 and Screens 50003475889 green (63 pictures on the phone).
 
