@@ -97,6 +97,7 @@ pub fn settings_tapped(
                 crate::open_colour(win, &title, key, &palette, chosen);
             }
         }
+        Tapped::Open(url) => phone.open_link(&url),
         Tapped::Nothing => {}
     }
 }

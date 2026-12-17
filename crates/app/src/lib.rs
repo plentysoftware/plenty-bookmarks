@@ -299,6 +299,7 @@ impl Ui {
                 (l.on, l.after_ms)
             },
             online: bookmarks_logic::pages::online(&self.k.settings),
+            privacy: Default::default(),
         }
     }
 
