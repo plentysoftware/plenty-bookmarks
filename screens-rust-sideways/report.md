@@ -96,5 +96,59 @@ None.
   - Keep a copy of the page: switched on, then back
 - `038.png` sideways: Settings › Rules › New rule › This rule is on (switched)
   - This rule is on: switched on, then back
-  - (came back to Links, not Rules)
-  - (came back to , not Settings)
+- `039.png` sideways: Settings › Link checks
+  - Link checks: opened Link checks
+- `040.png` sideways: Settings › Link checks › Check links, Every week (over the page)
+  - Check links, Every week: opened a dialog
+- `041.png` sideways: Settings › Link checks › Only on Wi-Fi (switched)
+  - Only on Wi-Fi: switched on, then back
+- `042.png` sideways: Settings › Link checks › Only while charging (switched)
+  - Only while charging: switched on, then back
+- `043.png` sideways: Settings › Link checks › When a link has moved, Ask me (over the page)
+  - When a link has moved, Ask me: opened a dialog
+- `044.png` sideways: Settings › Link checks › Look for a Wayback copy of broken links (switched)
+  - Look for a Wayback copy of broken links: switched on, then back
+- `045.png` sideways: Settings › Link checks › Check now (over the page)
+  - Check now: changed the page
+- `046.png` sideways: Settings › Locked folders
+  - Locked folders: opened Locked folders
+- `047.png` sideways: Settings › Locked folders › Lock again after, 1 minute (over the page)
+  - Lock again after, 1 minute: opened a dialog
+- `048.png` sideways: Settings › Locked folders › Hide locked folders from search (switched)
+  - Hide locked folders from search: switched on, then back
+- `049.png` sideways: Settings › Locked folders › Hide locked folders until unlocked (switched)
+  - Hide locked folders until unlocked: switched on, then back
+- `050.png` sideways: Settings › Locked folders › Set the locked folders password (over the page)
+  - Set the locked folders password: opened a dialog
+- `051.png` sideways: Settings › Reading list
+  - Reading list: opened Reading list
+- `052.png` sideways: Settings › Reading list › Download for offline, On Wi-Fi (over the page)
+  - Download for offline, On Wi-Fi: opened a dialog
+- `053.png` sideways: Settings › Reading list › Keep downloads, Until read (over the page)
+  - Keep downloads, Until read: opened a dialog
+- `054.png` sideways: Settings › Reading list › Mark as read at the end (switched)
+  - Mark as read at the end: switched on, then back
+- `055.png` sideways: Settings › Reading list › After reading, Keep under Read (over the page)
+  - After reading, Keep under Read: opened a dialog
+- `056.png` sideways: Settings › Reading list › Text size, Small (over the page)
+  - Text size, Small: opened a dialog
+- `057.png` sideways: Settings › Reading list › Line spacing, Small (over the page)
+  - Line spacing, Small: opened a dialog
+- `058.png` sideways: Settings › Reading list › Theme for reading, Same as the app (over the page)
+  - Theme for reading, Same as the app: opened a dialog
+- `059.png` sideways: Settings › Reading list › Font, Sans (over the page)
+  - Font, Sans: opened a dialog
+- `060.png` sideways: Settings › Reading list › Reading reminders, Off (over the page)
+  - Reading reminders, Off: opened a dialog
+- `061.png` sideways: Settings › Reading list › Ask about unread links after, Off (over the page)
+  - Ask about unread links after, Off: opened a dialog
+- `062.png` sideways: Settings › Page copies
+  - Page copies: opened Page copies
+- `063.png` sideways: Settings › Page copies › Keep page copies, Reading list only (over the page)
+  - Keep page copies, Reading list only: opened a dialog
+- `064.png` sideways: Settings › Page copies › Keep PDF links as files (switched)
+  - Keep PDF links as files: switched on, then back
+- `065.png` sideways: Settings › Page copies › Also send to the Wayback Machine (switched)
+  - Also send to the Wayback Machine: switched on, then back
+- `066.png` sideways: Settings › Page copies › Space used, Page copies use 0.0 MB (over the page)
+  - Space used, Page copies use 0.0 MB: changed the page
