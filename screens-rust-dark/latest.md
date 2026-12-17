@@ -1,18 +1,17 @@
-# screens-rust-dark: cancelled
+# screens-rust-dark: success
 
-- commit: 51438a71c0ba3c0386dc2dc03b09849ec22b3fd2
+- commit: bb691e46efd79f73daa38727d6d6fcc3867325a8
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-bookmarks/actions/runs/49948880194
-- time: 2026-12-17T01:24:28Z
+- run: https://github.com/plentysoftware/plenty-bookmarks/actions/runs/49950313331
+- time: 2026-12-17T01:48:42Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-   Compiling bookmarks-logic v0.1.0 (/home/runner/work/plenty-bookmarks/plenty-bookmarks/crates/logic)
-   Compiling plenty-shell v0.29.0 (/home/runner/work/plenty-bookmarks/plenty-bookmarks/plenty-core/crates/plenty-shell)
-    Finished `release` profile [optimized] target(s) in 1m 38s
+   Compiling slint v1.20.0 (/home/runner/work/_temp/slint/api/rs/slint)
+    Finished `release` profile [optimized] target(s) in 1m 27s
      Copying libraries to /home/runner/work/plenty-bookmarks/plenty-bookmarks/crates/app/jniLibs
 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
 Daemon will be stopped at the end of the build 
@@ -53,11 +52,11 @@ Note: Recompile with -Xlint:deprecation for details.
 > Task :app:compressDebugJavaRes NO-SOURCE
 > Task :app:desugarDebugFileDependencies
 > Task :app:mergeDebugJavaResource
-> Task :shell:writeDebugAarMetadata
 > Task :app:mapDebugSourceSetPaths
+> Task :shell:writeDebugAarMetadata
 > Task :shell:bundleLibRuntimeToDirDebug
-> Task :app:checkDebugAarMetadata
 > Task :app:compileDebugNavigationResources
+> Task :app:checkDebugAarMetadata
 > Task :app:createDebugCompatibleScreenManifests
 > Task :app:extractDeepLinksDebug
 > Task :shell:extractDeepLinksDebug
@@ -84,12 +83,12 @@ The AGP Upgrade Assistant can remove the attribute from the AndroidManifest.xml 
 > Task :shell:mergeDebugNativeLibs NO-SOURCE
 > Task :shell:copyDebugJniLibsProjectOnly
 > Task :app:mergeDebugNativeLibs
+> Task :app:mergeExtDexDebug
 
 > Task :app:stripDebugDebugSymbols
 Unable to strip the following libraries, packaging them as they are: libplenty_bookmarks.so. Run with --info option to learn more.
 
 > Task :app:processDebugResources
-> Task :app:mergeExtDexDebug
 > Task :app:validateSigningDebug
 > Task :app:mergeLibDexDebug
 > Task :app:dexBuilderDebug
@@ -116,7 +115,7 @@ There are no .so files available to package in the APK for armeabi-v7a.
 
 > Task :app:createDebugApkListingFileRedirect
 > Task :app:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_5-1797470252195.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_5-1797470845753.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-bookmarks/plenty-bookmarks/android/build/reports/problems/problems-report.html
 
@@ -126,8 +125,9 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 25s
+BUILD SUCCESSFUL in 20s
 63 actionable tasks: 63 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 made-up person seeded and screenshots allowed (files/rust: 2 files)
+66 screenshots, 0 problems: out/report.md
 ```
