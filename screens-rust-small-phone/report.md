@@ -56,7 +56,7 @@ None.
 - `019.png` small-phone: Settings › Backups
   - Backups: opened Backups
   - Backup folder, Not chosen: opened another app or Android's own screen
-  - Back up now, 7 minutes ago: opened another app or Android's own screen
+  - Back up now, 6 minutes ago: opened another app or Android's own screen
 - `020.png` small-phone: Settings › Recycle bin
   - Recycle bin: opened Recycle bin
 - `021.png` small-phone: Settings › Recycle bin › Use the recycle bin (switched)
@@ -89,16 +89,14 @@ None.
   - Put it in a folder, None yet: opened a dialog
 - `035.png` small-phone: Settings › Rules › New rule › Add tags, None yet
   - Add tags, None yet: opened Tags
-- `036.png` small-phone: Settings › Rules › New rule › Put it in a folder (over the page)
-  - Put it in a folder: opened a dialog
-- `037.png` small-phone: Settings › Rules › New rule › Add to the reading list (switched)
+- `036.png` small-phone: Settings › Rules › New rule › Add to the reading list (switched)
   - Add to the reading list: switched (no change shown), then back
   - Save: did nothing on screen
-- `038.png` small-phone: Settings › Rules › New rule › Add to favourites (switched)
+- `037.png` small-phone: Settings › Rules › New rule › Add to favourites (switched)
   - Add to favourites: switched on, then back
-- `039.png` small-phone: Settings › Rules › New rule › Keep a copy of the page (switched)
+- `038.png` small-phone: Settings › Rules › New rule › Keep a copy of the page (switched)
   - Keep a copy of the page: switched on, then back
-- `040.png` small-phone: Settings › Rules › New rule › This rule is on (switched)
+- `039.png` small-phone: Settings › Rules › New rule › This rule is on (switched)
   - This rule is on: switched on, then back
-  - (came back to New rule, not Rules)
-  - (came back to New rule, not Settings)
+  - (came back to Links, not Rules)
+  - (came back to , not Settings)
