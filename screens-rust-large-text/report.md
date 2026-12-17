@@ -54,7 +54,7 @@ None.
 - `017.png` large-text: Settings › Backups
   - Backups: opened Backups
   - Backup folder, Not chosen: opened another app or Android's own screen
-  - Back up now, 8 minutes ago: opened another app or Android's own screen
+  - Back up now, 7 minutes ago: opened another app or Android's own screen
 - `018.png` large-text: Settings › Recycle bin
   - Recycle bin: opened Recycle bin
 - `019.png` large-text: Settings › Recycle bin › Use the recycle bin (switched)
@@ -94,5 +94,27 @@ None.
   - Keep a copy of the page: switched (no change shown), then back
 - `036.png` large-text: Settings › Rules › New rule › This rule is on (switched)
   - This rule is on: switched on, then back
-  - (came back to Links, not Rules)
-  - (came back to , not Settings)
+- `037.png` large-text: Settings › Link checks
+  - Link checks: opened Link checks
+- `038.png` large-text: Settings › Link checks › Check links, Every week (over the page)
+  - Check links, Every week: opened a dialog
+- `039.png` large-text: Settings › Link checks › Only on Wi-Fi (switched)
+  - Only on Wi-Fi: switched on, then back
+- `040.png` large-text: Settings › Link checks › Only while charging (switched)
+  - Only while charging: switched on, then back
+- `041.png` large-text: Settings › Link checks › When a link has moved, Ask me (over the page)
+  - When a link has moved, Ask me: opened a dialog
+- `042.png` large-text: Settings › Link checks › Look for a Wayback copy of broken links (switched)
+  - Look for a Wayback copy of broken links: switched on, then back
+- `043.png` large-text: Settings › Link checks › Check now (over the page)
+  - Check now: changed the page
+- `044.png` large-text: Settings › Locked folders
+  - Locked folders: opened Locked folders
+- `045.png` large-text: Settings › Locked folders › Lock again after, 1 minute (over the page)
+  - Lock again after, 1 minute: opened a dialog
+- `046.png` large-text: Settings › Locked folders › Hide locked folders from search (switched)
+  - Hide locked folders from search: switched on, then back
+- `047.png` large-text: Settings › Locked folders › Hide locked folders until unlocked (switched)
+  - Hide locked folders until unlocked: switched on, then back
+- `048.png` large-text: Settings › Locked folders › Set the locked folders password (over the page)
+  - Set the locked folders password: opened a dialog
