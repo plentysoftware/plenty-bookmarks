@@ -98,6 +98,7 @@ pub fn settings_tapped(
             }
         }
         Tapped::Open(url) => phone.open_link(&url),
+        Tapped::Join => open_join(win, phone),
         Tapped::Move(m) => moved(win, st, phone, m),
         Tapped::Nothing => {}
     }
@@ -117,6 +118,11 @@ pub fn set_value(win: &BookmarksWindow, st: &mut Ui, phone: &dyn AppPhone, key: 
     }
     if st.shared.set(key, v) {
         st.keep_prefs(None);
+        if key == "plenty_offline" || key == "plenty_proxy" {
+            if let Some(problem) = phone.privacy_apply(&st.shared) {
+                say(win, &problem, false);
+            }
+        }
         if key == "plenty_secure_screen" {
             phone.secure_screen(matches!(v, Value::Bool(true)));
         }
@@ -153,10 +159,17 @@ pub fn set_value(win: &BookmarksWindow, st: &mut Ui, phone: &dyn AppPhone, key: 
 
 fn settings_action(win: &BookmarksWindow, st: &mut Ui, phone: &dyn AppPhone, id: &str) {
     match id {
-        "help" => phone.open_link("https://github.com/plentysoftware/plenty-bookmarks#help"),
+        // Plenty Core 0.33.0's own Help and Send feedback pages (Help opened the GitHub README, Send feedback the mail
+        // chooser straight away)
+        "help" => open_help(win),
+        x if x == plenty_ui::privacy::CLEAR_SENT => {
+            phone.clear_sent();
+            show_settings(win, st, phone);
+        }
         "android_notifications" => phone.open_system("notifications"),
         "plenty_bin" | "bin" | "recycle_bin" => show_bin(win, st),
-        "paste" => open_link_dialog(win, st),
+        // every way in to joining opens Plenty Core's one flow (Use Plenty Connect, or Scan and Paste)
+        "paste" | "join" => open_join(win, phone),
         "add_widget_folder" | "add_widget_reading" => {
             if !phone.add_widget(if id == "add_widget_folder" {
                 "folder"
@@ -190,7 +203,8 @@ fn settings_action(win: &BookmarksWindow, st: &mut Ui, phone: &dyn AppPhone, id:
         }
         "android_permissions" => phone.open_system("app"),
         "feedback" => {
-            phone.open_link("mailto:support@plentysoftware.org?subject=Plenty%20Bookmarks")
+            win.set_fb_details(feedback_details(phone).into());
+            win.set_screen(12);
         }
         "privacy_link" => phone.open_link("https://apps.plentysoftware.org/privacy/"),
         // Help's Plenty Software row (Plenty Core before housekeeping-core passes it here)
@@ -295,42 +309,91 @@ pub fn show_bin(win: &BookmarksWindow, st: &mut Ui) {
     win.set_screen(6);
 }
 
-/// Join Plenty Connect with a pasted link.
-pub fn open_link_dialog(win: &BookmarksWindow, st: &mut Ui) {
-    type_words(
-        win,
-        st,
-        "join",
-        &w("bm_join_connect"),
-        &w("plenty_connect_paste"),
-        "",
-    );
+/// Join Plenty Connect: Plenty Core's one flow over everything (Plenty Core 0.33.0).
+pub fn open_join(win: &BookmarksWindow, phone: &dyn AppPhone) {
+    if let Some(host) = phone.join_host() {
+        crate::join_open(win, host);
+    }
 }
 
-/// A pasted join link.
-pub fn link_done(win: &BookmarksWindow, st: &mut Ui, phone: &dyn AppPhone, text: &str) {
-    let Some(link) = plenty_sync::link::JoinLink::parse(text) else {
-        win.set_type_problem(w("plenty_connect_bad_link").into());
-        return;
-    };
-    let Some(client) = phone.client() else {
-        win.set_type_problem(w("plenty_connect_bad_link").into());
-        return;
-    };
-    match client.join(&link, &phone.device_name(), None) {
-        Ok(_) => {
-            win.set_dialog(0);
-            let _ = client.hello();
-            phone.every(jobs::SYNC, 15);
-            phone.run_job(jobs::SYNC, true);
-            if !st.k.state.welcomed {
-                bookmarks_logic::act::welcomed(&mut st.k);
-                win.set_screen(0);
-            }
-            refresh(win, st, phone);
-        }
-        Err(e) => win.set_type_problem(e.message.into()),
+/// Joined through Plenty Core's flow: a first sync, and on from first open.
+pub fn joined_now(win: &BookmarksWindow, st: &mut Ui, phone: &dyn AppPhone) {
+    if let Some(client) = phone.client() {
+        let _ = client.hello();
     }
+    phone.every(jobs::SYNC, 15);
+    phone.run_job(jobs::SYNC, true);
+    if !st.k.state.welcomed {
+        bookmarks_logic::act::welcomed(&mut st.k);
+        win.set_screen(0);
+    }
+    if win.get_screen() == 1 {
+        show_settings(win, st, phone);
+    } else {
+        refresh(win, st, phone);
+    }
+}
+
+/// Opened with a join link (`plentyconnect://join?…`): Join Plenty Connect opens with the link in its box. Each link
+/// once.
+pub fn join_link_opened(win: &BookmarksWindow, st: &mut Ui, phone: &dyn AppPhone) {
+    let Some(link) = phone.join_link_opened() else {
+        return;
+    };
+    if st.join_link_seen == link || plenty_sync::link::JoinLink::read(&link).is_none() {
+        return;
+    }
+    st.join_link_seen = link.clone();
+    open_join(win, phone);
+    crate::plenty_join_with(|f| f.typed(&link));
+    crate::plenty_join_show(win);
+}
+
+/// Help: Bookmarks' own questions, then the family's.
+fn open_help(win: &BookmarksWindow) {
+    let own: Vec<(String, String)> = (1..=5)
+        .map(|i| (w(&format!("bm_help_q{i}")), w(&format!("bm_help_a{i}"))))
+        .collect();
+    let items: Vec<crate::HelpItem> = plenty_ui::help::items(&own)
+        .into_iter()
+        .map(|(q, a)| crate::HelpItem {
+            question: q.into(),
+            answer: a.into(),
+        })
+        .collect();
+    win.set_help_items(model(items));
+    win.set_screen(11);
+}
+
+/// Android's version from its API level ("16" for 36), for Send feedback's details.
+pub fn android_version(sdk: i32) -> String {
+    match sdk {
+        36 => "16",
+        35 => "15",
+        34 => "14",
+        33 => "13",
+        31 | 32 => "12",
+        30 => "11",
+        29 => "10",
+        28 => "9",
+        26 | 27 => "8",
+        _ => "?",
+    }
+    .into()
+}
+
+/// What Send feedback's tick box adds.
+pub fn feedback_details(phone: &dyn AppPhone) -> String {
+    let (android, sdk, phone_name) = phone.about_phone();
+    plenty_ui::feedback::details(
+        &w("app_name"),
+        Some(bookmarks_logic::VERSION),
+        None,
+        &android,
+        sdk,
+        "",
+        &phone_name,
+    )
 }
 
 fn leave_ask(win: &BookmarksWindow, st: &mut Ui, all: bool) {
@@ -422,11 +485,7 @@ pub fn connect_page(phone: &dyn AppPhone) -> Page {
         stays_here: Vec::new(),
         welcome_back: None,
     });
-    for s in &mut p.sections {
-        s.rows
-            .retain(|r| !matches!(r, Row::Action { id: "scan", .. }));
-    }
-    p.sections.retain(|s| !s.rows.is_empty());
+    // its Join Plenty Connect row opens Plenty Core's one flow (Tapped::Join)
     p.sections.push(Section {
         label: Some(w("bm_what_sends")),
         rows: vec![

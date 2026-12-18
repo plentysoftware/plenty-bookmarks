@@ -1096,6 +1096,11 @@ pub fn row_tapped(win: &BookmarksWindow, st: &mut Ui, phone: &dyn AppPhone, id: 
         }
         return;
     }
+    // beside the list on a tablet or sideways; its own page upright on a phone
+    if win.get_screen() == 0 && win.get_tab() == 0 && win.get_list_wide() {
+        st.places.clear();
+        st.beside = true;
+    }
     open(win, st, phone, Place::Link(id.to_string()));
 }
 
@@ -1360,7 +1365,9 @@ pub fn add_tapped(win: &BookmarksWindow, st: &mut Ui, phone: &dyn AppPhone) {
 /// ⋮ on each screen.
 pub fn more_tapped(win: &BookmarksWindow, st: &mut Ui, phone: &dyn AppPhone) {
     let _ = phone;
-    match (win.get_screen(), st.places.last().cloned()) {
+    // the link beside the list (a wide screen) has its own ⋮: the link's menu
+    let screen = if st.side_more { 3 } else { win.get_screen() };
+    match (screen, st.places.last().cloned()) {
         (3, Some(Place::Link(_))) => menu(
             win,
             st,
@@ -1368,8 +1375,7 @@ pub fn more_tapped(win: &BookmarksWindow, st: &mut Ui, phone: &dyn AppPhone) {
                 ("ln_change", w("bm_change"), false, false),
                 ("ln_copy", w("bm_copy_link"), false, false),
                 ("ln_qr", w("bm_show_qr"), false, false),
-                // Send to a device nearby waits for Plenty Core to send words (it always said "No device nearby"):
-                // Show as QR code gets a link to another phone meanwhile
+                ("ln_nearby", w("bm_send_nearby"), false, false),
                 ("ln_remind", w("bm_remind_me"), false, false),
                 ("ln_move", w("bm_move"), false, false),
                 ("ln_delete", w("bm_delete"), false, true),
@@ -1764,10 +1770,13 @@ pub fn menu_action(win: &BookmarksWindow, st: &mut Ui, phone: &dyn AppPhone, a: 
                 show_qr(win, &l.title, &l.url, &w("bm_qr_hint"));
             }
         }
+        // Plenty Core 0.33.0's nearby::send_text: a QR code any phone's camera reads (the link itself), or a one-time
+        // Wi-Fi link another Plenty app fetches when it's too long for a code
         "ln_nearby" => {
             if let Some(l) = link.and_then(|id| st.k.all().link(&id).cloned()) {
-                if !phone.send_nearby(&l.url) {
-                    say(win, &w("bm_nearby_none"), false);
+                match phone.send_nearby(&l.title, &l.url) {
+                    Some((qr, line)) => show_qr(win, &w("bm_send_nearby"), &qr, &line),
+                    None => say(win, &w("bm_nearby_none"), false),
                 }
             }
         }
@@ -2086,10 +2095,6 @@ pub fn typed(win: &BookmarksWindow, st: &mut Ui, phone: &dyn AppPhone, text: &st
             say(win, &fill("bm_tag_renamed", &[&n.to_string()]), false);
             win.set_dialog(0);
         }
-        "join" => {
-            crate::settings::link_done(win, st, phone, t);
-            return;
-        }
         _ => win.set_dialog(0),
     }
     refresh(win, st, phone);
@@ -2226,6 +2231,7 @@ pub fn opened(win: &BookmarksWindow, st: &mut Ui, phone: &dyn AppPhone) {
 
 /// Each second: locked folders lock again when their time is up.
 pub fn tick(win: &BookmarksWindow, st: &mut Ui, phone: &dyn AppPhone) {
+    crate::settings::join_link_opened(win, st, phone);
     if let Some(Place::Folder(id)) = st.places.last().cloned() {
         let all = st.k.all();
         if bookmarks::folders::is_locked(&all, &id) && !st.opened.is_open(&id, phone.now()) {

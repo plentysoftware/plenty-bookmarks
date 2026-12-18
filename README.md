@@ -33,7 +33,7 @@
 </p>
 
 
-Plenty Bookmarks keeps a household's links. Save a link from any app with the share button, sort it into folders and tags, keep a reading list with offline copies and a reader view, find broken links each week, and share folders through your own Plenty Connect server, with an optional public view-only page and RSS feed. New in the family (0.1.0, beta). The browser extension comes later.
+Plenty Bookmarks keeps a household's links. Save a link from any app with the share button, sort it into folders and tags, keep a reading list with offline copies and a reader view, find broken links each week, and share folders through your own Plenty Connect server, with an optional public view-only page and RSS feed. Version 0.22.0 (beta), on Plenty Core 0.33.0, as every Plenty app. The browser extension comes later.
 
 > **Beta.** Plenty Bookmarks is in beta (versions 0.x; the badge above shows the newest). It works and people use it every day, but expect the odd rough edge, and back up anything important. Releases are marked "(beta)".
 

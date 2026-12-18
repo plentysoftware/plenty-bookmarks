@@ -45,7 +45,7 @@ and what was decided since.
 - [x] Make it yours, Privacy and security, Send feedback, About
 - [ ] The browser extension and Browsers: later (Declan, 16 Dec).
 - [ ] The folder widget choosing one folder: needs Core's widget set-up screen (Core item; it shows favourites meanwhile).
-- [ ] A link's Send to a device nearby: needs Plenty Core to send words (`nearby::send_text`), a Core item.
+- [x] **A link's Send to a device nearby (0.33.0's `nearby::send_text`)**
 - [ ] Highlights in page copies: not in the first releases (design handover).
 
 ## Alignment round (18 Dec, on `rust`, goes out with 0.22.0)

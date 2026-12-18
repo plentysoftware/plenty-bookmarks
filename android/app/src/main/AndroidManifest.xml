@@ -28,6 +28,13 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+            <!-- Plenty Connect: the server's QR code and join links are plentyconnect://join?… (opens Join Plenty Connect) -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="plentyconnect" android:host="join" />
+            </intent-filter>
             <!-- the share sheet's "Bookmarks": saves to the last folder used -->
             <intent-filter android:label="@string/bm_share_save">
                 <action android:name="android.intent.action.SEND" />
