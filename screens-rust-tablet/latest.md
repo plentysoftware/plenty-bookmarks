@@ -1,133 +1,133 @@
 # screens-rust-tablet: success
 
-- commit: fe1f353fa19f8e277b390cdce2f8afc52e3b3597
+- commit: 0d09a8aff5ff2bd2b162a9fa065f7e847d8917e5
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-bookmarks/actions/runs/50245591205
-- time: 2026-12-18T08:18:40Z
+- run: https://github.com/plentysoftware/plenty-bookmarks/actions/runs/50386567289
+- time: 2026-12-18T23:21:35Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-warning: plenty-bookmarks@0.22.0:      |             ^^^^^^^^^^^^^^^
-    Finished `release` profile [optimized] target(s) in 2m 01s
-     Copying libraries to /home/runner/work/plenty-bookmarks/plenty-bookmarks/crates/app/jniLibs
-To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
-Daemon will be stopped at the end of the build 
-> Task :app:preBuild UP-TO-DATE
-> Task :app:preDebugBuild UP-TO-DATE
-> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
-> Task :app:generateDebugResources
-> Task :app:packageDebugResources
-> Task :shell:preBuild UP-TO-DATE
-> Task :shell:preDebugBuild UP-TO-DATE
-> Task :shell:processDebugNavigationResources
-> Task :app:processDebugNavigationResources
-> Task :shell:generateDebugResources
-> Task :shell:packageDebugResources
-> Task :shell:javaPreCompileDebug
-> Task :app:generateDebugAssets UP-TO-DATE
-> Task :shell:generateDebugAssets UP-TO-DATE
-> Task :app:javaPreCompileDebug
-> Task :shell:parseDebugLocalResources
-> Task :app:parseDebugLocalResources
-> Task :shell:mergeDebugAssets
-> Task :shell:generateDebugRFile
-> Task :app:generateDebugRFile
-> Task :app:mergeDebugAssets
-> Task :shell:compileDebugKotlin NO-SOURCE
-
-> Task :shell:compileDebugJavaWithJavac
-Note: Some input files use or override a deprecated API.
-Note: Recompile with -Xlint:deprecation for details.
-
-> Task :app:compressDebugAssets
-> Task :shell:bundleLibCompileToJarDebug
-> Task :app:generateDebugGlobalSynthetics
-> Task :app:compileDebugKotlin NO-SOURCE
-> Task :app:compileDebugJavaWithJavac
-> Task :app:compressDebugJavaRes NO-SOURCE
-> Task :shell:compressDebugJavaRes NO-SOURCE
-> Task :app:mergeDebugJavaResource
-> Task :app:desugarDebugFileDependencies
-> Task :app:checkDebugDuplicateClasses
-> Task :shell:bundleLibRuntimeToDirDebug
-> Task :shell:writeDebugAarMetadata
-> Task :app:mapDebugSourceSetPaths
-> Task :app:checkDebugAarMetadata
-> Task :app:compileDebugNavigationResources
-> Task :app:createDebugCompatibleScreenManifests
-> Task :app:extractDeepLinksDebug
-> Task :shell:extractDeepLinksDebug
-
-> Task :shell:processDebugManifest
-/home/runner/work/plenty-bookmarks/plenty-bookmarks/plenty-core/crates/plenty-shell/android/src/main/AndroidManifest.xml:95:9-96:96 Warning:
-	activity#com.journeyapps.barcodescanner.CaptureActivity@android:screenOrientation was tagged at AndroidManifest.xml:95 to replace other declarations but no other declaration present
-
-> Task :app:mergeDebugResources
-
-> Task :app:processDebugMainManifest
-/home/runner/work/plenty-bookmarks/plenty-bookmarks/android/app/src/main/AndroidManifest.xml:19:37-70 Warning:
-	android:extractNativeLibs should not be specified in this source AndroidManifest.xml file. See https://d.android.com/guide/topics/manifest/application-element#extractNativeLibs for more information.
-The AGP Upgrade Assistant can remove the attribute from the AndroidManifest.xml file and update the build file accordingly. See https://d.android.com/studio/build/agp-upgrade-assistant for more information.
-/home/runner/work/plenty-bookmarks/plenty-bookmarks/android/app/src/debug/AndroidManifest.xml Warning:
-	uses-permission#android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
-
-> Task :app:processDebugManifest
-> Task :shell:mapDebugSourceSetPaths
-> Task :app:processDebugManifestForPackage
-> Task :shell:compileDebugLibraryResources
-> Task :app:mergeLibDexDebug
-> Task :app:mergeDebugJniLibFolders
-> Task :shell:mergeDebugJniLibFolders
-> Task :shell:mergeDebugNativeLibs NO-SOURCE
-> Task :shell:copyDebugJniLibsProjectOnly
-> Task :app:processDebugResources
-> Task :app:mergeExtDexDebug
-> Task :app:validateSigningDebug
-> Task :app:dexBuilderDebug
-> Task :app:mergeProjectDexDebug
-> Task :app:writeDebugAppMetadata
-> Task :app:writeDebugSigningConfigVersions
-> Task :shell:stripDebugDebugSymbols NO-SOURCE
-> Task :shell:checkDebugAarMetadata
-> Task :shell:copyDebugJniLibsProjectAndLocalJars
-> Task :app:mergeDebugNativeLibs
-> Task :shell:extractDebugAnnotations
-> Task :shell:extractDeepLinksForAarDebug
-> Task :shell:mergeDebugGeneratedProguardFiles
-> Task :shell:mergeDebugConsumerProguardFiles
-> Task :shell:prepareDebugArtProfile
-> Task :shell:prepareLintJarForPublish
-> Task :shell:mergeDebugJavaResource
-
-> Task :app:stripDebugDebugSymbols
-Unable to strip the following libraries, packaging them as they are: libplenty_bookmarks.so. Run with --info option to learn more.
-
-> Task :shell:syncDebugLibJars
-> Task :shell:bundleDebugAar
-> Task :shell:assembleDebug
-
-> Task :app:packageDebug
-There are no .so files available to package in the APK for arm64-v8a.
-There are no .so files available to package in the APK for armeabi-v7a.
-
-> Task :app:createDebugApkListingFileRedirect
-> Task :app:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_5-1797578001761.json
-
-[Incubating] Problems report is available at: file:///home/runner/work/plenty-bookmarks/plenty-bookmarks/android/build/reports/problems/problems-report.html
-
-Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
-
-You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
-
-For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
-
-BUILD SUCCESSFUL in 40s
-63 actionable tasks: 63 executed
-Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
-made-up person seeded and screenshots allowed (files/rust: 2 files)
-125 screenshots, 0 problems: out/report.md
+walk: tablet: Settings › Saving links › Ask before saving. Show the form instead of saving straight away
+walk: tablet: Settings › Saving links › Ask before saving
+walk: tablet: Settings › Saving links › Get titles, pictures and site icons
+walk: tablet: Settings › Saving links › Add new links to the reading list
+walk: tablet: Settings › Saving links › When a link is already saved, Tell me
+walk: tablet: Settings › Saving links › Open links in, The phone's browser
+walk: tablet: Settings › Rules
+walk: tablet: Settings › Rules › New rule
+walk: tablet: Settings › Rules › New rule › The address contains
+walk: tablet: Settings › Rules › New rule › The title contains
+walk: tablet: Settings › Rules › New rule › It came from
+walk: tablet: Settings › Rules › New rule › Put it in a folder, None yet
+walk: tablet: Settings › Rules › New rule › Add tags, None yet
+walk: tablet: Settings › Rules › New rule › Add to the reading list
+walk: tablet: Settings › Rules › New rule › Add to favourites
+walk: tablet: Settings › Rules › New rule › Keep a copy of the page
+walk: tablet: Settings › Rules › New rule › This rule is on
+walk: tablet: Settings › Rules › New rule › Save
+walk: tablet: Settings › Link checks
+walk: tablet: Settings › Link checks › Check links, Every week
+walk: tablet: Settings › Link checks › Only on Wi-Fi
+walk: tablet: Settings › Link checks › Only while charging
+walk: tablet: Settings › Link checks › When a link has moved, Ask me
+walk: tablet: Settings › Link checks › Look for a Wayback copy of broken links
+walk: tablet: Settings › Link checks › Check now
+walk: tablet: Settings › Locked folders
+walk: tablet: Settings › Locked folders › Lock again after, 1 minute
+walk: tablet: Settings › Locked folders › Hide locked folders from search
+walk: tablet: Settings › Locked folders › Hide locked folders until unlocked
+walk: tablet: Settings › Locked folders › Set the locked folders password
+walk: tablet: Settings › Reading list
+walk: tablet: Settings › Reading list › Download for offline, On Wi-Fi
+walk: tablet: Settings › Reading list › Keep downloads, Until read
+walk: tablet: Settings › Reading list › Mark as read at the end
+walk: tablet: Settings › Reading list › After reading, Keep under Read
+walk: tablet: Settings › Reading list › Text size, Small
+walk: tablet: Settings › Reading list › Line spacing, Small
+walk: tablet: Settings › Reading list › Theme for reading, Same as the app
+walk: tablet: Settings › Reading list › Font, Sans
+walk: tablet: Settings › Reading list › Reading reminders, Off
+walk: tablet: Settings › Reading list › Ask about unread links after, Off
+walk: tablet: Settings › Page copies
+walk: tablet: Settings › Page copies › Keep page copies, Reading list only
+walk: tablet: Settings › Page copies › Keep PDF links as files
+walk: tablet: Settings › Page copies › Also send to the Wayback Machine
+walk: tablet: Settings › Page copies › Space used, Page copies use 0.0 MB
+walk: tablet: Settings › Notifications
+walk: tablet: Settings › Notifications › Reading reminders
+walk: tablet: Settings › Notifications › Broken links. “2 links stopped working”
+walk: tablet: Settings › Notifications › Broken links
+walk: tablet: Settings › Notifications › Android's notification settings
+walk: tablet: Settings › Permissions
+walk: tablet: Settings › Permissions › Notifications, Allowed
+walk: tablet: Settings › Permissions › App permissions
+walk: tablet: Settings › Make it yours
+walk: tablet: Settings › Make it yours › Add the favourites widget
+walk: tablet: Settings › Make it yours › Add the reading list widget
+walk: tablet: Settings › Make it yours › Add the Quick Settings tile
+walk: tablet: Settings › Make it yours › Widget style, Match the app
+walk: tablet: Settings › Make it yours › Theme, True black
+walk: tablet: Settings › Make it yours › App colour
+walk: tablet: Settings › Make it yours › Accent
+walk: tablet: Settings › Make it yours › Same colours in every Plenty app
+walk: tablet: Settings › Make it yours › Style, Plenty
+walk: tablet: Settings › Make it yours › Corners, Round
+walk: tablet: Settings › Make it yours › Spacing, Normal
+walk: tablet: Settings › Make it yours › Names under the tabs, Always
+walk: tablet: Settings › Accessibility
+walk: tablet: Settings › Accessibility › Text size, Normal
+walk: tablet: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read.
+walk: tablet: Settings › Accessibility › Bold text
+walk: tablet: Settings › Accessibility › High contrast
+walk: tablet: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia.
+walk: tablet: Settings › Accessibility › Easier reading spacing
+walk: tablet: Settings › Accessibility › Show ticks on switches
+walk: tablet: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized.
+walk: tablet: Settings › Accessibility › Bigger buttons
+walk: tablet: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead.
+walk: tablet: Settings › Accessibility › No swiping
+walk: tablet: Settings › Accessibility › Less motion
+walk: tablet: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer.
+walk: tablet: Settings › Accessibility › Messages stay longer
+walk: tablet: Settings › Accessibility › Phone's accessibility settings
+walk: tablet: Settings › Language and region
+walk: tablet: Settings › Language and region › Language, English
+walk: tablet: Settings › Language and region › Region, As the phone: Australia
+walk: tablet: Settings › Language and region › Format
+walk: tablet: Settings › Language and region › Format › Units, Region default: Metric
+walk: tablet: Settings › Language and region › Format › Temperature, Region default: Celsius (°C)
+walk: tablet: Settings › Language and region › Format › Currency, Region default: AUD
+walk: tablet: Settings › Language and region › Format › Thousands marks, $1,234.00
+walk: tablet: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ)
+walk: tablet: Settings › Language and region › Format › Date format, Region default: 18/12/2026
+walk: tablet: Settings › Language and region › Format › Time format, Region default: 12-hour
+walk: tablet: Settings › Language and region › Format › First day of the week, Region default: Monday
+walk: tablet: Settings › Format
+walk: tablet: Settings › Privacy and security
+walk: tablet: Settings › Privacy and security › App lock, Off
+walk: tablet: Settings › Privacy and security › Hide from screenshots
+walk: tablet: Settings › Privacy and security › archive.org. For Wayback copies and checks
+walk: tablet: Settings › Privacy and security › archive.org
+walk: tablet: Settings › Privacy and security › Offline mode
+walk: tablet: Settings › Privacy and security › Use a proxy or Tor, Off
+walk: tablet: Settings › Privacy and security › What this app sent. 4 addresses this month
+walk: tablet: Settings › Privacy and security › Share privately
+walk: tablet: Settings › Privacy and security › Plain file names
+walk: tablet: Settings › Help
+walk: tablet: Settings › Help › How do I save a link from another app?
+walk: tablet: Settings › Help › What is a locked folder?
+walk: tablet: Settings › Help › How do I share a folder?
+walk: tablet: Settings › Help › What do Link checks do?
+walk: tablet: Settings › Help › How do I move my bookmarks from another app?
+walk: tablet: Settings › Help › Is it really free? What's the catch?
+walk: tablet: Settings › Help › Do I need a server or an account?
+walk: tablet: Settings › Help › How do I keep my things safe?
+walk: tablet: Settings › Help › How do I get updates?
+walk: tablet: Settings › Help › More help on the web
+walk: tablet: Settings › About
+walk: tablet: Settings › Plenty Software
+133 screenshots, 0 problems: out/report.md
 ```
