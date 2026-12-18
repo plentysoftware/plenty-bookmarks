@@ -12,35 +12,34 @@ The app's language: en-AU.
 
 - `001.png` sideways: first open 1
 - `002.png` sideways: first open 2
-- `003.png` sideways: main screen
-- `004.png` sideways: the Folders tab
+- `003.png` sideways: Join Plenty Connect
+- `004.png` sideways: Join Plenty Connect › why the camera
+  - (Android asked for the camera: Don't allow)
+- `005.png` sideways: Join Plenty Connect, the camera refused or none
+  - Join Plenty Connect: Scan and Paste together; backed out to Plenty Connect
+- `006.png` sideways: main screen
+- `007.png` sideways: the Folders tab
   - Folders tab: pictured
-- `005.png` sideways: the Reading list tab
+- `008.png` sideways: the Reading list tab
   - Reading list tab: pictured
-- `006.png` sideways: Settings
-- `007.png` sideways: Settings › Plenty Connect
+- `009.png` sideways: Settings
+- `010.png` sideways: Settings › Plenty Connect
   - Plenty Connect: opened Plenty Connect
-- `008.png` sideways: Settings › Plenty Connect › Paste a join link (over the page)
-  - Paste a join link: opened a dialog
-- `009.png` sideways: Settings › Other ways to sync
+- `011.png` sideways: Settings › Plenty Connect › Join Plenty Connect
+  - Join Plenty Connect: opened Join Plenty Connect (walked on its own above), then back
+- `012.png` sideways: Settings › Other ways to sync
   - Other ways to sync: opened Other ways to sync
-- `010.png` sideways: Settings › Other ways to sync › Sync with another device, Off
+- `013.png` sideways: Settings › Other ways to sync › Sync with another device, Off
   - Sync with another device, Off: opened Sync with another device
-- `011.png` sideways: Settings › Other ways to sync › Sync with another device, Off › Pair a device
+- `014.png` sideways: Settings › Other ways to sync › Sync with another device, Off › Pair a device
   - Pair a device: opened Pair a device
-- `012.png` sideways: Settings › Your data
+- `015.png` sideways: Settings › Your data
   - Your data: opened Your data
   - Choose what to export: did nothing on screen
   - Choose what to import: opened another app or Android's own screen
   - Transfer between devices: did nothing on screen
   - Bring in browser bookmarks (HTML): opened another app or Android's own screen
-- `013.png` sideways: Settings › Your data › Bring in from Karakeep
-  - Bring in from Karakeep: opened Bring in from Karakeep
-- `014.png` sideways: Settings › Your data › Bring in from Karakeep › Keep the key for next time. Kept on this phone only, locked by its Keystore (switched)
-  - Keep the key for next time. Kept on this phone only, locked by its Keystore: switched on, then back
-- `015.png` sideways: Settings › Your data › Bring in from Karakeep › Keep the key for next time (switched)
-  - Keep the key for next time: switched on, then back
-  - Save: did nothing on screen
+  - Bring in from Karakeep: did nothing on screen
 - `016.png` sideways: Settings › Your data › Bring in from Linkwarden
   - Bring in from Linkwarden: opened Bring in from Linkwarden
 - `017.png` sideways: Settings › Your data › Bring in from Linkwarden › Keep the key for next time. Kept on this phone only, locked by its Keystore (switched)
@@ -49,116 +48,113 @@ The app's language: en-AU.
   - Keep the key for next time: switched on, then back
   - Save: did nothing on screen
   - Bring in from Pocket (CSV): opened another app or Android's own screen
-  - Bring in bookmarks from floccus (XBEL): did nothing on screen
+  - Bring in bookmarks from floccus (XBEL): opened another app or Android's own screen
   - Export as browser bookmarks (HTML): opened another app or Android's own screen
   - Export as XBEL: opened another app or Android's own screen
-  - Export as CSV: did nothing on screen
+  - Export as CSV: opened another app or Android's own screen
 - `019.png` sideways: Settings › Your data › Export a folder as a web page (over the page)
   - Export a folder as a web page: opened a dialog
-  - What's stored: did nothing on screen
-- `020.png` sideways: Settings › Backups
+- `020.png` sideways: Settings › Your data › What's stored (over the page)
+  - What's stored: opened a dialog
+- `021.png` sideways: Settings › Backups
   - Backups: opened Backups
   - Backup folder, Not chosen: opened another app or Android's own screen
-  - Back up now, 11 minutes ago: opened another app or Android's own screen
-  - Recycle bin: did nothing on screen
-- `021.png` sideways: Settings › Saving links
+  - Back up now, 10 minutes ago: opened another app or Android's own screen
+- `022.png` sideways: Settings › Recycle bin
+  - Recycle bin: opened Recycle bin
+- `023.png` sideways: Settings › Recycle bin › Use the recycle bin (switched)
+  - Use the recycle bin: switched on, then back
+- `024.png` sideways: Settings › Saving links
   - Saving links: opened Saving links
-- `022.png` sideways: Settings › Saving links › Save to, Last folder used (over the page)
+- `025.png` sideways: Settings › Saving links › Save to, Last folder used (over the page)
   - Save to, Last folder used: opened a dialog
-- `023.png` sideways: Settings › Saving links › Ask before saving. Show the form instead of saving straight away (switched)
+- `026.png` sideways: Settings › Saving links › Ask before saving. Show the form instead of saving straight away (switched)
   - Ask before saving. Show the form instead of saving straight away: switched (no change shown), then back
-- `024.png` sideways: Settings › Saving links › Ask before saving (switched)
+- `027.png` sideways: Settings › Saving links › Ask before saving (switched)
   - Ask before saving: switched (no change shown), then back
-- `025.png` sideways: Settings › Saving links › Get titles, pictures and site icons (switched)
-  - Get titles, pictures and site icons: switched on, then back
-- `026.png` sideways: Settings › Saving links › Add new links to the reading list (switched)
+- `028.png` sideways: Settings › Saving links › Get titles, pictures and site icons (switched)
+  - Get titles, pictures and site icons: switched (no change shown), then back
+- `029.png` sideways: Settings › Saving links › Add new links to the reading list (switched)
   - Add new links to the reading list: switched on, then back
-- `027.png` sideways: Settings › Saving links › When a link is already saved, Tell me (over the page)
+- `030.png` sideways: Settings › Saving links › When a link is already saved, Tell me (over the page)
   - When a link is already saved, Tell me: opened a dialog
-- `028.png` sideways: Settings › Saving links › Open links in, The phone's browser (over the page)
+- `031.png` sideways: Settings › Saving links › Open links in, The phone's browser (over the page)
   - Open links in, The phone's browser: opened a dialog
   - Rules: did nothing on screen
-- `029.png` sideways: Settings › Link checks
+- `032.png` sideways: Settings › Link checks
   - Link checks: opened Link checks
-- `030.png` sideways: Settings › Link checks › Check links, Every week (over the page)
+- `033.png` sideways: Settings › Link checks › Check links, Every week (over the page)
   - Check links, Every week: opened a dialog
-- `031.png` sideways: Settings › Link checks › Only on Wi-Fi (switched)
+- `034.png` sideways: Settings › Link checks › Only on Wi-Fi (switched)
   - Only on Wi-Fi: switched on, then back
-- `032.png` sideways: Settings › Link checks › Only while charging (switched)
+- `035.png` sideways: Settings › Link checks › Only while charging (switched)
   - Only while charging: switched on, then back
-- `033.png` sideways: Settings › Link checks › When a link has moved, Ask me (over the page)
+- `036.png` sideways: Settings › Link checks › When a link has moved, Ask me (over the page)
   - When a link has moved, Ask me: opened a dialog
-- `034.png` sideways: Settings › Link checks › Look for a Wayback copy of broken links (switched)
+- `037.png` sideways: Settings › Link checks › Look for a Wayback copy of broken links (switched)
   - Look for a Wayback copy of broken links: switched (no change shown), then back
-- `035.png` sideways: Settings › Link checks › Check now (over the page)
-  - Check now: changed the page
-- `036.png` sideways: Settings › Locked folders
+- `038.png` sideways: Settings › Link checks › Check now, Last checked 18 December 2026 (over the page)
+  - Check now, Last checked 18 December 2026: changed the page
+- `039.png` sideways: Settings › Locked folders
   - Locked folders: opened Locked folders
-- `037.png` sideways: Settings › Locked folders › Lock again after, 1 minute (over the page)
+- `040.png` sideways: Settings › Locked folders › Lock again after, 1 minute (over the page)
   - Lock again after, 1 minute: opened a dialog
-- `038.png` sideways: Settings › Locked folders › Hide locked folders from search (switched)
+- `041.png` sideways: Settings › Locked folders › Hide locked folders from search (switched)
   - Hide locked folders from search: switched on, then back
-- `039.png` sideways: Settings › Locked folders › Hide locked folders until unlocked (switched)
+- `042.png` sideways: Settings › Locked folders › Hide locked folders until unlocked (switched)
   - Hide locked folders until unlocked: switched on, then back
-- `040.png` sideways: Settings › Locked folders › Set the locked folders password (over the page)
+- `043.png` sideways: Settings › Locked folders › Set the locked folders password (over the page)
   - Set the locked folders password: opened a dialog
-- `041.png` sideways: Settings › Reading list
+- `044.png` sideways: Settings › Reading list
   - Reading list: opened Reading list
-- `042.png` sideways: Settings › Reading list › Download for offline, On Wi-Fi (over the page)
+- `045.png` sideways: Settings › Reading list › Download for offline, On Wi-Fi (over the page)
   - Download for offline, On Wi-Fi: opened a dialog
   - Keep downloads, Until read: did nothing on screen
-- `043.png` sideways: Settings › Reading list › Mark as read at the end (switched)
+- `046.png` sideways: Settings › Reading list › Mark as read at the end (switched)
   - Mark as read at the end: switched on, then back
   - After reading, Keep under Read: did nothing on screen
-- `044.png` sideways: Settings › Reading list › Text size, Small (over the page)
+- `047.png` sideways: Settings › Reading list › Text size, Small (over the page)
   - Text size, Small: opened a dialog
-- `045.png` sideways: Settings › Reading list › Line spacing, Small (over the page)
+- `048.png` sideways: Settings › Reading list › Line spacing, Small (over the page)
   - Line spacing, Small: opened a dialog
   - Theme for reading, Same as the app: did nothing on screen
-- `046.png` sideways: Settings › Reading list › Font, Sans (over the page)
+- `049.png` sideways: Settings › Reading list › Font, Sans (over the page)
   - Font, Sans: opened a dialog
   - Reading reminders, Off: did nothing on screen
-- `047.png` sideways: Settings › Reading list › Ask about unread links after, Off (over the page)
+- `050.png` sideways: Settings › Reading list › Ask about unread links after, Off (over the page)
   - Ask about unread links after, Off: opened a dialog
-- `048.png` sideways: Settings › Page copies
-  - Page copies: opened Page copies
-- `049.png` sideways: Settings › Page copies › Keep page copies, Reading list only (over the page)
-  - Keep page copies, Reading list only: opened a dialog
-- `050.png` sideways: Settings › Page copies › Keep PDF links as files (switched)
-  - Keep PDF links as files: switched on, then back
-- `051.png` sideways: Settings › Page copies › Also send to the Wayback Machine (switched)
-  - Also send to the Wayback Machine: switched on, then back
-- `052.png` sideways: Settings › Page copies › Space used, Page copies use 0.0 MB (over the page)
-  - Space used, Page copies use 0.0 MB: changed the page
-- `053.png` sideways: Settings › Notifications
+  - Page copies: did nothing on screen
+- `051.png` sideways: Settings › Notifications
   - Notifications: opened Notifications
-- `054.png` sideways: Settings › Notifications › Reading reminders (switched)
+- `052.png` sideways: Settings › Notifications › Reading reminders (switched)
   - Reading reminders: switched on, then back
-- `055.png` sideways: Settings › Notifications › Broken links. “2 links stopped working” (switched)
+- `053.png` sideways: Settings › Notifications › Broken links. “2 links stopped working” (switched)
   - Broken links. “2 links stopped working”: switched on, then back
-- `056.png` sideways: Settings › Notifications › Broken links (switched)
+- `054.png` sideways: Settings › Notifications › Broken links (switched)
   - Broken links: switched on, then back
   - Android's notification settings: opened another app or Android's own screen
-- `057.png` sideways: Settings › Permissions
+- `055.png` sideways: Settings › Permissions
   - Permissions: opened Permissions
   - Notifications, Allowed: opened another app or Android's own screen
   - App permissions: did nothing on screen
-- `058.png` sideways: Settings › Make it yours
+- `056.png` sideways: Settings › Make it yours
   - Make it yours: opened Make it yours
   - Add the favourites widget: opened another app or Android's own screen
   - Add the reading list widget: did nothing on screen
-- `059.png` sideways: Settings › Make it yours › Add the Quick Settings tile (over the page)
+- `057.png` sideways: Settings › Make it yours › Add the Quick Settings tile (over the page)
   - Add the Quick Settings tile: changed the page
-- `060.png` sideways: Settings › Make it yours › Widget style, Match the app (over the page)
+- `058.png` sideways: Settings › Make it yours › Widget style, Match the app (over the page)
   - Widget style, Match the app: opened a dialog
-- `061.png` sideways: Settings › Make it yours › Theme, True black (over the page)
+- `059.png` sideways: Settings › Make it yours › Theme, True black (over the page)
   - Theme, True black: opened a dialog
-- `062.png` sideways: Settings › Make it yours › App colour (a list of 10)
+- `060.png` sideways: Settings › Make it yours › App colour (a list of 10)
   - App colour: opened a list of 10 choices
-  - Accent: did nothing on screen
-- `063.png` sideways: Settings › Make it yours › Same colours in every Plenty app (switched)
+- `061.png` sideways: Settings › Make it yours › Accent (a list of 10)
+  - Accent: opened a list of 10 choices
+- `062.png` sideways: Settings › Make it yours › Same colours in every Plenty app (switched)
   - Same colours in every Plenty app: switched on, then back
-  - Style, Plenty: did nothing on screen
+- `063.png` sideways: Settings › Make it yours › Style, Plenty (over the page)
+  - Style, Plenty: opened a dialog
 - `064.png` sideways: Settings › Make it yours › Corners, Round (over the page)
   - Corners, Round: opened a dialog
 - `065.png` sideways: Settings › Make it yours › Spacing, Normal (over the page)
@@ -196,31 +192,50 @@ The app's language: en-AU.
 - `081.png` sideways: Settings › Accessibility › Messages stay longer (switched)
   - Messages stay longer: switched on, then back
   - Phone's accessibility settings: did nothing on screen
-  - Language and region: did nothing on screen
-- `082.png` sideways: Settings › Format
+- `082.png` sideways: Settings › Language and region
+  - Language and region: opened Language and region
+- `083.png` sideways: Settings › Language and region › Language, English (over the page)
+  - Language, English: opened a dialog
+- `084.png` sideways: Settings › Language and region › Region, As the phone: Australia (over the page)
+  - Region, As the phone: Australia: opened a dialog
+- `085.png` sideways: Settings › Language and region › Format
   - Format: opened Format
-- `083.png` sideways: Settings › Format › Units, Region default: Metric (over the page)
+- `086.png` sideways: Settings › Language and region › Format › Units, Region default: Metric (over the page)
   - Units, Region default: Metric: opened a dialog
   - Temperature, Region default: Celsius (°C): did nothing on screen
-- `084.png` sideways: Settings › Format › Currency, Region default: AUD (over the page)
+- `087.png` sideways: Settings › Language and region › Format › Currency, Region default: AUD (over the page)
   - Currency, Region default: AUD: opened a dialog
-- `085.png` sideways: Settings › Format › Thousands marks, $1,234.00 (over the page)
+- `088.png` sideways: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
   - Thousands marks, $1,234.00: opened a dialog
-- `086.png` sideways: Settings › Format › Energy, Region default: Kilojoules (kJ) (over the page)
+- `089.png` sideways: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
   - Energy, Region default: Kilojoules (kJ): opened a dialog
-- `087.png` sideways: Settings › Format › Date format, Region default: 18/12/2026 (over the page)
+- `090.png` sideways: Settings › Language and region › Format › Date format, Region default: 18/12/2026 (over the page)
   - Date format, Region default: 18/12/2026: opened a dialog
-- `088.png` sideways: Settings › Format › Time format, Region default: 12-hour (over the page)
+- `091.png` sideways: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
   - Time format, Region default: 12-hour: opened a dialog
-- `089.png` sideways: Settings › Format › First day of the week, Region default: Monday (over the page)
+- `092.png` sideways: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
   - First day of the week, Region default: Monday: opened a dialog
+- `093.png` sideways: Settings › Format
+  - Format: opened Format
   - Privacy and security: did nothing on screen
-  - Help: opened another app or Android's own screen
-- `090.png` sideways: Settings › About
+- `094.png` sideways: Settings › Help
+  - Help: opened Help
+  - How do I save a link from another app?: did nothing on screen
+  - What is a locked folder?: did nothing on screen
+  - How do I share a folder?: did nothing on screen
+  - What do Link checks do?: did nothing on screen
+  - How do I move my bookmarks from another app?: did nothing on screen
+  - Is it really free? What's the catch?: did nothing on screen
+  - Do I need a server or an account?: did nothing on screen
+  - How do I keep my things safe?: did nothing on screen
+  - How do I get updates?: did nothing on screen
+  - More help on the web: opened another app or Android's own screen
+- `095.png` sideways: Settings › About
   - About: opened About
   - App version, 0.22.0: did nothing on screen
-  - Core version, 0.31.2: did nothing on screen
+  - Core version, 0.33.0: did nothing on screen
   - Made by, Plenty Software: opened another app or Android's own screen
   - What's new: did nothing on screen
-  - Privacy: opened another app or Android's own screen
+  - This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.: did nothing on screen
+  - Privacy: did nothing on screen
   - Plenty Software: opened another app or Android's own screen
