@@ -1,15 +1,13 @@
-**The first Plenty Bookmarks (0.1.0, beta): your household's links, folders and reading list.**
+**Plenty Bookmarks 0.22.0 (beta): fixes from the first phone check, on the family's one Plenty Core.**
 
-- **Save from anywhere:** share a link to Bookmarks or to Add to reading list. Several links in one message are each saved; tracking bits like `utm_source` are taken out.
-- **Folders and tags,** smart folders, favourites, and search with `tag:`, `folder:`, `site:` and more.
-- **Reading list** with page copies to read offline, a reader view with your own text size, spacing, theme and font, where you're up to, and reminders.
-- **Link checks** each week on Wi-Fi, with the page copy or the Wayback copy offered for a dead link.
-- **Rules** that tag and sort new links by themselves. No AI anywhere.
-- **Locked folders** behind your fingerprint, face or PIN, sealed on the phone before they reach your server.
-- **Sharing** folders through your own Plenty Connect server (0.33.0 or newer), with an optional public page and RSS feed.
-- **Bring in and take out:** browser bookmarks (HTML) and XBEL, Karakeep, Linkwarden, Pocket, CSV, and a backup a day.
-- Widgets for favourites and the reading list, a Save copied link tile, and shortcuts.
+Every Plenty app is 0.22.0 now, on the same Plenty Core (0.32.0), so they all look and work the same way. For Bookmarks that means:
 
-Not in this first release: the browser extension and the Browsers tab (later), choosing a folder for the folder widget, and sending a link to a phone nearby.
+- **Sharing a folder before joining** offers to join your household's Plenty Connect server there and then, instead of only saying you need to.
+- **A link without a title** shows its address once, shortly ("example.org/one"), not twice.
+- **What's stored** is on Your data once (it was there twice), and now says how many links, folders and page copies Bookmarks keeps, and the space they take.
+- **Transfer between devices works:** Save to a folder, Share, Send to a device nearby (a QR code the other phone scans on the same Wi-Fi), From a file and Scan another device's code all do what they say. Several did nothing before.
+- **Sync with another device** opens its page again, so two phones can pair without a server.
+- **Your links come back after a reinstall or on a new phone** once you join your household's server again.
+- A link's Send to a device nearby is gone from its menu until it can really send one link (it always said no device was nearby); Show as QR code gets a link to another phone meanwhile.
 
-App 0.1.0 · Plenty Core 0.29.0.
+App 0.22.0 · Plenty Core 0.32.0.

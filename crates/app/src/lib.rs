@@ -84,6 +84,20 @@ pub trait AppPhone: Phone {
     fn on_wifi(&self) -> bool {
         true
     }
+    /// Saves a file where the person chooses (Android's "create a document" picker): whether it was written.
+    fn save_file(
+        &self,
+        _name: &str,
+        _mime: &str,
+        _bytes: Vec<u8>,
+        then: Box<dyn FnOnce(bool) + Send>,
+    ) {
+        then(false);
+    }
+    /// This phone's address on the Wi-Fi and the app's package, for Send to a device nearby; None off the Wi-Fi.
+    fn nearby(&self) -> Option<(String, String)> {
+        None
+    }
     /// Android's share sheet with files: (name, type, bytes) each.
     fn share_files(&self, _files: &[(String, String, Vec<u8>)]) -> Result<(), String> {
         Err(w("plenty_move_failed"))

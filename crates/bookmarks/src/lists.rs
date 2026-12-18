@@ -119,9 +119,12 @@ pub fn row(c: &Ctx<'_>, l: &Link, in_folder: bool) -> Row {
     let (letter, colour) = tile(&l.url);
     let shared = c.shared.contains(&l.folder);
     let mut parts: Vec<String> = Vec::new();
+    // a link without a title shows its address, shortly, as the title, and not the site again under it
+    // ("https://example.org/one, example.org"): the phone check of 18 Dec
+    let untitled = l.title.is_empty();
     if l.is_broken() {
         parts.push(w("bm_cant_reach_line"));
-    } else {
+    } else if !untitled {
         parts.push(
             l.site
                 .clone()
@@ -140,8 +143,8 @@ pub fn row(c: &Ctx<'_>, l: &Link, in_folder: bool) -> Row {
         .flatten();
     Row {
         id: l.id.clone(),
-        title: if l.title.is_empty() {
-            l.url.clone()
+        title: if untitled {
+            short_address(&l.url)
         } else {
             l.title.clone()
         },
@@ -160,6 +163,16 @@ pub fn row(c: &Ctx<'_>, l: &Link, in_folder: bool) -> Row {
             .map(|n| plenty_links::readable::reading_minutes(n.max(0) as usize)),
         added_by,
     }
+}
+
+/// An address without its `https://` and `www.` and a lone trailing `/`: "example.org/one".
+pub fn short_address(url: &str) -> String {
+    let s = url
+        .trim()
+        .trim_start_matches("https://")
+        .trim_start_matches("http://")
+        .trim_start_matches("www.");
+    s.strip_suffix('/').unwrap_or(s).to_string()
 }
 
 /// Hand-arranged order first, then newest.
@@ -553,6 +566,15 @@ mod tests {
     use crate::time::{DAY, HOUR};
 
     const NOW: i64 = 1_797_375_600_000;
+
+    #[test]
+    fn an_untitled_link_shows_its_address_shortly() {
+        assert_eq!(
+            short_address("https://www.example.org/one"),
+            "example.org/one"
+        );
+        assert_eq!(short_address("http://example.org/"), "example.org");
+    }
 
     fn tz() -> TimeZone {
         TimeZone::get("Australia/Brisbane").unwrap()

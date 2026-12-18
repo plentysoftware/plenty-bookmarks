@@ -98,6 +98,7 @@ pub fn settings_tapped(
             }
         }
         Tapped::Open(url) => phone.open_link(&url),
+        Tapped::Move(m) => moved(win, st, phone, m),
         Tapped::Nothing => {}
     }
 }
@@ -625,7 +626,7 @@ pub fn data_action(win: &BookmarksWindow, st: &mut Ui, phone: &dyn AppPhone, id:
         true
     };
     match id {
-        "backup_now" | "choose_export" | "move_share" => export(Kind::Plenty),
+        "backup_now" | "choose_export" => export(Kind::Plenty),
         "bm_out_html" => export(Kind::Html),
         "bm_out_xbel" => export(Kind::Xbel),
         "bm_out_csv" => export(Kind::Csv),
@@ -641,24 +642,7 @@ pub fn data_action(win: &BookmarksWindow, st: &mut Ui, phone: &dyn AppPhone, id:
             crate::forms::open_server(win, st, phone, false);
             true
         }
-        "bm_stored" => {
-            let (links, folders, copies, bytes) = data::stored(&st.k);
-            say(
-                win,
-                &fill(
-                    "bm_stored_words",
-                    &[
-                        &links.to_string(),
-                        &folders.to_string(),
-                        &copies.to_string(),
-                        &format!("{:.1}", bytes as f64 / 1_048_576.0),
-                    ],
-                ),
-                false,
-            );
-            true
-        }
-        "choose_import" | "move_from_file" | "bm_in_file" => {
+        "choose_import" | "bm_in_file" => {
             phone.pick_file(
                 "*/*",
                 Box::new(move |got| {
@@ -669,6 +653,128 @@ pub fn data_action(win: &BookmarksWindow, st: &mut Ui, phone: &dyn AppPhone, id:
             true
         }
         _ => false,
+    }
+}
+
+/// Transfer between devices' buttons and Your data's What's stored (Plenty Core 0.32.0's `Tapped::Move`): each does
+/// what it says (they did nothing before: the alignment findings, 17 Dec 2026).
+pub fn moved(
+    win: &BookmarksWindow,
+    st: &mut Ui,
+    phone: &dyn AppPhone,
+    m: plenty_ui::transfer::Move,
+) {
+    use plenty_ui::transfer::Move;
+    let everything = |st: &Ui| data::export(&st.k, phone, Kind::Plenty, Parts::default(), None);
+    match m {
+        Move::Save => match everything(st) {
+            Ok((name, mime, bytes)) => phone.save_file(
+                &name,
+                &mime,
+                bytes,
+                Box::new(|ok| {
+                    later(move |win, _st, _phone| {
+                        if ok {
+                            say(win, &w("bm_move_saved"), false);
+                        }
+                    });
+                }),
+            ),
+            Err(e) => say(win, &e, false),
+        },
+        Move::Share => match everything(st) {
+            Ok((name, mime, bytes)) => {
+                if let Err(e) = phone.share_files(&[(name, mime, bytes)]) {
+                    say(win, &e, false);
+                }
+            }
+            Err(e) => say(win, &e, false),
+        },
+        Move::Nearby => {
+            let Some((host, package)) = phone.nearby() else {
+                say(win, &w("plenty_move_no_wifi"), false);
+                return;
+            };
+            let bytes = match everything(st) {
+                Ok((_, _, b)) => b,
+                Err(e) => {
+                    say(win, &e, false);
+                    return;
+                }
+            };
+            let app = w("app_home_name");
+            match bookmarks_logic::plenty_backup::lan::send(&host, &package, &app, bytes) {
+                Ok((offer, sender)) => {
+                    crate::screens::show_qr(
+                        win,
+                        &w("plenty_move_nearby"),
+                        &offer.link(),
+                        &fill("plenty_move_nearby_hint", &[&app]),
+                    );
+                    std::thread::spawn(move || {
+                        let sent = sender.join().unwrap_or(false);
+                        later(move |win, _st, _phone| {
+                            if win.get_dialog() == 12
+                                && win.get_qr_title().as_str() == w("plenty_move_nearby")
+                            {
+                                win.set_dialog(0);
+                            }
+                            if sent {
+                                say(win, &w("plenty_move_nearby_done"), false);
+                            }
+                        });
+                    });
+                }
+                Err(_) => say(win, &w("plenty_move_no_wifi"), false),
+            }
+        }
+        Move::FromFile => {
+            let _ = data_action(win, st, phone, "choose_import");
+        }
+        Move::Scan => phone.scan_code(
+            &w("plenty_move_scan"),
+            Box::new(|code| {
+                let Some(code) = code else { return };
+                later(move |win, _st, _phone| {
+                    let Some(offer) =
+                        bookmarks_logic::plenty_backup::lan::Offer::parse(code.trim())
+                    else {
+                        say(win, &w("bm_move_failed"), false);
+                        return;
+                    };
+                    say(win, &w("bm_move_receiving"), false);
+                    std::thread::spawn(move || {
+                        let mut got = Vec::new();
+                        let ok =
+                            bookmarks_logic::plenty_backup::lan::receive(&offer, &mut got).is_ok();
+                        later(move |win, st, phone| {
+                            if ok && !got.is_empty() {
+                                bring_in_file(win, st, phone, &got, None);
+                            } else {
+                                say(win, &w("bm_move_failed"), false);
+                            }
+                        });
+                    });
+                });
+            }),
+        ),
+        Move::WhatsStored => {
+            let (links, folders, copies, bytes) = data::stored(&st.k);
+            let own = vec![
+                fill("bm_stored_links", &[&links.to_string()]),
+                fill("bm_stored_folders", &[&folders.to_string()]),
+                fill(
+                    "bm_stored_copies",
+                    &[
+                        &copies.to_string(),
+                        &format!("{:.1}", bytes as f64 / 1_048_576.0),
+                    ],
+                ),
+            ];
+            let dir = phone.data_dir();
+            let (title, text) = plenty_ui::transfer::whats_stored(dir.as_deref(), &own);
+            crate::ask(win, st, "stored", &title, &text, &w("ok"), "", false);
+        }
     }
 }
 
