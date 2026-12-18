@@ -13,7 +13,7 @@ use slint::SharedString;
 
 use crate::{
     ask, later, model, prefix, refresh, say, settings_header_icon, settings_sections, strings,
-    type_words, AppPhone, BinItem, BookmarksWindow, Ui, APP_ICON,
+    AppPhone, BinItem, BookmarksWindow, Ui, APP_ICON,
 };
 
 /// Shows the Settings page Nav is on.

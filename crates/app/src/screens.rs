@@ -2030,7 +2030,7 @@ pub fn asked(win: &BookmarksWindow, st: &mut Ui, phone: &dyn AppPhone, yes: bool
     match about.as_str() {
         "share_join" => {
             if yes {
-                crate::settings::open_link_dialog(win, st);
+                crate::settings::open_join(win, phone);
             }
         }
         "stored" => {}
