@@ -10,49 +10,51 @@ The app's language: en-AU.
 
 - `001.png` large-text: first open 1
 - `002.png` large-text: first open 2
-- `003.png` large-text: main screen
-- `004.png` large-text: the Folders tab
+- `003.png` large-text: Join Plenty Connect
+- `004.png` large-text: Join Plenty Connect › why the camera
+  - (Android asked for the camera: Don't allow)
+- `005.png` large-text: Join Plenty Connect, the camera refused or none
+  - Join Plenty Connect: Scan and Paste together; backed out to Plenty Connect
+- `006.png` large-text: main screen
+- `007.png` large-text: the Folders tab
   - Folders tab: pictured
-- `005.png` large-text: the Reading list tab
+- `008.png` large-text: the Reading list tab
   - Reading list tab: pictured
-- `006.png` large-text: Settings
-- `007.png` large-text: Settings › Plenty Connect
+- `009.png` large-text: Settings
+- `010.png` large-text: Settings › Plenty Connect
   - Plenty Connect: opened Plenty Connect
-- `008.png` large-text: Settings › Plenty Connect › Paste a join link (over the page)
-  - Paste a join link: opened a dialog
-- `009.png` large-text: Settings › Other ways to sync
+- `011.png` large-text: Settings › Plenty Connect › Join Plenty Connect
+  - Join Plenty Connect: opened Join Plenty Connect (walked on its own above), then back
+- `012.png` large-text: Settings › Other ways to sync
   - Other ways to sync: opened Other ways to sync
-- `010.png` large-text: Settings › Other ways to sync › Sync with another device, Off
+- `013.png` large-text: Settings › Other ways to sync › Sync with another device, Off
   - Sync with another device, Off: opened Sync with another device
-- `011.png` large-text: Settings › Other ways to sync › Sync with another device, Off › Pair a device
+- `014.png` large-text: Settings › Other ways to sync › Sync with another device, Off › Pair a device
   - Pair a device: opened Pair a device
-- `012.png` large-text: Settings › Your data
+- `015.png` large-text: Settings › Your data
   - Your data: opened Your data
   - Choose what to export: opened another app or Android's own screen
   - Choose what to import: opened another app or Android's own screen
-- `013.png` large-text: Settings › Your data › Transfer between devices
+- `016.png` large-text: Settings › Your data › Transfer between devices
   - Transfer between devices: opened Move your data
   - Save to a folder: opened another app or Android's own screen
   - Share: opened another app or Android's own screen
-- `014.png` large-text: Settings › Your data › Transfer between devices › Send to a device nearby (over the page)
+- `017.png` large-text: Settings › Your data › Transfer between devices › Send to a device nearby (over the page)
   - Send to a device nearby: opened a dialog
   - From a file: opened another app or Android's own screen
-  - Scan another device's code: opened another app or Android's own screen
-- `015.png` large-text: Settings › Your data › Transfer between devices › OK (over the page)
-  - OK: changed the page
   - Bring in browser bookmarks (HTML): did nothing on screen
-- `016.png` large-text: Settings › Your data › Bring in from Karakeep
+- `018.png` large-text: Settings › Your data › Bring in from Karakeep
   - Bring in from Karakeep: opened Bring in from Karakeep
-- `017.png` large-text: Settings › Your data › Bring in from Karakeep › Keep the key for next time. Kept on this phone only, locked by its Keystore (switched)
+- `019.png` large-text: Settings › Your data › Bring in from Karakeep › Keep the key for next time. Kept on this phone only, locked by its Keystore (switched)
   - Keep the key for next time. Kept on this phone only, locked by its Keystore: switched on, then back
-- `018.png` large-text: Settings › Your data › Bring in from Karakeep › Keep the key for next time (switched)
+- `020.png` large-text: Settings › Your data › Bring in from Karakeep › Keep the key for next time (switched)
   - Keep the key for next time: switched on, then back
   - Save: did nothing on screen
-- `019.png` large-text: Settings › Your data › Bring in from Linkwarden
+- `021.png` large-text: Settings › Your data › Bring in from Linkwarden
   - Bring in from Linkwarden: opened Bring in from Linkwarden
-- `020.png` large-text: Settings › Your data › Bring in from Linkwarden › Keep the key for next time. Kept on this phone only, locked by its Keystore (switched)
+- `022.png` large-text: Settings › Your data › Bring in from Linkwarden › Keep the key for next time. Kept on this phone only, locked by its Keystore (switched)
   - Keep the key for next time. Kept on this phone only, locked by its Keystore: switched on, then back
-- `021.png` large-text: Settings › Your data › Bring in from Linkwarden › Keep the key for next time (switched)
+- `023.png` large-text: Settings › Your data › Bring in from Linkwarden › Keep the key for next time (switched)
   - Keep the key for next time: switched on, then back
   - Save: did nothing on screen
   - Bring in from Pocket (CSV): opened another app or Android's own screen
@@ -60,163 +62,201 @@ The app's language: en-AU.
   - Export as browser bookmarks (HTML): opened another app or Android's own screen
   - Export as XBEL: opened another app or Android's own screen
   - Export as CSV: opened another app or Android's own screen
-- `022.png` large-text: Settings › Your data › Export a folder as a web page (over the page)
+- `024.png` large-text: Settings › Your data › Export a folder as a web page (over the page)
   - Export a folder as a web page: opened a dialog
-  - What's stored: did nothing on screen
+- `025.png` large-text: Settings › Your data › What's stored (over the page)
+  - What's stored: opened a dialog
   - Backups: did nothing on screen
-- `023.png` large-text: Settings › Recycle bin
+- `026.png` large-text: Settings › Recycle bin
   - Recycle bin: opened Recycle bin
-- `024.png` large-text: Settings › Recycle bin › Use the recycle bin (switched)
+- `027.png` large-text: Settings › Recycle bin › Use the recycle bin (switched)
   - Use the recycle bin: switched on, then back
-- `025.png` large-text: Settings › Saving links
+- `028.png` large-text: Settings › Saving links
   - Saving links: opened Saving links
-- `026.png` large-text: Settings › Saving links › Save to, Last folder used (over the page)
+- `029.png` large-text: Settings › Saving links › Save to, Last folder used (over the page)
   - Save to, Last folder used: opened a dialog
-- `027.png` large-text: Settings › Saving links › Ask before saving. Show the form instead of saving straight away (switched)
+- `030.png` large-text: Settings › Saving links › Ask before saving. Show the form instead of saving straight away (switched)
   - Ask before saving. Show the form instead of saving straight away: switched on, then back
-- `028.png` large-text: Settings › Saving links › Ask before saving (switched)
+- `031.png` large-text: Settings › Saving links › Ask before saving (switched)
   - Ask before saving: switched on, then back
-- `029.png` large-text: Settings › Saving links › Get titles, pictures and site icons (switched)
+- `032.png` large-text: Settings › Saving links › Get titles, pictures and site icons (switched)
   - Get titles, pictures and site icons: switched on, then back
-- `030.png` large-text: Settings › Saving links › Add new links to the reading list (switched)
+- `033.png` large-text: Settings › Saving links › Add new links to the reading list (switched)
   - Add new links to the reading list: switched (no change shown), then back
-- `031.png` large-text: Settings › Saving links › When a link is already saved, Tell me (over the page)
+- `034.png` large-text: Settings › Saving links › When a link is already saved, Tell me (over the page)
   - When a link is already saved, Tell me: opened a dialog
-- `032.png` large-text: Settings › Saving links › Open links in, The phone's browser (over the page)
-  - Open links in, The phone's browser: opened a dialog
+  - Open links in, The phone's browser: did nothing on screen
   - Rules: did nothing on screen
-- `033.png` large-text: Settings › Link checks
+- `035.png` large-text: Settings › Link checks
   - Link checks: opened Link checks
-- `034.png` large-text: Settings › Link checks › Check links, Every week (over the page)
+- `036.png` large-text: Settings › Link checks › Check links, Every week (over the page)
   - Check links, Every week: opened a dialog
-- `035.png` large-text: Settings › Link checks › Only on Wi-Fi (switched)
+- `037.png` large-text: Settings › Link checks › Only on Wi-Fi (switched)
   - Only on Wi-Fi: switched on, then back
-- `036.png` large-text: Settings › Link checks › Only while charging (switched)
+- `038.png` large-text: Settings › Link checks › Only while charging (switched)
   - Only while charging: switched on, then back
-- `037.png` large-text: Settings › Link checks › When a link has moved, Ask me (over the page)
+- `039.png` large-text: Settings › Link checks › When a link has moved, Ask me (over the page)
   - When a link has moved, Ask me: opened a dialog
-- `038.png` large-text: Settings › Link checks › Look for a Wayback copy of broken links (switched)
+- `040.png` large-text: Settings › Link checks › Look for a Wayback copy of broken links (switched)
   - Look for a Wayback copy of broken links: switched on, then back
-- `039.png` large-text: Settings › Link checks › Check now (over the page)
+- `041.png` large-text: Settings › Link checks › Check now (over the page)
   - Check now: changed the page
-- `040.png` large-text: Settings › Locked folders
+- `042.png` large-text: Settings › Locked folders
   - Locked folders: opened Locked folders
-- `041.png` large-text: Settings › Locked folders › Lock again after, 1 minute (over the page)
+- `043.png` large-text: Settings › Locked folders › Lock again after, 1 minute (over the page)
   - Lock again after, 1 minute: opened a dialog
-- `042.png` large-text: Settings › Locked folders › Hide locked folders from search (switched)
+- `044.png` large-text: Settings › Locked folders › Hide locked folders from search (switched)
   - Hide locked folders from search: switched on, then back
-- `043.png` large-text: Settings › Locked folders › Hide locked folders until unlocked (switched)
+- `045.png` large-text: Settings › Locked folders › Hide locked folders until unlocked (switched)
   - Hide locked folders until unlocked: switched on, then back
-- `044.png` large-text: Settings › Locked folders › Set the locked folders password (over the page)
+- `046.png` large-text: Settings › Locked folders › Set the locked folders password (over the page)
   - Set the locked folders password: opened a dialog
-  - Reading list: did nothing on screen
-- `045.png` large-text: Settings › Page copies
+- `047.png` large-text: Settings › Reading list
+  - Reading list: opened Reading list
+- `048.png` large-text: Settings › Reading list › Download for offline, On Wi-Fi (over the page)
+  - Download for offline, On Wi-Fi: opened a dialog
+- `049.png` large-text: Settings › Reading list › Keep downloads, Until read (over the page)
+  - Keep downloads, Until read: opened a dialog
+- `050.png` large-text: Settings › Reading list › Mark as read at the end (switched)
+  - Mark as read at the end: switched on, then back
+- `051.png` large-text: Settings › Reading list › After reading, Keep under Read (over the page)
+  - After reading, Keep under Read: opened a dialog
+- `052.png` large-text: Settings › Reading list › Text size, Small (over the page)
+  - Text size, Small: opened a dialog
+- `053.png` large-text: Settings › Reading list › Line spacing, Small (over the page)
+  - Line spacing, Small: opened a dialog
+- `054.png` large-text: Settings › Reading list › Theme for reading, Same as the app (over the page)
+  - Theme for reading, Same as the app: opened a dialog
+- `055.png` large-text: Settings › Reading list › Font, Sans (over the page)
+  - Font, Sans: opened a dialog
+- `056.png` large-text: Settings › Reading list › Reading reminders, Off (over the page)
+  - Reading reminders, Off: opened a dialog
+- `057.png` large-text: Settings › Reading list › Ask about unread links after, Off (over the page)
+  - Ask about unread links after, Off: opened a dialog
+- `058.png` large-text: Settings › Page copies
   - Page copies: opened Page copies
-- `046.png` large-text: Settings › Page copies › Keep page copies, Reading list only (over the page)
+- `059.png` large-text: Settings › Page copies › Keep page copies, Reading list only (over the page)
   - Keep page copies, Reading list only: opened a dialog
-- `047.png` large-text: Settings › Page copies › Keep PDF links as files (switched)
+- `060.png` large-text: Settings › Page copies › Keep PDF links as files (switched)
   - Keep PDF links as files: switched on, then back
-- `048.png` large-text: Settings › Page copies › Also send to the Wayback Machine (switched)
+- `061.png` large-text: Settings › Page copies › Also send to the Wayback Machine (switched)
   - Also send to the Wayback Machine: switched on, then back
-- `049.png` large-text: Settings › Page copies › Space used, Page copies use 0.0 MB (over the page)
+- `062.png` large-text: Settings › Page copies › Space used, Page copies use 0.0 MB (over the page)
   - Space used, Page copies use 0.0 MB: changed the page
-- `050.png` large-text: Settings › Notifications
-  - Notifications: opened Notifications
-- `051.png` large-text: Settings › Notifications › Reading reminders (switched)
-  - Reading reminders: switched on, then back
-- `052.png` large-text: Settings › Notifications › Broken links. “2 links stopped working” (switched)
-  - Broken links. “2 links stopped working”: switched on, then back
-- `053.png` large-text: Settings › Notifications › Broken links (switched)
-  - Broken links: switched on, then back
-  - Android's notification settings: opened another app or Android's own screen
-  - Permissions: did nothing on screen
-- `054.png` large-text: Settings › Make it yours
+  - Notifications: did nothing on screen
+- `063.png` large-text: Settings › Permissions
+  - Permissions: opened Permissions
+  - Notifications, Allowed: opened another app or Android's own screen
+  - App permissions: opened another app or Android's own screen
+- `064.png` large-text: Settings › Make it yours
   - Make it yours: opened Make it yours
   - Add the favourites widget: opened another app or Android's own screen
   - Add the reading list widget: opened another app or Android's own screen
-- `055.png` large-text: Settings › Make it yours › Add the Quick Settings tile (over the page)
+- `065.png` large-text: Settings › Make it yours › Add the Quick Settings tile (over the page)
   - Add the Quick Settings tile: changed the page
-- `056.png` large-text: Settings › Make it yours › Widget style, Match the app (over the page)
+- `066.png` large-text: Settings › Make it yours › Widget style, Match the app (over the page)
   - Widget style, Match the app: opened a dialog
-- `057.png` large-text: Settings › Make it yours › Theme, True black (over the page)
+- `067.png` large-text: Settings › Make it yours › Theme, True black (over the page)
   - Theme, True black: opened a dialog
   - App colour: did nothing on screen
-- `058.png` large-text: Settings › Make it yours › Accent (a list of 10)
+- `068.png` large-text: Settings › Make it yours › Accent (a list of 10)
   - Accent: opened a list of 10 choices
-- `059.png` large-text: Settings › Make it yours › Same colours in every Plenty app (switched)
+- `069.png` large-text: Settings › Make it yours › Same colours in every Plenty app (switched)
   - Same colours in every Plenty app: switched on, then back
   - Style, Plenty: did nothing on screen
-- `060.png` large-text: Settings › Make it yours › Corners, Round (over the page)
+- `070.png` large-text: Settings › Make it yours › Corners, Round (over the page)
   - Corners, Round: opened a dialog
-- `061.png` large-text: Settings › Make it yours › Spacing, Normal (over the page)
+- `071.png` large-text: Settings › Make it yours › Spacing, Normal (over the page)
   - Spacing, Normal: opened a dialog
   - Names under the tabs, Always: did nothing on screen
-- `062.png` large-text: Settings › Accessibility
+- `072.png` large-text: Settings › Accessibility
   - Accessibility: opened Accessibility
-- `063.png` large-text: Settings › Accessibility › Text size, Normal (over the page)
+- `073.png` large-text: Settings › Accessibility › Text size, Normal (over the page)
   - Text size, Normal: opened a dialog
-- `064.png` large-text: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
+- `074.png` large-text: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
   - Bold text. Heavier letters everywhere, easier to read.: switched on, then back
-- `065.png` large-text: Settings › Accessibility › Bold text (switched)
+- `075.png` large-text: Settings › Accessibility › Bold text (switched)
   - Bold text: switched on, then back
-- `066.png` large-text: Settings › Accessibility › High contrast (switched)
+- `076.png` large-text: Settings › Accessibility › High contrast (switched)
   - High contrast: switched on, then back
-- `067.png` large-text: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
+- `077.png` large-text: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
   - Easier reading spacing. More space between letters and lines. Can help with dyslexia.: switched on, then back
-- `068.png` large-text: Settings › Accessibility › Easier reading spacing (switched)
+- `078.png` large-text: Settings › Accessibility › Easier reading spacing (switched)
   - Easier reading spacing: switched on, then back
-- `069.png` large-text: Settings › Accessibility › Show ticks on switches (switched)
+- `079.png` large-text: Settings › Accessibility › Show ticks on switches (switched)
   - Show ticks on switches: switched on, then back
-- `070.png` large-text: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
+- `080.png` large-text: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
   - Bigger buttons. Every button, tab and row at least finger-sized.: switched on, then back
-- `071.png` large-text: Settings › Accessibility › Bigger buttons (switched)
+- `081.png` large-text: Settings › Accessibility › Bigger buttons (switched)
   - Bigger buttons: switched on, then back
-- `072.png` large-text: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
+- `082.png` large-text: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
   - No swiping. Nothing happens by swiping; use the buttons instead.: switched on, then back
-- `073.png` large-text: Settings › Accessibility › No swiping (switched)
+- `083.png` large-text: Settings › Accessibility › No swiping (switched)
   - No swiping: switched on, then back
-- `074.png` large-text: Settings › Accessibility › Less motion (switched)
+- `084.png` large-text: Settings › Accessibility › Less motion (switched)
   - Less motion: switched on, then back
-- `075.png` large-text: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
+- `085.png` large-text: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
   - Messages stay longer. Short messages at the bottom of the screen stay longer.: switched on, then back
-- `076.png` large-text: Settings › Accessibility › Messages stay longer (switched)
+- `086.png` large-text: Settings › Accessibility › Messages stay longer (switched)
   - Messages stay longer: switched on, then back
   - Phone's accessibility settings: did nothing on screen
   - Language and region: did nothing on screen
-- `077.png` large-text: Settings › Format
+- `087.png` large-text: Settings › Format
   - Format: opened Format
-- `078.png` large-text: Settings › Format › Units, Region default: Metric (over the page)
+- `088.png` large-text: Settings › Format › Units, Region default: Metric (over the page)
   - Units, Region default: Metric: opened a dialog
-- `079.png` large-text: Settings › Format › Temperature, Region default: Celsius (°C) (over the page)
+- `089.png` large-text: Settings › Format › Temperature, Region default: Celsius (°C) (over the page)
   - Temperature, Region default: Celsius (°C): opened a dialog
-- `080.png` large-text: Settings › Format › Currency, Region default: AUD (a list of 9)
-  - Currency, Region default: AUD: opened a list of 9 choices
-- `081.png` large-text: Settings › Format › Thousands marks, $1,234.00 (over the page)
+- `090.png` large-text: Settings › Format › Currency, Region default: AUD (over the page)
+  - Currency, Region default: AUD: opened a dialog
+- `091.png` large-text: Settings › Format › Thousands marks, $1,234.00 (over the page)
   - Thousands marks, $1,234.00: opened a dialog
-- `082.png` large-text: Settings › Format › Energy, Region default: Kilojoules (kJ) (over the page)
+- `092.png` large-text: Settings › Format › Energy, Region default: Kilojoules (kJ) (over the page)
   - Energy, Region default: Kilojoules (kJ): opened a dialog
-- `083.png` large-text: Settings › Format › Date format, Region default: 18/12/2026 (a list of 9)
-  - Date format, Region default: 18/12/2026: opened a list of 9 choices
-- `084.png` large-text: Settings › Format › Time format, Region default: 12-hour (over the page)
+- `093.png` large-text: Settings › Format › Date format, Region default: 18/12/2026 (over the page)
+  - Date format, Region default: 18/12/2026: opened a dialog
+- `094.png` large-text: Settings › Format › Time format, Region default: 12-hour (over the page)
   - Time format, Region default: 12-hour: opened a dialog
-- `085.png` large-text: Settings › Format › First day of the week, Region default: Monday (over the page)
+- `095.png` large-text: Settings › Format › First day of the week, Region default: Monday (over the page)
   - First day of the week, Region default: Monday: opened a dialog
-- `086.png` large-text: Settings › Privacy and security
+- `096.png` large-text: Settings › Privacy and security
   - Privacy and security: opened Privacy and security
-- `087.png` large-text: Settings › Privacy and security › App lock, Off (a list of 16)
+- `097.png` large-text: Settings › Privacy and security › App lock, Off (a list of 16)
   - App lock, Off: opened a list of 16 choices
-- `088.png` large-text: Settings › Privacy and security › Hide from screenshots (switched)
+- `098.png` large-text: Settings › Privacy and security › Hide from screenshots (switched)
   - Hide from screenshots: switched on, then back
-- `089.png` large-text: Settings › Privacy and security › archive.org. For Wayback copies and checks (switched)
+- `099.png` large-text: Settings › Privacy and security › archive.org. For Wayback copies and checks (switched)
   - archive.org. For Wayback copies and checks: switched on, then back
-- `090.png` large-text: Settings › Privacy and security › archive.org (switched)
+- `100.png` large-text: Settings › Privacy and security › archive.org (switched)
   - archive.org: switched on, then back
-  - Help: opened another app or Android's own screen
-- `091.png` large-text: Settings › About
+- `101.png` large-text: Settings › Privacy and security › Offline mode (switched)
+  - Offline mode: switched on, then back
+- `102.png` large-text: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
+  - Use a proxy or Tor, Off: opened a dialog
+- `103.png` large-text: Settings › Privacy and security › What this app sent. 4 addresses this month
+  - What this app sent. 4 addresses this month: opened What this app sent
+- `104.png` large-text: Settings › Privacy and security › Share privately (switched)
+  - Share privately: switched on, then back
+- `105.png` large-text: Settings › Privacy and security › Plain file names (switched)
+  - Plain file names: switched on, then back
+- `106.png` large-text: Settings › Help
+  - Help: opened Help
+  - How do I save a link from another app?: did nothing on screen
+  - What is a locked folder?: did nothing on screen
+  - How do I share a folder?: did nothing on screen
+  - What do Link checks do?: did nothing on screen
+  - How do I move my bookmarks from another app?: did nothing on screen
+  - Is it really free? What's the catch?: did nothing on screen
+  - Do I need a server or an account?: did nothing on screen
+  - How do I keep my things safe?: did nothing on screen
+  - How do I get updates?: did nothing on screen
+  - More help on the web: opened another app or Android's own screen
+- `107.png` large-text: Settings › About
   - About: opened About
   - App version, 0.22.0: did nothing on screen
-  - Core version, 0.31.2: did nothing on screen
+  - Core version, 0.33.0: did nothing on screen
   - Made by, Plenty Software: opened another app or Android's own screen
   - What's new: did nothing on screen
+  - This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.: did nothing on screen
   - Privacy: opened another app or Android's own screen
-  - Plenty Software: did nothing on screen
+  - Plenty Software: opened another app or Android's own screen
