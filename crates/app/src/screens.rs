@@ -1368,7 +1368,8 @@ pub fn more_tapped(win: &BookmarksWindow, st: &mut Ui, phone: &dyn AppPhone) {
                 ("ln_change", w("bm_change"), false, false),
                 ("ln_copy", w("bm_copy_link"), false, false),
                 ("ln_qr", w("bm_show_qr"), false, false),
-                ("ln_nearby", w("bm_send_nearby"), false, false),
+                // Send to a device nearby waits for Plenty Core to send words (it always said "No device nearby"):
+                // Show as QR code gets a link to another phone meanwhile
                 ("ln_remind", w("bm_remind_me"), false, false),
                 ("ln_move", w("bm_move"), false, false),
                 ("ln_delete", w("bm_delete"), false, true),
@@ -2018,6 +2019,12 @@ pub fn menu_action(win: &BookmarksWindow, st: &mut Ui, phone: &dyn AppPhone, a: 
 pub fn asked(win: &BookmarksWindow, st: &mut Ui, phone: &dyn AppPhone, yes: bool) {
     let about = std::mem::take(&mut st.asking);
     match about.as_str() {
+        "share_join" => {
+            if yes {
+                crate::settings::open_link_dialog(win, st);
+            }
+        }
+        "stored" => {}
         "leave_form" => {
             if yes {
                 crate::forms::save(win, st, phone);
@@ -2255,7 +2262,17 @@ pub fn open_share(win: &BookmarksWindow, st: &mut Ui, phone: &dyn AppPhone) {
         return;
     };
     let Some((me, _)) = crate::joined(phone) else {
-        say(win, &w("bm_share_join_first"), false);
+        // the way to join, not a message wall (the phone check of 18 Dec)
+        crate::ask(
+            win,
+            st,
+            "share_join",
+            &w("bm_share_join_title"),
+            &w("bm_share_join_first"),
+            &w("bm_join_connect"),
+            &w("cancel"),
+            false,
+        );
         return;
     };
     let (_, share) = st.k.share_of(&id);

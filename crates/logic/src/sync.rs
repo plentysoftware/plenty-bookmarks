@@ -68,11 +68,23 @@ pub fn round(client: &Client, k: &mut Kept, phone: &dyn Phone) -> Result<(usize,
     if client.person_id().is_some() {
         crate::act::me(k, phone, client.person_id());
     }
-    if let Err(e) = ready(client, k) {
-        crate::keep::SyncInfo::change(&dir, |i| i.problem = e.clone());
-        return Err(e);
-    }
-    let report = match Engine::new(client, &Source::new(k)).sync() {
+    // before the first push what's there comes down first and the records made before joining take this phone's
+    // ids (Plenty Core's `Engine::ready_to_push`); then your own things come back after a reinstall or on a new phone
+    // (`Engine::sync_restoring`), and what's waiting is sent and what's new fetched
+    let prefix = client.prefix().unwrap_or_default();
+    let result = {
+        let source = Source::new(k);
+        let engine = Engine::new(client, &source);
+        let restore = plenty_store::StoreRestore::new(&k.store, &prefix, &[bookmarks::COLLECTION]);
+        engine
+            .ready_to_push(
+                plenty_store::rekey::due(&k.store, bookmarks::COLLECTION, &prefix),
+                || own_ids(k, &prefix).map(|_| ()),
+            )
+            .and_then(|()| engine.sync_restoring(&restore))
+            .map(|(r, _)| r)
+    };
+    let report = match result {
         Ok(r) => r,
         Err(e) => {
             crate::keep::SyncInfo::change(&dir, |i| i.problem = e.message.clone());
@@ -92,10 +104,10 @@ pub fn round(client: &Client, k: &mut Kept, phone: &dyn Phone) -> Result<(usize,
     Ok((report.sent, report.received))
 }
 
-/// A record's id once the phone has joined, for one made before (`crate::rekey`): a link, folder, rule or smart folder
+/// A record's id once the phone has joined, for one made before (`plenty_store::rekey`): a link, folder, rule or smart folder
 /// (`bm_…`, `crate::act::next_id` with no prefix) takes the phone's prefix; a person's own record about one
 /// (`<person>.<link id>`) follows its link. Anything else keeps its id (the `unsorted` folder, `<person>.lock`).
-pub fn joined_id(id: &str, moved: &crate::rekey::Moves, prefix: &str) -> Option<String> {
+pub fn joined_id(id: &str, moved: &plenty_store::rekey::Moves, prefix: &str) -> Option<String> {
     if id.starts_with("bm_") && !id.contains('.') {
         return Some(format!("{prefix}{id}"));
     }
@@ -103,25 +115,11 @@ pub fn joined_id(id: &str, moved: &crate::rekey::Moves, prefix: &str) -> Option<
     moved.get(rest).map(|to| format!("{who}.{to}"))
 }
 
-/// Records made before joining take this phone's ids (`crate::rekey`).
-pub fn own_ids(k: &Kept, prefix: &str) -> Result<crate::rekey::Moves, String> {
-    crate::rekey::on_join(&k.store, bookmarks::COLLECTION, prefix, |id, moved| {
+/// Records made before joining take this phone's ids (`plenty_store::rekey`).
+pub fn own_ids(k: &Kept, prefix: &str) -> Result<plenty_store::rekey::Moves, String> {
+    plenty_store::rekey::on_join(&k.store, bookmarks::COLLECTION, prefix, |id, moved| {
         joined_id(id, moved, prefix)
     })
-}
-
-/// Before the first push to a server: what's there comes down first (a paired phone's records, already sent under
-/// its prefix), then the records made before joining take this phone's ids. Nothing is sent until that's done.
-fn ready(client: &Client, k: &Kept) -> Result<(), String> {
-    let prefix = client.prefix().unwrap_or_default();
-    if !crate::rekey::due(&k.store, bookmarks::COLLECTION, &prefix) {
-        return Ok(());
-    }
-    let mut report = plenty_sync::Report::default();
-    Engine::new(client, &Source::new(k))
-        .pull(&mut report)
-        .map_err(|e| e.message)?;
-    own_ids(k, &prefix).map(|_| ())
 }
 
 /// A folder's public link, as the server gives it.
@@ -234,6 +232,9 @@ mod tests {
         assert_eq!(all.links[0].folder, recipes.id);
         assert_eq!(all.mine[0].id, Mine::id_for(me, &all.links[0].id));
         assert!(all.mine[0].favourite);
-        assert_eq!(joined_id("unsorted", &crate::rekey::Moves::new(), p), None);
+        assert_eq!(
+            joined_id("unsorted", &plenty_store::rekey::Moves::new(), p),
+            None
+        );
     }
 }

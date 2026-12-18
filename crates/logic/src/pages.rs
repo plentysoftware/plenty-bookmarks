@@ -600,16 +600,7 @@ pub fn your_data() -> Vec<Section> {
                 ),
             ],
         ),
-        section(
-            Some(&w("bm_g_on_phone")),
-            vec![action(
-                &w("bm_whats_stored"),
-                None,
-                "bm_stored",
-                None,
-                false,
-            )],
-        ),
+        // What's stored is Plenty Core's own row on Your data (it was listed twice: the phone check of 18 Dec)
     ]
 }
 

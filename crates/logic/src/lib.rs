@@ -8,7 +8,6 @@
 //! - [`jobs`]: the background work: details, downloads, link checks, reminders.
 //! - [`lock`]: locked folders, sealed end to end.
 //! - [`sync`]: Plenty Connect's round and public folder links.
-//! - [`rekey`]: records made before joining Plenty Connect take this phone's ids when it joins.
 //! - [`devices`]: Sync with another device.
 //! - [`data`]: Your data, Backups and every import and export.
 //! - [`pages`]: Bookmarks' own Settings pages.
@@ -35,7 +34,6 @@ pub mod net;
 pub mod notes;
 pub mod pages;
 pub mod phone;
-pub mod rekey;
 pub mod sync;
 
 /// The app colour (handover §3): teal.
@@ -47,7 +45,10 @@ pub const APP: &str = bookmarks::APP_KEY;
 /// The app's ID.
 pub const APP_ID: &str = bookmarks::APP_ID;
 /// The version.
-pub const VERSION: &str = "0.1.0";
+pub const VERSION: &str = "0.22.0";
+
+/// Plenty Core's backups, for Transfer between devices' Send to a device nearby (`lan`).
+pub use plenty_backup;
 
 /// A word: Bookmarks' own, else Plenty Core's.
 pub fn w(key: &str) -> String {

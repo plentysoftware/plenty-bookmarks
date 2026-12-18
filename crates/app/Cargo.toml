@@ -1,9 +1,9 @@
 # Plenty Bookmarks in Rust: the screens (Slint on plenty-ui), the phone (plenty-shell) and the shell's hooks. Its own
-# workspace: it builds against Slint's screen-reader branch (the pinned download in ~/plenty/trial-deps, and in GitHub
-# Actions), as every family app does, until those changes are released.
+# workspace: it builds against Slint's screen-reader branch (Plenty Core's tools/slint.sh puts the pinned one in
+# ../../../slint, here and on GitHub), as every family app does, until those changes are released.
 [package]
 name = "plenty-bookmarks"
-version = "0.1.0"
+version = "0.22.0"
 edition = "2021"
 license = "GPL-3.0-only"
 publish = false
@@ -25,10 +25,10 @@ plenty-links = { path = "../../plenty-core/crates/plenty-links" }
 plenty-crypto = { path = "../../plenty-core/crates/plenty-crypto" }
 plenty-web = { path = "../../plenty-core/crates/plenty-web" }
 serde_json = { version = "1", features = ["preserve_order"] }
-slint = { path = "/home/plentydev/plenty/trial-deps/slint-a11y-a7e339888/api/rs/slint", default-features = false, features = ["std", "compat-1-2", "backend-android-activity-06", "accessibility", "renderer-femtovg"] }
+slint = { path = "../../../slint/api/rs/slint", default-features = false, features = ["std", "compat-1-2", "backend-android-activity-06", "accessibility", "renderer-femtovg"] }
 
 [build-dependencies]
-slint-build = { path = "/home/plentydev/plenty/trial-deps/slint-a11y-a7e339888/api/rs/build" }
+slint-build = { path = "../../../slint/api/rs/build" }
 plenty-ui = { path = "../../plenty-core/crates/plenty-ui" }
 
 [lints.rust]

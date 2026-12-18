@@ -365,7 +365,7 @@
     "bm_public_failed": "The public link couldn't be made. Try again.",
     "bm_public_not_here": "Your Plenty Connect server needs updating for public links.",
     "bm_public_qr_hint": "Anyone who scans this can see the folder's links, but never notes or page copies.",
-    "bm_share_join_first": "Join Plenty Connect to share folders.",
+    "bm_share_join_first": "Sharing a folder goes through your household's own Plenty Connect server. Join it first, then share.",
     "bm_share_title": "Share %1$s",
     "bm_sharing_saved": "Sharing saved",
     "bm_found_in_copies": "Found in page copies",
@@ -493,6 +493,13 @@
     "bm_widget_reading_empty": "Nothing on your reading list",
     "bm_same_as_settings": "Same as Settings",
     "bm_keep_copies_short": "Keep copies",
-    "bm_dont_keep": "Don't keep copies"
+    "bm_dont_keep": "Don't keep copies",
+    "bm_move_saved": "Everything in Bookmarks is saved where you chose.",
+    "bm_move_receiving": "Getting it from the other device…",
+    "bm_move_failed": "That didn't come across. Check both devices are on the same Wi-Fi, then try again.",
+    "bm_stored_links": "Links: %1$s",
+    "bm_stored_folders": "Folders: %1$s",
+    "bm_stored_copies": "Page copies: %1$s (%2$s MB)",
+    "bm_share_join_title": "Share this folder"
   }
 }
