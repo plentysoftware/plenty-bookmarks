@@ -1,5 +1,53 @@
 # Plenty Bookmarks: status
 
+## 0.22.0 ready (18 Dec 2026, the alignment round): on Plenty Core 0.32.0, not released (the main session releases)
+- **Paused (18 Dec, heat):** fe1f353: Build 50245591187 green; Screens 50245591205 was running (normal, sideways, tablet green so far). Next: watch it to the end.
+- **Version** 0.22.0, VERSION_CODE 11 (APKs 111, 112, 113). Submodule at Core `origin/main` 43bf3ad (0.32.0's content;
+  from 0.31.1). Release note `.github/release-note.md` for Declan's users. (0.1.0 was released 17 Dec, 02:26; the
+  "not published yet" line under Version below is history.)
+- **Core 0.32.0 moves:** `Tapped::Move` answered in `settings::moved` (Save to a folder, Share, Send to a device
+  nearby with `lan::send` and its QR code, From a file, Scan another device's code with `lan::receive`, What's stored
+  with links, folders and page copies); Your data's own What's stored row is gone (it was there twice, with Core's);
+  the round uses `Engine::ready_to_push` and `sync_restoring` with `StoreRestore` (locked folders' records are sealed
+  only on the way out, so the plain restore fits); `rekey.rs` gone; Slint from `tools/slint.sh`; licence
+  GPL-3.0-only (already); Screens job 150 min. Bookmarks keeps its own bin in its file (`binfile` not used).
+- **Phone findings fixed** (click-through 1.2.0 §5): sharing a folder before joining asks "Share this folder" with
+  **Join Plenty Connect** (was a message wall), Settings has the same join; a link without a title shows its address
+  once, shortly ("example.org/one"), not "https://example.org/one, example.org"; What's stored once.
+- **Alignment findings** (part 3 §3): the top bar has filter before sort (done 18 Dec); a link's **Send to a device
+  nearby** is off its menu until Plenty Core can send words (it always said no device was nearby); Show as QR code
+  carries a link meanwhile.
+- **Left, and why:**
+  - Join Plenty Connect's QR scan and "use the Plenty Connect on this phone", and the debug build's Join dialog not
+    seen by screen readers (seen once): Core 0.33.0's one Join flow replaces the dialog, per the brief.
+  - A Household check (part 3 §0.2): written with Core 0.33.0's join flow.
+  - Tags need the "Add 'x'" row; Enter does nothing (finding 3): Plenty Core's `TagPicker` box has no `accepted`
+    (0.32.0's `TextBox` has it): a Core item for every app with tags.
+  - The title fills in after saving, not while typing (finding 3): the page is fetched once it's saved, on purpose
+    (nothing is fetched for a half-typed address); kept.
+  - A new folder is a name only; its icon and colour are on the folder's More › Icon and colour (built). Kept.
+  - Link checks' "Last checked" on a fresh phone: the background check did run (with nothing to check); kept.
+
+### Feature parity (0.22.0)
+Bookmarks is new (no Kotlin app): parity is the outline (inbox `4-Apps/Bookmarks/`), the README, the F-Droid description
+and what was decided since.
+- [x] Save from anywhere (share sheet, +, the clipboard), duplicates found, Undo
+- [x] Folders (icon and colour, nested, smart folders) and tags
+- [x] Search, filter, sort
+- [x] Reading list (Unread, Read, Downloaded), the reader, page copies, reminders
+- [x] Link checks, Clean up, rules
+- [x] Locked folders (fingerprint or PIN, sealed on the server)
+- [x] Sharing a folder with the household, a public view-only link and RSS (**join from there, 0.22.0**)
+- [x] Bring in (Karakeep, Linkwarden, Pocket CSV, floccus XBEL, HTML, XBEL, CSV) and take out (HTML, XBEL, CSV, a folder as a web page)
+- [x] Widgets, the tile, shortcuts
+- [x] Plenty Connect, Sync with your other phone
+- [x] Your data: backups (with the bin), the Bookmarks file (locked or not); **Transfer between devices and What's stored (0.22.0)**
+- [x] Make it yours, Privacy and security, Send feedback, About
+- [ ] The browser extension and Browsers: later (Declan, 16 Dec).
+- [ ] The folder widget choosing one folder: needs Core's widget set-up screen (Core item; it shows favourites meanwhile).
+- [ ] A link's Send to a device nearby: needs Plenty Core to send words (`nearby::send_text`), a Core item.
+- [ ] Highlights in page copies: not in the first releases (design handover).
+
 ## Alignment round (18 Dec, on `rust`, goes out with 0.22.0)
 
 - Links at large text: a link's row grows with its title (a long title ran over the next row); the top bar has filter before sort (Standard §5.1).
