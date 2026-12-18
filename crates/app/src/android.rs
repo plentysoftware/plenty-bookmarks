@@ -224,6 +224,73 @@ impl crate::AppPhone for Android<'static> {
     fn device_name(&self) -> String {
         plenty_shell::phone::device_name(self.0)
     }
+    fn send_nearby(&self, title: &str, url: &str) -> Option<(String, String)> {
+        let package = plenty_shell::phone::package(self.0)?;
+        let sent = plenty_shell::nearby::send_text(self.0, &package, title, url);
+        let qr = sent.plan.qr.clone()?;
+        let line = sent.plan.line.clone();
+        if sent.over_wifi() {
+            // kept going until the other phone has it (or ten minutes)
+            std::thread::spawn(move || {
+                let _ = sent.fetched();
+            });
+        }
+        Some((qr, line))
+    }
+    fn join_link_opened(&self) -> Option<String> {
+        plenty_shell::widget::opened_link(self.0, "plentyconnect")
+    }
+    fn join_host(&self) -> Option<Rc<dyn plenty_ui::join_start::Host>> {
+        let p: &'static ShellPhone = self.0;
+        let host = plenty_shell::join::ShellJoin::new(
+            p,
+            &w("app_name"),
+            move || client(p).is_some_and(|c| c.is_joined() && !c.needs_rejoin()),
+            move |link, _now| {
+                let c = client(p).ok_or_else(|| w("plenty_connect_bad_link"))?;
+                let name = plenty_shell::phone::device_name(p);
+                c.join(&link, &name, None).map_err(|e| e.message)?;
+                let _ = slint::invoke_from_event_loop(|| {
+                    let Some(win) = crate::window() else { return };
+                    crate::with_state(|st, phone| crate::settings::joined_now(&win, st, phone));
+                });
+                Ok(())
+            },
+        )
+        .with_syncs(vec![w("bm_syncs")]);
+        Some(Rc::new(host))
+    }
+    fn about_phone(&self) -> (String, i32, String) {
+        let sdk = plenty_shell::phone::sdk(self.0);
+        (
+            crate::settings::android_version(sdk),
+            sdk,
+            plenty_shell::phone::device_name(self.0),
+        )
+    }
+    fn clear_sent(&self) {
+        plenty_shell::privacy_round::clear_sent();
+    }
+    fn privacy_apply(&self, shared: &plenty_ui::shared::Shared) -> Option<String> {
+        privacy_on(self.0, shared)
+    }
+    fn privacy(&self, now: i64) -> plenty_ui::privacy::Privacy {
+        let offset = jiff::Timestamp::from_millisecond(now)
+            .map(|t| {
+                i64::from(
+                    t.to_zoned(bookmarks_logic::phone::tz(self))
+                        .offset()
+                        .seconds(),
+                ) * 1000
+            })
+            .unwrap_or(0);
+        plenty_shell::privacy_round::privacy(
+            plenty_shell::privacy_round::online_pieces(true),
+            plenty_shell::privacy_round::genuine(self.0),
+            now,
+            offset,
+        )
+    }
     fn net(&self) -> Option<Arc<dyn Net>> {
         Some(Arc::new(ShellNet))
     }
@@ -581,7 +648,17 @@ fn other_sync_here(
 }
 
 /// Background jobs: a sync, link checks, reading-list downloads, the daily backup, the next reminder.
+/// The privacy round (Plenty Core 0.33.0): Bookmarks goes online (pages, checks, Plenty Connect) and shares files.
+fn privacy_on(p: &ShellPhone, shared: &plenty_ui::shared::Shared) -> Option<String> {
+    plenty_shell::privacy_round::start(p.files(), plenty_shell::privacy_round::online_pieces(true));
+    plenty_shell::privacy_round::apply(shared)
+}
+
 fn background_hook(job: &str, p: &ShellPhone) -> bool {
+    // the privacy round before a background job (offline mode, the proxy, What this app sent)
+    if let Some(k) = kept(p) {
+        let _ = privacy_on(p, &plenty_ui::shared::Shared::from_prefs(&k.state.shared));
+    }
     if job == bookmarks_logic::devices::JOB {
         let _ = other_sync_here(p, plenty_sync::phone::runner::BACKGROUND_MS, false);
         return true;

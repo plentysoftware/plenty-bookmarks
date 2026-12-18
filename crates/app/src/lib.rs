@@ -31,6 +31,7 @@ pub use ui::*;
 plenty_ui::slint_glue!(BookmarksWindow, app_icon);
 plenty_ui::colour_glue!(BookmarksWindow, 11);
 plenty_ui::lock_glue!(BookmarksWindow);
+plenty_ui::join_glue!(BookmarksWindow);
 
 #[cfg(target_os = "android")]
 mod android;
@@ -138,10 +139,33 @@ pub trait AppPhone: Phone {
     }
     /// Sets the icon's shortcuts.
     fn set_shortcuts(&self) {}
-    /// Sends words to a device nearby (Plenty Core's Send to a device nearby), if the phone can.
-    fn send_nearby(&self, _text: &str) -> bool {
-        false
+    /// A link to a device nearby (Plenty Core 0.33.0's `nearby::send_text`): the QR code's words and the line under
+    /// it, or None when it can't be offered.
+    fn send_nearby(&self, _title: &str, _url: &str) -> Option<(String, String)> {
+        None
     }
+    /// The join link the app was opened with (`plentyconnect://join?…`), if any.
+    fn join_link_opened(&self) -> Option<String> {
+        None
+    }
+    /// Plenty Core's join flow's phone side (the shell's `ShellJoin`, with Bookmarks' own join).
+    fn join_host(&self) -> Option<Rc<dyn plenty_ui::join_start::Host>> {
+        None
+    }
+    /// Send feedback's details: (Android's version, its API level, the phone's maker and model).
+    fn about_phone(&self) -> (String, i32, String) {
+        ("?".into(), 0, String::new())
+    }
+    /// The privacy round's settings applied; a proxy's problem.
+    fn privacy_apply(&self, _shared: &Shared) -> Option<String> {
+        None
+    }
+    /// What Privacy and security and About show of the privacy round.
+    fn privacy(&self, _now: i64) -> plenty_ui::privacy::Privacy {
+        plenty_ui::privacy::Privacy::default()
+    }
+    /// What this app sent's Clear this list.
+    fn clear_sent(&self) {}
     /// Other ways to sync's state, for its pages.
     fn other_sync_status(&self) -> Option<plenty_ui::settings::OtherSync> {
         None
@@ -272,6 +296,12 @@ pub struct Ui {
     asking: String,
     /// What typed words are for.
     typing: String,
+    /// The join link last opened with, so it opens Join Plenty Connect once.
+    join_link_seen: String,
+    /// A link shows beside the Links list (a wide screen).
+    beside: bool,
+    /// The ⋮ tapped is the link's beside the list.
+    side_more: bool,
     /// The open form.
     form: Option<forms::Form>,
     /// The tag picker's tags, and what they're for.
@@ -313,7 +343,7 @@ impl Ui {
                 (l.on, l.after_ms)
             },
             online: bookmarks_logic::pages::online(&self.k.settings),
-            privacy: Default::default(),
+            privacy: phone.privacy(phone.now()),
         }
     }
 
@@ -549,8 +579,17 @@ pub(crate) fn show_place(win: &BookmarksWindow, st: &mut Ui, phone: &dyn AppPhon
             settings::show_settings(win, st, phone);
         }
         None => {
+            st.beside = false;
+            win.set_side_open(false);
             win.set_screen(0);
             refresh(win, st, phone);
+        }
+        // a link chosen on a wide Links tab stays beside the list (Plenty Core 0.33.0's two columns)
+        Some(Place::Link(id)) if st.beside && st.places.len() == 1 => {
+            win.set_screen(0);
+            win.set_side_empty(w("bm_side_empty").into());
+            win.set_side_open(true);
+            screens::show_link(win, st, phone, &id);
         }
         Some(Place::Link(id)) => {
             win.set_screen(3);
@@ -706,6 +745,8 @@ pub fn run(win: &BookmarksWindow, phone: Rc<dyn AppPhone>) {
     };
     let _ = BG.set((dir.clone(), phone.zone()));
     let shared = Shared::from_prefs(&k.state.shared);
+    // the privacy round at the start (Plenty Core 0.33.0)
+    let _ = phone.privacy_apply(&shared);
     let st: St = Rc::new(RefCell::new(Ui {
         k,
         nav: Nav::default(),
@@ -716,6 +757,9 @@ pub fn run(win: &BookmarksWindow, phone: Rc<dyn AppPhone>) {
         menu: Menu::default(),
         asking: String::new(),
         typing: String::new(),
+        join_link_seen: String::new(),
+        beside: false,
+        side_more: false,
         form: None,
         tags: Vec::new(),
         tags_for: String::new(),
@@ -830,10 +874,17 @@ fn wire(win: &BookmarksWindow, st: &St, phone: &Rc<dyn AppPhone>) {
     on!(on_refresh, |win, st, phone| {
         refresh(&win, st, phone);
     });
+    on!(on_side_more, |win, st, phone| {
+        st.side_more = true;
+        screens::more_tapped(&win, st, phone);
+        st.side_more = false;
+    });
     on!(on_back, |win, st, phone| {
         back(&win, st, phone);
     });
     on!(on_tab_chosen, |win, st, phone, i: i32| {
+        st.beside = false;
+        win.set_side_open(false);
         win.set_tab(i);
         st.places.clear();
         st.over_settings = false;
@@ -1155,8 +1206,33 @@ fn wire(win: &BookmarksWindow, st: &St, phone: &Rc<dyn AppPhone>) {
         settings::show_settings(&win, st, phone);
     });
     on!(on_fo_join, |win, st, phone| {
-        let _ = phone;
-        settings::open_link_dialog(&win, st);
+        let _ = st;
+        settings::open_join(&win, phone);
+    });
+    on!(on_help_web, |win, st, phone| {
+        let _ = (st, &win);
+        phone.open_link(&plenty_ui::help::web_page(&bookmarks_logic::pages::app()));
+    });
+    on!(on_fb_sent, |win,
+                     st,
+                     phone,
+                     email: bool,
+                     message: SharedString,
+                     add: bool| {
+        let _ = st;
+        let form = plenty_ui::feedback::Form::new(
+            &bookmarks_logic::pages::app(),
+            &settings::feedback_details(phone),
+        );
+        let link = if email {
+            form.email(&message, add)
+        } else {
+            form.github(&message, add)
+        };
+        match link {
+            Some(l) => phone.open_link(&l),
+            None => say(&win, &w("plenty_core_feedback_empty"), false),
+        }
     });
     on!(on_fo_privacy, |win, st, phone| {
         let _ = (win, st);

@@ -391,7 +391,7 @@
     "bm_show_qr": "Show as QR code",
     "bm_qr_hint": "Scan this with another phone's camera to open the link.",
     "bm_send_nearby": "Send to a device nearby",
-    "bm_nearby_none": "No device nearby that can take it.",
+    "bm_nearby_none": "This phone isn't on Wi-Fi and the link is too long for a code. Show as QR code, or Share, sends it another way.",
     "bm_remind_me": "Remind me to read this",
     "bm_rename": "Rename",
     "bm_icon_colour": "Icon and colour",
@@ -500,6 +500,18 @@
     "bm_stored_links": "Links: %1$s",
     "bm_stored_folders": "Folders: %1$s",
     "bm_stored_copies": "Page copies: %1$s (%2$s MB)",
-    "bm_share_join_title": "Share this folder"
+    "bm_share_join_title": "Share this folder",
+    "bm_syncs": "Your links, folders, tags, rules and reading list",
+    "bm_help_q1": "How do I save a link from another app?",
+    "bm_help_a1": "Share it to Bookmarks from the browser or any app, or tap + and paste it. Bookmarks fills in its title and site once it's saved.",
+    "bm_help_q2": "What is a locked folder?",
+    "bm_help_a2": "A folder that needs your fingerprint or PIN to open. Its links are hidden from search and sealed on your Plenty Connect server, so only your phones can read them.",
+    "bm_help_q3": "How do I share a folder?",
+    "bm_help_a3": "Open the folder, then Share. With your household's Plenty Connect server you choose who sees it, or make a view-only public link and an RSS feed.",
+    "bm_help_q4": "What do Link checks do?",
+    "bm_help_a4": "Once a week, or when you tap Check now, Bookmarks asks each saved page whether it's still there and lists the ones that stopped working, so Clean up can tidy them.",
+    "bm_help_q5": "How do I move my bookmarks from another app?",
+    "bm_help_a5": "Settings › Your data › Bring in reads Karakeep, Linkwarden, Pocket CSV, floccus XBEL and browser HTML exports.",
+    "bm_side_empty": "Choose a link to see it here"
   }
 }
