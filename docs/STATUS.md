@@ -1,6 +1,7 @@
 # Plenty Bookmarks: status
 
 ## 0.22.0 ready (18 Dec 2026, the alignment round): on Plenty Core 0.32.0, not released (the main session releases)
+- **On Plenty Core 0.33.0 (19 Dec):** submodule at v0.33.0 (b75dbcd). Join Plenty Connect is Core's one flow (and links opened from outside; sharing a folder before joining opens it); Help and Send feedback are Core's pages; the privacy round; ChoiceDialog; a link's Send to a device nearby is back (Core's nearby::send_text: a QR code any camera reads, or a one-time Wi-Fi link); a link beside the Links list on wide screens (ListDetail, its own ⋮). Household check added (joined, reinstalled, joined again). One debug key. **All green at 0d09a8a:** Build 50386567180, Screens 50386567289, Household 50386567216. Released by the main session.
 - **Paused (18 Dec, heat):** fe1f353: Build 50245591187 green; Screens 50245591205 was running (normal, sideways, tablet green so far). Next: watch it to the end.
 - **Version** 0.22.0, VERSION_CODE 11 (APKs 111, 112, 113). Submodule at Core `origin/main` 43bf3ad (0.32.0's content;
   from 0.31.1). Release note `.github/release-note.md` for Declan's users. (0.1.0 was released 17 Dec, 02:26; the
