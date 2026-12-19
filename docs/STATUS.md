@@ -1,5 +1,13 @@
 # Plenty Bookmarks: status
 
+## 0.22.0 released (19 Dec 2026)
+
+- **Released:** https://github.com/plentysoftware/plenty-bookmarks/releases/tag/v0.22.0 (pre-release, beta), from `main` 0d09a8a, Release run 50434449731.
+- **Signing:** all three APKs (arm64, armv7, x86_64) checked with `apksigner verify --print-certs`: SHA-256 `1a5e1a45d5a311f2806e65d273ced968aea737f7d70c9c5c8eb4bfe62a45d83b`, the family key.
+- **F-Droid:** plenty-fdroid repo.yml 50436263675 green; https://apps.plentysoftware.org/repo/index-v1.json lists 0.22.0.
+- **Website:** plentysoftware.org deploy.yml 50438771366 green; plentysoftware.org/apps/bookmarks/ shows 0.22.0.
+- **Old releases:** none deleted: 0.1.0 kept as the one fallback. Tags kept.
+
 ## 0.22.0 ready (18 Dec 2026, the alignment round): on Plenty Core 0.32.0, not released (the main session releases)
 - **On Plenty Core 0.33.0 (19 Dec):** submodule at v0.33.0 (b75dbcd). Join Plenty Connect is Core's one flow (and links opened from outside; sharing a folder before joining opens it); Help and Send feedback are Core's pages; the privacy round; ChoiceDialog; a link's Send to a device nearby is back (Core's nearby::send_text: a QR code any camera reads, or a one-time Wi-Fi link); a link beside the Links list on wide screens (ListDetail, its own ⋮). Household check added (joined, reinstalled, joined again). One debug key. **All green at 0d09a8a:** Build 50386567180, Screens 50386567289, Household 50386567216. Released by the main session.
 - **Paused (18 Dec, heat):** fe1f353: Build 50245591187 green; Screens 50245591205 was running (normal, sideways, tablet green so far). Next: watch it to the end.
