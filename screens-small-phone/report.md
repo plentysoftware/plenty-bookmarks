@@ -1,0 +1,299 @@
+# Screens check: org.plentysoftware.bookmarks.debug
+
+## Problems
+
+None.
+
+The app's language: en-AU.
+
+## small-phone
+
+- `001.png` small-phone: first open 1
+- `002.png` small-phone: first open 2
+- `003.png` small-phone: Join Plenty Connect
+- `004.png` small-phone: Join Plenty Connect › why the camera
+  - (Android asked for the camera: Don't allow)
+- `005.png` small-phone: Join Plenty Connect, the camera refused or none
+  - Join Plenty Connect: Scan and Paste together; backed out to Plenty Connect
+- `006.png` small-phone: main screen
+- `007.png` small-phone: the Folders tab
+  - Folders tab: pictured
+- `008.png` small-phone: the Reading list tab
+  - Reading list tab: pictured
+- `009.png` small-phone: Settings
+- `010.png` small-phone: Settings › Plenty Connect
+  - Plenty Connect: opened Plenty Connect
+- `011.png` small-phone: Settings › Plenty Connect › Join Plenty Connect
+  - Join Plenty Connect: opened Join Plenty Connect (walked on its own above), then back
+- `012.png` small-phone: Settings › Other ways to sync
+  - Other ways to sync: opened Other ways to sync
+- `013.png` small-phone: Settings › Other ways to sync › Sync with another device, Off
+  - Sync with another device, Off: opened Sync with another device
+- `014.png` small-phone: Settings › Other ways to sync › Sync with another device, Off › Pair a device
+  - Pair a device: opened Pair a device
+- `015.png` small-phone: Settings › Your data
+  - Your data: opened Your data
+  - Choose what to export: opened another app or Android's own screen
+  - Choose what to import: opened another app or Android's own screen
+- `016.png` small-phone: Settings › Your data › Transfer between devices
+  - Transfer between devices: opened Move your data
+  - Save to a folder: opened another app or Android's own screen
+  - Share: opened another app or Android's own screen
+- `017.png` small-phone: Settings › Your data › Transfer between devices › Send to a device nearby (over the page)
+  - Send to a device nearby: opened a dialog
+  - From a file: opened another app or Android's own screen
+  - Bring in browser bookmarks (HTML): opened another app or Android's own screen
+- `018.png` small-phone: Settings › Your data › Bring in from Karakeep
+  - Bring in from Karakeep: opened Bring in from Karakeep
+- `019.png` small-phone: Settings › Your data › Bring in from Karakeep › Keep the key for next time. Kept on this phone only, locked by its Keystore (switched)
+  - Keep the key for next time. Kept on this phone only, locked by its Keystore: switched on, then back
+- `020.png` small-phone: Settings › Your data › Bring in from Karakeep › Keep the key for next time (switched)
+  - Keep the key for next time: switched on, then back
+- `021.png` small-phone: Settings › Your data › Bring in from Karakeep › Save (over the page)
+  - Save: changed the page
+- `022.png` small-phone: Settings › Your data › Bring in from Linkwarden
+  - Bring in from Linkwarden: opened Bring in from Linkwarden
+- `023.png` small-phone: Settings › Your data › Bring in from Linkwarden › Keep the key for next time. Kept on this phone only, locked by its Keystore (switched)
+  - Keep the key for next time. Kept on this phone only, locked by its Keystore: switched on, then back
+- `024.png` small-phone: Settings › Your data › Bring in from Linkwarden › Keep the key for next time (switched)
+  - Keep the key for next time: switched on, then back
+- `025.png` small-phone: Settings › Your data › Bring in from Linkwarden › Save (over the page)
+  - Save: changed the page
+  - Bring in from Pocket (CSV): opened another app or Android's own screen
+  - Bring in bookmarks from floccus (XBEL): opened another app or Android's own screen
+  - Export as browser bookmarks (HTML): opened another app or Android's own screen
+  - Export as XBEL: opened another app or Android's own screen
+  - Export as CSV: opened another app or Android's own screen
+  - Export a folder as a web page: did nothing on screen
+- `026.png` small-phone: Settings › Your data › What's stored (over the page)
+  - What's stored: opened a dialog
+- `027.png` small-phone: Settings › Backups
+  - Backups: opened Backups
+  - Backup folder, Not chosen: opened another app or Android's own screen
+  - Back up now, 13 minutes ago: opened another app or Android's own screen
+- `028.png` small-phone: Settings › Recycle bin
+  - Recycle bin: opened Recycle bin
+- `029.png` small-phone: Settings › Recycle bin › Use the recycle bin (switched)
+  - Use the recycle bin: switched on, then back
+- `030.png` small-phone: Settings › Saving links
+  - Saving links: opened Saving links
+- `031.png` small-phone: Settings › Saving links › Save to, Last folder used (over the page)
+  - Save to, Last folder used: opened a dialog
+- `032.png` small-phone: Settings › Saving links › Ask before saving. Show the form instead of saving straight away (switched)
+  - Ask before saving. Show the form instead of saving straight away: switched on, then back
+- `033.png` small-phone: Settings › Saving links › Ask before saving (switched)
+  - Ask before saving: switched on, then back
+- `034.png` small-phone: Settings › Saving links › Get titles, pictures and site icons (switched)
+  - Get titles, pictures and site icons: switched on, then back
+- `035.png` small-phone: Settings › Saving links › Add new links to the reading list (switched)
+  - Add new links to the reading list: switched (no change shown), then back
+- `036.png` small-phone: Settings › Saving links › When a link is already saved, Tell me (over the page)
+  - When a link is already saved, Tell me: opened a dialog
+- `037.png` small-phone: Settings › Saving links › Open links in, The phone's browser (over the page)
+  - Open links in, The phone's browser: opened a dialog
+- `038.png` small-phone: Settings › Rules
+  - Rules: opened Rules
+- `039.png` small-phone: Settings › Rules › New rule
+  - New rule: opened New rule
+- `040.png` small-phone: Settings › Rules › New rule › The address contains (switched)
+  - The address contains: switched on, then back
+- `041.png` small-phone: Settings › Rules › New rule › The title contains (switched)
+  - The title contains: switched (no change shown), then back
+- `042.png` small-phone: Settings › Rules › New rule › Put it in a folder, None yet (over the page)
+  - Put it in a folder, None yet: opened a dialog
+- `043.png` small-phone: Settings › Rules › New rule › Add tags, None yet
+  - Add tags, None yet: opened Tags
+- `044.png` small-phone: Settings › Rules › New rule › Add to the reading list (switched)
+  - Add to the reading list: switched (no change shown), then back
+  - Save: did nothing on screen
+- `045.png` small-phone: Settings › Rules › New rule › Add to favourites (switched)
+  - Add to favourites: switched on, then back
+- `046.png` small-phone: Settings › Rules › New rule › Keep a copy of the page (switched)
+  - Keep a copy of the page: switched on, then back
+- `047.png` small-phone: Settings › Rules › New rule › This rule is on (switched)
+  - This rule is on: switched on, then back
+- `048.png` small-phone: Settings › Link checks
+  - Link checks: opened Link checks
+- `049.png` small-phone: Settings › Link checks › Check links, Every week (over the page)
+  - Check links, Every week: opened a dialog
+- `050.png` small-phone: Settings › Link checks › Only on Wi-Fi (switched)
+  - Only on Wi-Fi: switched on, then back
+- `051.png` small-phone: Settings › Link checks › Only while charging (switched)
+  - Only while charging: switched on, then back
+- `052.png` small-phone: Settings › Link checks › When a link has moved, Ask me (over the page)
+  - When a link has moved, Ask me: opened a dialog
+- `053.png` small-phone: Settings › Link checks › Look for a Wayback copy of broken links (switched)
+  - Look for a Wayback copy of broken links: switched on, then back
+  - Check now: did nothing on screen
+- `054.png` small-phone: Settings › Locked folders
+  - Locked folders: opened Locked folders
+- `055.png` small-phone: Settings › Locked folders › Lock again after, 1 minute (over the page)
+  - Lock again after, 1 minute: opened a dialog
+- `056.png` small-phone: Settings › Locked folders › Hide locked folders from search (switched)
+  - Hide locked folders from search: switched on, then back
+- `057.png` small-phone: Settings › Locked folders › Hide locked folders until unlocked (switched)
+  - Hide locked folders until unlocked: switched on, then back
+- `058.png` small-phone: Settings › Locked folders › Set the locked folders password (over the page)
+  - Set the locked folders password: opened a dialog
+- `059.png` small-phone: Settings › Reading list
+  - Reading list: opened Reading list
+- `060.png` small-phone: Settings › Reading list › Download for offline, On Wi-Fi (over the page)
+  - Download for offline, On Wi-Fi: opened a dialog
+- `061.png` small-phone: Settings › Reading list › Keep downloads, Until read (over the page)
+  - Keep downloads, Until read: opened a dialog
+- `062.png` small-phone: Settings › Reading list › Mark as read at the end (switched)
+  - Mark as read at the end: switched on, then back
+- `063.png` small-phone: Settings › Reading list › After reading, Keep under Read (over the page)
+  - After reading, Keep under Read: opened a dialog
+- `064.png` small-phone: Settings › Reading list › Text size, Small (over the page)
+  - Text size, Small: opened a dialog
+- `065.png` small-phone: Settings › Reading list › Line spacing, Small (over the page)
+  - Line spacing, Small: opened a dialog
+- `066.png` small-phone: Settings › Reading list › Theme for reading, Same as the app (over the page)
+  - Theme for reading, Same as the app: opened a dialog
+- `067.png` small-phone: Settings › Reading list › Font, Sans (over the page)
+  - Font, Sans: opened a dialog
+- `068.png` small-phone: Settings › Reading list › Reading reminders, Off (over the page)
+  - Reading reminders, Off: opened a dialog
+- `069.png` small-phone: Settings › Reading list › Ask about unread links after, Off (over the page)
+  - Ask about unread links after, Off: opened a dialog
+- `070.png` small-phone: Settings › Page copies
+  - Page copies: opened Page copies
+- `071.png` small-phone: Settings › Page copies › Keep page copies, Reading list only (over the page)
+  - Keep page copies, Reading list only: opened a dialog
+- `072.png` small-phone: Settings › Page copies › Keep PDF links as files (switched)
+  - Keep PDF links as files: switched on, then back
+- `073.png` small-phone: Settings › Page copies › Also send to the Wayback Machine (switched)
+  - Also send to the Wayback Machine: switched on, then back
+- `074.png` small-phone: Settings › Page copies › Space used, Page copies use 0.0 MB (over the page)
+  - Space used, Page copies use 0.0 MB: changed the page
+- `075.png` small-phone: Settings › Notifications
+  - Notifications: opened Notifications
+- `076.png` small-phone: Settings › Notifications › Reading reminders (switched)
+  - Reading reminders: switched on, then back
+- `077.png` small-phone: Settings › Notifications › Broken links. “2 links stopped working” (switched)
+  - Broken links. “2 links stopped working”: switched on, then back
+- `078.png` small-phone: Settings › Notifications › Broken links (switched)
+  - Broken links: switched on, then back
+  - Android's notification settings: opened another app or Android's own screen
+  - Permissions: did nothing on screen
+- `079.png` small-phone: Settings › Make it yours
+  - Make it yours: opened Make it yours
+  - Add the favourites widget: opened another app or Android's own screen
+  - Add the reading list widget: did nothing on screen
+- `080.png` small-phone: Settings › Make it yours › Add the Quick Settings tile (over the page)
+  - Add the Quick Settings tile: changed the page
+- `081.png` small-phone: Settings › Make it yours › Widget style, Match the app (over the page)
+  - Widget style, Match the app: opened a dialog
+  - Theme, True black: did nothing on screen
+- `082.png` small-phone: Settings › Make it yours › App colour (a list of 10)
+  - App colour: opened a list of 10 choices
+- `083.png` small-phone: Settings › Make it yours › Accent (a list of 10)
+  - Accent: opened a list of 10 choices
+- `084.png` small-phone: Settings › Make it yours › Same colours in every Plenty app (switched)
+  - Same colours in every Plenty app: switched on, then back
+- `085.png` small-phone: Settings › Make it yours › Style, Plenty (over the page)
+  - Style, Plenty: opened a dialog
+- `086.png` small-phone: Settings › Make it yours › Corners, Round (over the page)
+  - Corners, Round: opened a dialog
+- `087.png` small-phone: Settings › Make it yours › Spacing, Normal (over the page)
+  - Spacing, Normal: opened a dialog
+- `088.png` small-phone: Settings › Make it yours › Names under the tabs, Always (over the page)
+  - Names under the tabs, Always: opened a dialog
+- `089.png` small-phone: Settings › Accessibility
+  - Accessibility: opened Accessibility
+- `090.png` small-phone: Settings › Accessibility › Text size, Normal (over the page)
+  - Text size, Normal: opened a dialog
+- `091.png` small-phone: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
+  - Bold text. Heavier letters everywhere, easier to read.: switched on, then back
+- `092.png` small-phone: Settings › Accessibility › Bold text (switched)
+  - Bold text: switched on, then back
+- `093.png` small-phone: Settings › Accessibility › High contrast (switched)
+  - High contrast: switched on, then back
+- `094.png` small-phone: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
+  - Easier reading spacing. More space between letters and lines. Can help with dyslexia.: switched on, then back
+- `095.png` small-phone: Settings › Accessibility › Easier reading spacing (switched)
+  - Easier reading spacing: switched on, then back
+- `096.png` small-phone: Settings › Accessibility › Show ticks on switches (switched)
+  - Show ticks on switches: switched on, then back
+- `097.png` small-phone: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
+  - Bigger buttons. Every button, tab and row at least finger-sized.: switched on, then back
+- `098.png` small-phone: Settings › Accessibility › Bigger buttons (switched)
+  - Bigger buttons: switched on, then back
+- `099.png` small-phone: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
+  - No swiping. Nothing happens by swiping; use the buttons instead.: switched on, then back
+- `100.png` small-phone: Settings › Accessibility › No swiping (switched)
+  - No swiping: switched on, then back
+- `101.png` small-phone: Settings › Accessibility › Less motion (switched)
+  - Less motion: switched on, then back
+- `102.png` small-phone: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
+  - Messages stay longer. Short messages at the bottom of the screen stay longer.: switched on, then back
+- `103.png` small-phone: Settings › Accessibility › Messages stay longer (switched)
+  - Messages stay longer: switched on, then back
+  - Phone's accessibility settings: did nothing on screen
+- `104.png` small-phone: Settings › Language and region
+  - Language and region: opened Language and region
+- `105.png` small-phone: Settings › Language and region › Language, English (over the page)
+  - Language, English: opened a dialog
+- `106.png` small-phone: Settings › Language and region › Region, As the phone: Australia (over the page)
+  - Region, As the phone: Australia: opened a dialog
+- `107.png` small-phone: Settings › Language and region › Format
+  - Format: opened Format
+- `108.png` small-phone: Settings › Language and region › Format › Units, Region default: Metric (over the page)
+  - Units, Region default: Metric: opened a dialog
+- `109.png` small-phone: Settings › Language and region › Format › Temperature, Region default: Celsius (°C) (over the page)
+  - Temperature, Region default: Celsius (°C): opened a dialog
+- `110.png` small-phone: Settings › Language and region › Format › Currency, Region default: AUD (over the page)
+  - Currency, Region default: AUD: opened a dialog
+- `111.png` small-phone: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
+  - Thousands marks, $1,234.00: opened a dialog
+- `112.png` small-phone: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
+  - Energy, Region default: Kilojoules (kJ): opened a dialog
+- `113.png` small-phone: Settings › Language and region › Format › Date format, Region default: 19/12/2026 (over the page)
+  - Date format, Region default: 19/12/2026: opened a dialog
+- `114.png` small-phone: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
+  - Time format, Region default: 12-hour: opened a dialog
+- `115.png` small-phone: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
+  - First day of the week, Region default: Monday: opened a dialog
+  - Format: did nothing on screen
+- `116.png` small-phone: Settings › Privacy and security
+  - Privacy and security: opened Privacy and security
+- `117.png` small-phone: Settings › Privacy and security › App lock, Off (a list of 16)
+  - App lock, Off: opened a list of 16 choices
+- `118.png` small-phone: Settings › Privacy and security › Hide from screenshots (switched)
+  - Hide from screenshots: switched on, then back
+- `119.png` small-phone: Settings › Privacy and security › archive.org. For Wayback copies and checks (switched)
+  - archive.org. For Wayback copies and checks: switched on, then back
+- `120.png` small-phone: Settings › Privacy and security › archive.org (switched)
+  - archive.org: switched on, then back
+- `121.png` small-phone: Settings › Privacy and security › Offline mode (switched)
+  - Offline mode: switched on, then back
+- `122.png` small-phone: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
+  - Use a proxy or Tor, Off: opened a dialog
+- `123.png` small-phone: Settings › Privacy and security › What this app sent. 4 addresses this month
+  - What this app sent. 4 addresses this month: opened What this app sent
+- `124.png` small-phone: Settings › Privacy and security › Share privately (switched)
+  - Share privately: switched on, then back
+- `125.png` small-phone: Settings › Privacy and security › Plain file names (switched)
+  - Plain file names: switched on, then back
+- `126.png` small-phone: Settings › Help
+  - Help: opened Help
+  - How do I save a link from another app?: did nothing on screen
+  - What is a locked folder?: did nothing on screen
+  - How do I share a folder?: did nothing on screen
+  - What do Link checks do?: did nothing on screen
+  - How do I move my bookmarks from another app?: did nothing on screen
+  - Is it really free? What's the catch?: did nothing on screen
+  - Do I need a server or an account?: did nothing on screen
+  - How do I keep my things safe?: did nothing on screen
+  - How do I get updates?: did nothing on screen
+  - More help on the web: opened another app or Android's own screen
+- `127.png` small-phone: Settings › About
+  - About: opened About
+  - App version, 0.22.0: did nothing on screen
+  - Core version, 0.33.0: did nothing on screen
+  - Made by, Plenty Software: opened another app or Android's own screen
+  - What's new: did nothing on screen
+  - This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.: did nothing on screen
+  - Privacy: did nothing on screen
+  - Plenty Software: opened another app or Android's own screen
