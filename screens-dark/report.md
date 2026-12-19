@@ -1,0 +1,297 @@
+# Screens check: org.plentysoftware.bookmarks.debug
+
+## Problems
+
+None.
+
+The app's language: en-AU.
+
+## dark
+
+- `001.png` dark: first open 1
+- `002.png` dark: first open 2
+- `003.png` dark: Join Plenty Connect
+- `004.png` dark: Join Plenty Connect › why the camera
+  - (Android asked for the camera: Don't allow)
+- `005.png` dark: Join Plenty Connect, the camera refused or none
+  - Join Plenty Connect: Scan and Paste together; backed out to Plenty Connect
+- `006.png` dark: main screen
+- `007.png` dark: the Folders tab
+  - Folders tab: pictured
+- `008.png` dark: the Reading list tab
+  - Reading list tab: pictured
+- `009.png` dark: Settings
+- `010.png` dark: Settings › Plenty Connect
+  - Plenty Connect: opened Plenty Connect
+- `011.png` dark: Settings › Plenty Connect › Join Plenty Connect
+  - Join Plenty Connect: opened Join Plenty Connect (walked on its own above), then back
+- `012.png` dark: Settings › Other ways to sync
+  - Other ways to sync: opened Other ways to sync
+- `013.png` dark: Settings › Other ways to sync › Sync with another device, Off
+  - Sync with another device, Off: opened Sync with another device
+- `014.png` dark: Settings › Other ways to sync › Sync with another device, Off › Pair a device
+  - Pair a device: opened Pair a device
+- `015.png` dark: Settings › Your data
+  - Your data: opened Your data
+  - Choose what to export: opened another app or Android's own screen
+  - Choose what to import: opened another app or Android's own screen
+- `016.png` dark: Settings › Your data › Transfer between devices
+  - Transfer between devices: opened Move your data
+  - Save to a folder: opened another app or Android's own screen
+  - Share: opened another app or Android's own screen
+- `017.png` dark: Settings › Your data › Transfer between devices › Send to a device nearby (over the page)
+  - Send to a device nearby: opened a dialog
+  - From a file: did nothing on screen
+  - Bring in browser bookmarks (HTML): opened another app or Android's own screen
+- `018.png` dark: Settings › Your data › Bring in from Karakeep
+  - Bring in from Karakeep: opened Bring in from Karakeep
+- `019.png` dark: Settings › Your data › Bring in from Karakeep › Keep the key for next time. Kept on this phone only, locked by its Keystore (switched)
+  - Keep the key for next time. Kept on this phone only, locked by its Keystore: switched on, then back
+- `020.png` dark: Settings › Your data › Bring in from Karakeep › Keep the key for next time (switched)
+  - Keep the key for next time: switched on, then back
+- `021.png` dark: Settings › Your data › Bring in from Karakeep › Save (over the page)
+  - Save: changed the page
+- `022.png` dark: Settings › Your data › Bring in from Linkwarden
+  - Bring in from Linkwarden: opened Bring in from Linkwarden
+- `023.png` dark: Settings › Your data › Bring in from Linkwarden › Keep the key for next time. Kept on this phone only, locked by its Keystore (switched)
+  - Keep the key for next time. Kept on this phone only, locked by its Keystore: switched on, then back
+- `024.png` dark: Settings › Your data › Bring in from Linkwarden › Keep the key for next time (switched)
+  - Keep the key for next time: switched on, then back
+- `025.png` dark: Settings › Your data › Bring in from Linkwarden › Save (over the page)
+  - Save: changed the page
+  - Bring in from Pocket (CSV): opened another app or Android's own screen
+  - Bring in bookmarks from floccus (XBEL): opened another app or Android's own screen
+  - Export as browser bookmarks (HTML): opened another app or Android's own screen
+  - Export as XBEL: opened another app or Android's own screen
+  - Export as CSV: opened another app or Android's own screen
+- `026.png` dark: Settings › Your data › Export a folder as a web page (over the page)
+  - Export a folder as a web page: opened a dialog
+- `027.png` dark: Settings › Your data › What's stored (over the page)
+  - What's stored: opened a dialog
+- `028.png` dark: Settings › Backups
+  - Backups: opened Backups
+  - Backup folder, Not chosen: opened another app or Android's own screen
+  - Back up now, 13 minutes ago: opened another app or Android's own screen
+- `029.png` dark: Settings › Recycle bin
+  - Recycle bin: opened Recycle bin
+- `030.png` dark: Settings › Recycle bin › Use the recycle bin (switched)
+  - Use the recycle bin: switched on, then back
+- `031.png` dark: Settings › Saving links
+  - Saving links: opened Saving links
+- `032.png` dark: Settings › Saving links › Save to, Last folder used (over the page)
+  - Save to, Last folder used: opened a dialog
+- `033.png` dark: Settings › Saving links › Ask before saving. Show the form instead of saving straight away (switched)
+  - Ask before saving. Show the form instead of saving straight away: switched on, then back
+- `034.png` dark: Settings › Saving links › Ask before saving (switched)
+  - Ask before saving: switched on, then back
+- `035.png` dark: Settings › Saving links › Get titles, pictures and site icons (switched)
+  - Get titles, pictures and site icons: switched on, then back
+- `036.png` dark: Settings › Saving links › Add new links to the reading list (switched)
+  - Add new links to the reading list: switched on, then back
+- `037.png` dark: Settings › Saving links › When a link is already saved, Tell me (over the page)
+  - When a link is already saved, Tell me: opened a dialog
+- `038.png` dark: Settings › Saving links › Open links in, The phone's browser (over the page)
+  - Open links in, The phone's browser: opened a dialog
+- `039.png` dark: Settings › Rules
+  - Rules: opened Rules
+- `040.png` dark: Settings › Rules › New rule
+  - New rule: opened New rule
+- `041.png` dark: Settings › Rules › New rule › The address contains (switched)
+  - The address contains: switched on, then back
+- `042.png` dark: Settings › Rules › New rule › Put it in a folder, None yet (over the page)
+  - Put it in a folder, None yet: opened a dialog
+- `043.png` dark: Settings › Rules › New rule › Add tags, None yet
+  - Add tags, None yet: opened Tags
+- `044.png` dark: Settings › Rules › New rule › Add to the reading list (switched)
+  - Add to the reading list: switched (no change shown), then back
+  - Save: did nothing on screen
+- `045.png` dark: Settings › Rules › New rule › Add to favourites (switched)
+  - Add to favourites: switched on, then back
+- `046.png` dark: Settings › Rules › New rule › Keep a copy of the page (switched)
+  - Keep a copy of the page: switched on, then back
+- `047.png` dark: Settings › Rules › New rule › This rule is on (switched)
+  - This rule is on: switched on, then back
+- `048.png` dark: Settings › Link checks
+  - Link checks: opened Link checks
+- `049.png` dark: Settings › Link checks › Check links, Every week (over the page)
+  - Check links, Every week: opened a dialog
+- `050.png` dark: Settings › Link checks › Only on Wi-Fi (switched)
+  - Only on Wi-Fi: switched on, then back
+- `051.png` dark: Settings › Link checks › Only while charging (switched)
+  - Only while charging: switched on, then back
+- `052.png` dark: Settings › Link checks › When a link has moved, Ask me (over the page)
+  - When a link has moved, Ask me: opened a dialog
+- `053.png` dark: Settings › Link checks › Look for a Wayback copy of broken links (switched)
+  - Look for a Wayback copy of broken links: switched on, then back
+  - Check now: did nothing on screen
+- `054.png` dark: Settings › Locked folders
+  - Locked folders: opened Locked folders
+- `055.png` dark: Settings › Locked folders › Lock again after, 1 minute (over the page)
+  - Lock again after, 1 minute: opened a dialog
+- `056.png` dark: Settings › Locked folders › Hide locked folders from search (switched)
+  - Hide locked folders from search: switched on, then back
+- `057.png` dark: Settings › Locked folders › Hide locked folders until unlocked (switched)
+  - Hide locked folders until unlocked: switched on, then back
+- `058.png` dark: Settings › Locked folders › Set the locked folders password (over the page)
+  - Set the locked folders password: opened a dialog
+- `059.png` dark: Settings › Reading list
+  - Reading list: opened Reading list
+- `060.png` dark: Settings › Reading list › Download for offline, On Wi-Fi (over the page)
+  - Download for offline, On Wi-Fi: opened a dialog
+- `061.png` dark: Settings › Reading list › Keep downloads, Until read (over the page)
+  - Keep downloads, Until read: opened a dialog
+- `062.png` dark: Settings › Reading list › Mark as read at the end (switched)
+  - Mark as read at the end: switched on, then back
+- `063.png` dark: Settings › Reading list › After reading, Keep under Read (over the page)
+  - After reading, Keep under Read: opened a dialog
+  - Text size, Small: did nothing on screen
+- `064.png` dark: Settings › Reading list › Line spacing, Small (over the page)
+  - Line spacing, Small: opened a dialog
+- `065.png` dark: Settings › Reading list › Theme for reading, Same as the app (over the page)
+  - Theme for reading, Same as the app: opened a dialog
+- `066.png` dark: Settings › Reading list › Font, Sans (over the page)
+  - Font, Sans: opened a dialog
+  - Reading reminders, Off: did nothing on screen
+- `067.png` dark: Settings › Reading list › Ask about unread links after, Off (over the page)
+  - Ask about unread links after, Off: opened a dialog
+- `068.png` dark: Settings › Page copies
+  - Page copies: opened Page copies
+- `069.png` dark: Settings › Page copies › Keep page copies, Reading list only (over the page)
+  - Keep page copies, Reading list only: opened a dialog
+- `070.png` dark: Settings › Page copies › Keep PDF links as files (switched)
+  - Keep PDF links as files: switched on, then back
+- `071.png` dark: Settings › Page copies › Also send to the Wayback Machine (switched)
+  - Also send to the Wayback Machine: switched on, then back
+- `072.png` dark: Settings › Page copies › Space used, Page copies use 0.0 MB (over the page)
+  - Space used, Page copies use 0.0 MB: changed the page
+- `073.png` dark: Settings › Notifications
+  - Notifications: opened Notifications
+- `074.png` dark: Settings › Notifications › Reading reminders (switched)
+  - Reading reminders: switched on, then back
+- `075.png` dark: Settings › Notifications › Broken links. “2 links stopped working” (switched)
+  - Broken links. “2 links stopped working”: switched on, then back
+- `076.png` dark: Settings › Notifications › Broken links (switched)
+  - Broken links: switched on, then back
+  - Android's notification settings: opened another app or Android's own screen
+  - Permissions: did nothing on screen
+- `077.png` dark: Settings › Make it yours
+  - Make it yours: opened Make it yours
+  - Add the favourites widget: opened another app or Android's own screen
+  - Add the reading list widget: opened another app or Android's own screen
+- `078.png` dark: Settings › Make it yours › Add the Quick Settings tile (over the page)
+  - Add the Quick Settings tile: changed the page
+- `079.png` dark: Settings › Make it yours › Widget style, Match the app (over the page)
+  - Widget style, Match the app: opened a dialog
+- `080.png` dark: Settings › Make it yours › Theme, True black (over the page)
+  - Theme, True black: opened a dialog
+- `081.png` dark: Settings › Make it yours › App colour (a list of 10)
+  - App colour: opened a list of 10 choices
+- `082.png` dark: Settings › Make it yours › Accent (a list of 10)
+  - Accent: opened a list of 10 choices
+- `083.png` dark: Settings › Make it yours › Same colours in every Plenty app (switched)
+  - Same colours in every Plenty app: switched on, then back
+- `084.png` dark: Settings › Make it yours › Style, Plenty (over the page)
+  - Style, Plenty: opened a dialog
+- `085.png` dark: Settings › Make it yours › Corners, Round (over the page)
+  - Corners, Round: opened a dialog
+- `086.png` dark: Settings › Make it yours › Spacing, Normal (over the page)
+  - Spacing, Normal: opened a dialog
+- `087.png` dark: Settings › Make it yours › Names under the tabs, Always (over the page)
+  - Names under the tabs, Always: opened a dialog
+- `088.png` dark: Settings › Accessibility
+  - Accessibility: opened Accessibility
+- `089.png` dark: Settings › Accessibility › Text size, Normal (over the page)
+  - Text size, Normal: opened a dialog
+- `090.png` dark: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
+  - Bold text. Heavier letters everywhere, easier to read.: switched on, then back
+- `091.png` dark: Settings › Accessibility › Bold text (switched)
+  - Bold text: switched on, then back
+- `092.png` dark: Settings › Accessibility › High contrast (switched)
+  - High contrast: switched on, then back
+- `093.png` dark: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
+  - Easier reading spacing. More space between letters and lines. Can help with dyslexia.: switched on, then back
+- `094.png` dark: Settings › Accessibility › Easier reading spacing (switched)
+  - Easier reading spacing: switched on, then back
+- `095.png` dark: Settings › Accessibility › Show ticks on switches (switched)
+  - Show ticks on switches: switched on, then back
+- `096.png` dark: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
+  - Bigger buttons. Every button, tab and row at least finger-sized.: switched on, then back
+- `097.png` dark: Settings › Accessibility › Bigger buttons (switched)
+  - Bigger buttons: switched on, then back
+- `098.png` dark: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
+  - No swiping. Nothing happens by swiping; use the buttons instead.: switched on, then back
+- `099.png` dark: Settings › Accessibility › No swiping (switched)
+  - No swiping: switched on, then back
+- `100.png` dark: Settings › Accessibility › Less motion (switched)
+  - Less motion: switched on, then back
+- `101.png` dark: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
+  - Messages stay longer. Short messages at the bottom of the screen stay longer.: switched on, then back
+- `102.png` dark: Settings › Accessibility › Messages stay longer (switched)
+  - Messages stay longer: switched on, then back
+  - Phone's accessibility settings: did nothing on screen
+- `103.png` dark: Settings › Language and region
+  - Language and region: opened Language and region
+- `104.png` dark: Settings › Language and region › Language, English (over the page)
+  - Language, English: opened a dialog
+- `105.png` dark: Settings › Language and region › Region, As the phone: Australia (over the page)
+  - Region, As the phone: Australia: opened a dialog
+- `106.png` dark: Settings › Language and region › Format
+  - Format: opened Format
+- `107.png` dark: Settings › Language and region › Format › Units, Region default: Metric (over the page)
+  - Units, Region default: Metric: opened a dialog
+- `108.png` dark: Settings › Language and region › Format › Temperature, Region default: Celsius (°C) (over the page)
+  - Temperature, Region default: Celsius (°C): opened a dialog
+- `109.png` dark: Settings › Language and region › Format › Currency, Region default: AUD (over the page)
+  - Currency, Region default: AUD: opened a dialog
+- `110.png` dark: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
+  - Thousands marks, $1,234.00: opened a dialog
+- `111.png` dark: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
+  - Energy, Region default: Kilojoules (kJ): opened a dialog
+- `112.png` dark: Settings › Language and region › Format › Date format, Region default: 19/12/2026 (over the page)
+  - Date format, Region default: 19/12/2026: opened a dialog
+- `113.png` dark: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
+  - Time format, Region default: 12-hour: opened a dialog
+- `114.png` dark: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
+  - First day of the week, Region default: Monday: opened a dialog
+  - Format: did nothing on screen
+- `115.png` dark: Settings › Privacy and security
+  - Privacy and security: opened Privacy and security
+- `116.png` dark: Settings › Privacy and security › App lock, Off (a list of 16)
+  - App lock, Off: opened a list of 16 choices
+- `117.png` dark: Settings › Privacy and security › Hide from screenshots (switched)
+  - Hide from screenshots: switched on, then back
+- `118.png` dark: Settings › Privacy and security › archive.org. For Wayback copies and checks (switched)
+  - archive.org. For Wayback copies and checks: switched on, then back
+- `119.png` dark: Settings › Privacy and security › archive.org (switched)
+  - archive.org: switched on, then back
+- `120.png` dark: Settings › Privacy and security › Offline mode (switched)
+  - Offline mode: switched on, then back
+- `121.png` dark: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
+  - Use a proxy or Tor, Off: opened a dialog
+- `122.png` dark: Settings › Privacy and security › What this app sent. 4 addresses this month
+  - What this app sent. 4 addresses this month: opened What this app sent
+- `123.png` dark: Settings › Privacy and security › Share privately (switched)
+  - Share privately: switched (no change shown), then back
+- `124.png` dark: Settings › Privacy and security › Plain file names (switched)
+  - Plain file names: switched on, then back
+- `125.png` dark: Settings › Help
+  - Help: opened Help
+  - How do I save a link from another app?: did nothing on screen
+  - What is a locked folder?: did nothing on screen
+  - How do I share a folder?: did nothing on screen
+  - What do Link checks do?: did nothing on screen
+  - How do I move my bookmarks from another app?: did nothing on screen
+  - Is it really free? What's the catch?: did nothing on screen
+  - Do I need a server or an account?: did nothing on screen
+  - How do I keep my things safe?: did nothing on screen
+  - How do I get updates?: did nothing on screen
+  - More help on the web: opened another app or Android's own screen
+- `126.png` dark: Settings › About
+  - About: opened About
+  - App version, 0.22.0: did nothing on screen
+  - Core version, 0.33.0: did nothing on screen
+  - Made by, Plenty Software: opened another app or Android's own screen
+  - What's new: did nothing on screen
+  - This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.: did nothing on screen
+  - Privacy: did nothing on screen
+  - Plenty Software: did nothing on screen
